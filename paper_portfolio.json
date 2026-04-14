@@ -1,0 +1,162 @@
+{
+  "cash_usd": 9186.016841,
+  "positions": {
+    "HOOD": {
+      "qty": 1.0,
+      "avg_cost": 70.305236,
+      "sec_type": "STK",
+      "exchange": "PAPER"
+    },
+    "RBLX": {
+      "qty": 1.0,
+      "avg_cost": 53.853799,
+      "sec_type": "STK",
+      "exchange": "PAPER"
+    },
+    "JPM": {
+      "qty": 1.0,
+      "avg_cost": 291.771491,
+      "sec_type": "STK",
+      "exchange": "PAPER"
+    },
+    "XOM": {
+      "qty": 1.0,
+      "avg_cost": 165.705533,
+      "sec_type": "STK",
+      "exchange": "PAPER"
+    },
+    "BYND": {
+      "qty": 50.0,
+      "avg_cost": 0.663062,
+      "sec_type": "STK",
+      "exchange": "PAPER"
+    },
+    "SNAP": {
+      "qty": 50.0,
+      "avg_cost": 3.98388,
+      "sec_type": "STK",
+      "exchange": "PAPER"
+    }
+  },
+  "realized_pnl": 0.0,
+  "trades": [
+    {
+      "time": "20:30:26",
+      "timestamp": "2026-03-26T20:30:26.462404",
+      "symbol": "HOOD",
+      "sec_type": "STK",
+      "action": "BUY",
+      "qty": 1,
+      "price": 70.305236,
+      "value_usd": 70.31,
+      "pnl_delta": 0.0,
+      "order_id": "PAPER-1774553426462",
+      "note": "score=64 conf=51% CONVICTION_1X",
+      "status": "FILLED"
+    },
+    {
+      "time": "20:30:27",
+      "timestamp": "2026-03-26T20:30:27.155008",
+      "symbol": "RBLX",
+      "sec_type": "STK",
+      "action": "BUY",
+      "qty": 1,
+      "price": 53.853799,
+      "value_usd": 53.85,
+      "pnl_delta": 0.0,
+      "order_id": "PAPER-1774553427154",
+      "note": "score=64 conf=51% CONVICTION_1X",
+      "status": "FILLED"
+    },
+    {
+      "time": "20:32:11",
+      "timestamp": "2026-03-26T20:32:11.651894",
+      "symbol": "JPM",
+      "sec_type": "STK",
+      "action": "BUY",
+      "qty": 1,
+      "price": 291.771491,
+      "value_usd": 291.77,
+      "pnl_delta": 0.0,
+      "order_id": "PAPER-1774553531651",
+      "note": "score=74 conf=59% CONVICTION_1X",
+      "status": "FILLED"
+    },
+    {
+      "time": "20:32:12",
+      "timestamp": "2026-03-26T20:32:12.430152",
+      "symbol": "XOM",
+      "sec_type": "STK",
+      "action": "BUY",
+      "qty": 1,
+      "price": 165.705533,
+      "value_usd": 165.71,
+      "pnl_delta": 0.0,
+      "order_id": "PAPER-1774553532429",
+      "note": "score=74 conf=59% CONVICTION_1X",
+      "status": "FILLED"
+    },
+    {
+      "time": "20:32:19",
+      "timestamp": "2026-03-26T20:32:19.254236",
+      "symbol": "BYND",
+      "sec_type": "STK",
+      "action": "BUY",
+      "qty": 50,
+      "price": 0.663062,
+      "value_usd": 33.15,
+      "pnl_delta": 0.0,
+      "order_id": "PAPER-1774553539254",
+      "note": "score=65 conf=53% CONVICTION_1X",
+      "status": "FILLED"
+    },
+    {
+      "time": "20:32:52",
+      "timestamp": "2026-03-26T20:32:52.436978",
+      "symbol": "SNAP",
+      "sec_type": "STK",
+      "action": "BUY",
+      "qty": 50,
+      "price": 3.98388,
+      "value_usd": 199.19,
+      "pnl_delta": 0.0,
+      "order_id": "PAPER-1774553572436",
+      "note": "score=73 conf=64% CONVICTION_1X",
+      "status": "FILLED"
+    }
+  ],
+  "equity_log": [
+    {
+      "time": "20:30:26",
+      "balance": 9929.62,
+      "cum_pnl": -70.38
+    },
+    {
+      "time": "20:30:27",
+      "balance": 9875.72,
+      "cum_pnl": -124.28
+    },
+    {
+      "time": "20:32:11",
+      "balance": 9583.58,
+      "cum_pnl": -416.42
+    },
+    {
+      "time": "20:32:12",
+      "balance": 9417.71,
+      "cum_pnl": -582.29
+    },
+    {
+      "time": "20:32:19",
+      "balance": 9384.53,
+      "cum_pnl": -615.47
+    },
+    {
+      "time": "20:32:52",
+      "balance": 9184.83,
+      "cum_pnl": -815.17
+    }
+  ],
+  "created_at": "2026-03-25T17:20:41.425107",
+  "last_updated": "2026-03-26T20:32:52.436985"
+}

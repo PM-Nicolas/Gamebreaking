@@ -1,0 +1,242 @@
+[
+  {
+    "date": "2018-11-26",
+    "symbol": "AAPL",
+    "ml_score": 0.557,
+    "rl_action": 0,
+    "rl_score": 0.5,
+    "combined": 0.523,
+    "meta": "BUY",
+    "cap_frac": 0.2
+  },
+  {
+    "date": "2022-04-01",
+    "symbol": "SPY",
+    "ml_score": 0.567,
+    "rl_action": 2,
+    "rl_score": 0.85,
+    "combined": 0.737,
+    "meta": "BUY",
+    "cap_frac": 0.47
+  },
+  {
+    "date": "2022-04-01",
+    "symbol": "AAPL",
+    "ml_score": 0.575,
+    "rl_action": 0,
+    "rl_score": 0.5,
+    "combined": 0.53,
+    "meta": "BUY",
+    "cap_frac": 0.2
+  },
+  {
+    "date": "2022-04-14",
+    "symbol": "AAPL",
+    "ml_score": 0.578,
+    "rl_action": 0,
+    "rl_score": 0.5,
+    "combined": 0.531,
+    "meta": "BUY",
+    "cap_frac": 0.2
+  },
+  {
+    "date": "2022-04-21",
+    "symbol": "SPY",
+    "ml_score": 0.627,
+    "rl_action": 3,
+    "rl_score": 1.0,
+    "combined": 0.851,
+    "meta": "BUY",
+    "cap_frac": 0.7
+  },
+  {
+    "date": "2022-05-25",
+    "symbol": "SPY",
+    "ml_score": 0.585,
+    "rl_action": 2,
+    "rl_score": 0.85,
+    "combined": 0.744,
+    "meta": "BUY",
+    "cap_frac": 0.49
+  },
+  {
+    "date": "2022-12-01",
+    "symbol": "TSLA",
+    "ml_score": 0.641,
+    "rl_action": 0,
+    "rl_score": 0.5,
+    "combined": 0.556,
+    "meta": "BUY",
+    "cap_frac": 0.2
+  },
+  {
+    "date": "2022-12-05",
+    "symbol": "GME",
+    "ml_score": 0.559,
+    "rl_action": 0,
+    "rl_score": 0.5,
+    "combined": 0.524,
+    "meta": "BUY",
+    "cap_frac": 0.2
+  },
+  {
+    "date": "2022-12-06",
+    "symbol": "AMC",
+    "ml_score": 0.605,
+    "rl_action": 2,
+    "rl_score": 0.85,
+    "combined": 0.752,
+    "meta": "BUY",
+    "cap_frac": 0.5
+  },
+  {
+    "date": "2022-12-09",
+    "symbol": "SH",
+    "ml_score": 0.589,
+    "rl_action": 3,
+    "rl_score": 1.0,
+    "combined": 0.836,
+    "meta": "BUY",
+    "cap_frac": 0.67
+  },
+  {
+    "date": "2022-12-12",
+    "symbol": "TSLA",
+    "ml_score": 0.599,
+    "rl_action": 0,
+    "rl_score": 0.5,
+    "combined": 0.54,
+    "meta": "BUY",
+    "cap_frac": 0.2
+  },
+  {
+    "date": "2022-12-15",
+    "symbol": "GME",
+    "ml_score": 0.624,
+    "rl_action": 0,
+    "rl_score": 0.5,
+    "combined": 0.549,
+    "meta": "BUY",
+    "cap_frac": 0.2
+  },
+  {
+    "date": "2022-12-15",
+    "symbol": "AMD",
+    "ml_score": 0.6,
+    "rl_action": 1,
+    "rl_score": 0.7,
+    "combined": 0.66,
+    "meta": "BUY",
+    "cap_frac": 0.32
+  },
+  {
+    "date": "2022-12-16",
+    "symbol": "AMC",
+    "ml_score": 0.728,
+    "rl_action": 2,
+    "rl_score": 0.85,
+    "combined": 0.801,
+    "meta": "BUY",
+    "cap_frac": 0.6
+  },
+  {
+    "date": "2022-12-16",
+    "symbol": "AAPL",
+    "ml_score": 0.598,
+    "rl_action": 0,
+    "rl_score": 0.5,
+    "combined": 0.539,
+    "meta": "BUY",
+    "cap_frac": 0.2
+  },
+  {
+    "date": "2022-12-20",
+    "symbol": "TSLA",
+    "ml_score": 0.637,
+    "rl_action": 0,
+    "rl_score": 0.5,
+    "combined": 0.555,
+    "meta": "BUY",
+    "cap_frac": 0.2
+  },
+  {
+    "date": "2022-12-27",
+    "symbol": "TSLA",
+    "ml_score": 0.673,
+    "rl_action": 0,
+    "rl_score": 0.5,
+    "combined": 0.569,
+    "meta": "BUY",
+    "cap_frac": 0.2
+  },
+  {
+    "date": "2022-12-28",
+    "symbol": "SPY",
+    "ml_score": 0.577,
+    "rl_action": 2,
+    "rl_score": 0.85,
+    "combined": 0.741,
+    "meta": "BUY",
+    "cap_frac": 0.48
+  },
+  {
+    "date": "2022-12-29",
+    "symbol": "AMC",
+    "ml_score": 0.723,
+    "rl_action": 2,
+    "rl_score": 0.85,
+    "combined": 0.799,
+    "meta": "BUY",
+    "cap_frac": 0.6
+  },
+  {
+    "date": "2023-01-04",
+    "symbol": "GME",
+    "ml_score": 0.572,
+    "rl_action": 7,
+    "rl_score": 0.1,
+    "combined": 0.289,
+    "meta": "SHORT",
+    "cap_frac": 0.2
+  },
+  {
+    "date": "2023-01-04",
+    "symbol": "AMD",
+    "ml_score": 0.622,
+    "rl_action": 2,
+    "rl_score": 0.85,
+    "combined": 0.759,
+    "meta": "BUY",
+    "cap_frac": 0.52
+  },
+  {
+    "date": "2023-01-05",
+    "symbol": "AAPL",
+    "ml_score": 0.673,
+    "rl_action": 0,
+    "rl_score": 0.5,
+    "combined": 0.569,
+    "meta": "BUY",
+    "cap_frac": 0.2
+  },
+  {
+    "date": "2023-01-17",
+    "symbol": "TSLA",
+    "ml_score": 0.564,
+    "rl_action": 3,
+    "rl_score": 1.0,
+    "combined": 0.825,
+    "meta": "BUY",
+    "cap_frac": 0.65
+  },
+  {
+    "date": "2023-01-17",
+    "symbol": "SH",
+    "ml_score": 0.663,
+    "rl_action": 2,
+    "rl_score": 0.85,
+    "combined": 0.775,
+    "meta": "BUY",
+    "cap_frac": 0.55
+  }
+]

@@ -1,0 +1,16 @@
+[
+  {
+    "timestamp": "2026-03-30T08:11:27.492673",
+    "train_period": "2023-03-01 bis 2026-03-30",
+    "val_period": "2025-12-30 bis 2026-03-30",
+    "champion_sharpe": 2.631,
+    "challenger_sharpe": 1.506,
+    "adopted": false,
+    "n_folds": 1,
+    "fold_sharpes": [
+      1.506
+    ],
+    "force": false,
+    "dry_run": false
+  }
+]

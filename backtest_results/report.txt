@@ -1,0 +1,42 @@
+==============================================================
+  GAMEBREAKING -- BACKTESTING REPORT
+  Zeitraum:  2015-01-01 -> 2026-03-26
+  Ticker:    30 Symbole
+  Kapital:   $    10,000 -> $  8,503.14
+==============================================================
+
+-- RENDITE ----------------------------------------------
+  Total Return              -14.97 %
+  Total Return (USD)    $  -1496.86
+  CAGR                       -7.83 %
+
+-- RISIKO -----------------------------------------------
+  Sharpe Ratio              -5.033
+  Sortino Ratio             -7.046
+  Calmar Ratio              -0.520
+  Max Drawdown              -15.07 %
+  Max Drawdown Dauer           469 Tage
+  Ann. Volatilität            2.59 %
+
+-- TRADES -----------------------------------------------
+  Anzahl Trades                501
+  Win Rate                   54.29 %
+  Profit Factor              0.632
+  Avg P&L/Trade         $    -1.98
+  Avg Haltedauer               4.3 Tage
+  Bester Trade          $  +135.65
+  Schlechtester Trade   $   -79.16
+  Avg Gewinn            $    +6.27
+  Avg Verlust           $   -11.79
+  Brutto Gewinn         $   1705.96
+  Brutto Verlust        $   2699.85
+
+-- MONATE -----------------------------------------------
+  Positive Monate                2
+  Negative Monate               21
+  Bester Monat               +0.59 %
+  Schlechtester Monat        -1.95 %
+
+==============================================================
+  Generiert: 2026-03-26T22:22:10
+==============================================================

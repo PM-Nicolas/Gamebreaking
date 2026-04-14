@@ -1,0 +1,48 @@
+
+==================================================================
+  GAMEBREAKING RL-BACKTEST (Phase 3.0 -- PPO Walk-Forward)
+  Zeitraum: 2024-01-01 bis 2026-03-29
+  Ticker:   5
+  Seeds:    2  |  Timesteps: 200,000
+==================================================================
+
+[1/4] Bars laden ...
+  [ML-BT] Lade Markt-Bars (SPY, QQQ, GLD, VIXY) ...
+  [ML-BT] Lade 5 Ticker-Bars ...
+  [  1/5] AAPL       ... 561 Bars OK
+  [  2/5] TSLA       ... 561 Bars OK
+  [  3/5] NVDA       ... 561 Bars OK
+  [  4/5] AMD        ... 561 Bars OK
+  [  5/5] GME        ... 561 Bars OK
+
+[2/4] Regime Detection ...
+
+  [Regime] HMM trainiert: 4 Zustaende, 361 Tage, Score=-2480.9
+  [Regime]   State 0 -> sideways    (153 Tage, 42.4%)
+  [Regime]   State 1 -> crash       (55 Tage, 15.2%)
+  [Regime]   State 2 -> bull        (59 Tage, 16.3%)
+  [Regime]   State 3 -> bear        (94 Tage, 26.0%)
+
+[3/4] Feature Engineering ...
+
+  [ML-BT] Feature Engineering fuer 5 Ticker ...
+  [ML-BT] Regime-Features eingemergt (Coverage: 100.0%)
+  [ML-BT] Features: 2655 Zeilen fuer 5 Ticker
+
+[Intraday] Lade 5min/15min Bars ...
+[Intraday] 5/5 Symbole mit Intraday-Daten geladen.
+[Intraday] Aktive Tickers: ['AAPL', 'TSLA', 'NVDA', 'AMD', 'GME'] (obs_dim=308)
+
+[Intraday] Walk-Forward Training: 5 Folds ...
+21:28:07 [INFO] [Intraday] Fold 1: Train 2024-01-01 bis 2024-09-30, Test 2024-10-01 bis 2024-12-31
+21:28:07 [INFO]   Seeds: 2  |  Timesteps/Seed: 200,000
+21:28:07 [INFO]   [Seed 1/2] PPO Intraday seed=42 ...
+21:31:44 [INFO]   [Seed 1] Val-Sharpe (Intraday): -10.000
+21:31:44 [INFO]   [Seed 2/2] PPO Intraday seed=49 ...
+21:35:21 [INFO]   [Seed 2] Val-Sharpe (Intraday): -10.000
+21:35:21 [INFO]   Fold 1: Bestes Val-Sharpe (Intraday) = -10.000
+21:35:21 [INFO]   Intraday-Modell gespeichert: models\rl_intraday_fold_1.zip
+  [Intraday] Fold 1 abgeschlossen. Val-Sharpe=-10.000
+21:35:21 [INFO] [Intraday] Fold 2: Train 2024-04-01 bis 2024-12-31, Test 2025-01-01 bis 2025-03-31
+21:35:21 [INFO]   Seeds: 2  |  Timesteps/Seed: 200,000
+21:35:21 [INFO]   [Seed 1/2] PPO Intraday seed=42 ...

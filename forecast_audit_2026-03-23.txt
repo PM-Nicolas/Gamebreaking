@@ -1,0 +1,16 @@
+[07:57:56.675] [IBKR] Verbindung fehlgeschlagen: [WinError 1225] Der Remotecomputer hat die Netzwerkverbindung abgelehnt
+[07:57:56.677] [FATAL] Kein IBKR – Executor beendet.
+[07:58:11.882] [IBKR] Verbindung fehlgeschlagen: [WinError 1225] Der Remotecomputer hat die Netzwerkverbindung abgelehnt
+[07:58:11.883] [FATAL] Kein IBKR – Executor beendet.
+[07:58:37.910] [IBKR] Verbindung fehlgeschlagen: 
+[07:58:37.911] [FATAL] Kein IBKR – Executor beendet.
+[07:59:00.716] [IBKR] Verbunden  Account=DUP483609  clientId=31
+[07:59:02.462] [IBKR] EUR/USD = 1.1529
+[07:59:02.462] [INFO] Überwache forecast_signals.json alle 3.0s
+[07:59:02.463] [INFO] Manuelle Freigabe: 'y' = bestätigen  |  'n' = ablehnen
+[17:23:02.333] [EXCEL] Keine Trades heute — kein Export
+[17:32:12.839] [IBKR] Verbunden  Account=DUP483609  clientId=31
+[17:32:14.391] [IBKR] EUR/USD = 1.1585
+[17:32:14.392] [INFO] Überwache forecast_signals.json alle 3.0s
+[17:32:14.392] [INFO] Manuelle Freigabe: 'y' = bestätigen  |  'n' = ablehnen
+[21:06:50.374] [EXCEL] Keine Trades heute — kein Export

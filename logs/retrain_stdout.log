@@ -1,0 +1,106 @@
+
+==================================================================
+  GAMEBREAKING RL AUTO-RETRAIN (Stufe 4)
+  Zeitpunkt:  2026-03-30 08:11:27
+  Trainings-Zeitraum: 2023-03-01 bis 2026-03-30
+  Validation: 2025-12-30 bis 2026-03-30
+  Timesteps: 500,000  |  Seeds: 3
+==================================================================
+
+  Champion Val-Sharpe: 2.631
+
+[1/4] Bars laden ...
+  [ML-BT] Lade Markt-Bars (SPY, QQQ, GLD, VIXY) ...
+  [ML-BT] Lade 34 Ticker-Bars ...
+  [  1/34] AAPL       ... 772 Bars OK
+  [  2/34] MSFT       ... 772 Bars OK
+  [  3/34] NVDA       ... 772 Bars OK
+  [  4/34] AMD        ... 772 Bars OK
+  [  5/34] TSLA       ... 772 Bars OK
+  [  6/34] META       ... 772 Bars OK
+  [  7/34] AMZN       ... 772 Bars OK
+  [  8/34] GOOGL      ... 772 Bars OK
+  [  9/34] AMC        ... 772 Bars OK
+  [ 10/34] GME        ... 772 Bars OK
+  [ 11/34] BBBY       ... 772 Bars OK
+  [ 12/34] CLOV       ... 772 Bars OK
+  [ 13/34] SNDL       ... 772 Bars OK
+  [ 14/34] TLRY       ... 772 Bars OK
+  [ 15/34] WKHS       ... 772 Bars OK
+  [ 16/34] SPCE       ... 772 Bars OK
+  [ 17/34] MULN       ...HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: MULN"}}}
+
+1 Failed download:
+['MULN']: YFTzMissingError('possibly delisted; no timezone found')
+ leer -> skip
+  [ 18/34] NKLA       ... 1 Bars OK
+  [ 19/34] RIDE       ...
+1 Failed download:
+['RIDE']: YFTzMissingError('possibly delisted; no timezone found')
+ leer -> skip
+  [ 20/34] GOEV       ... 772 Bars OK
+  [ 21/34] IDAI       ... 772 Bars OK
+  [ 22/34] MVIS       ... 772 Bars OK
+  [ 23/34] SAVA       ... 772 Bars OK
+  [ 24/34] CRTX       ...
+1 Failed download:
+['CRTX']: YFTzMissingError('possibly delisted; no timezone found')
+ leer -> skip
+  [ 25/34] AGTC       ...
+1 Failed download:
+['AGTC']: YFTzMissingError('possibly delisted; no timezone found')
+ leer -> skip
+  [ 26/34] AGIO       ... 772 Bars OK
+  [ 27/34] AKBA       ... 772 Bars OK
+  [ 28/34] QQQ        ... 772 Bars OK
+  [ 29/34] SPY        ... 772 Bars OK
+  [ 30/34] IWM        ... 772 Bars OK
+  [ 31/34] ARKK       ... 772 Bars OK
+  [ 32/34] SOXL       ... 772 Bars OK
+  [ 33/34] SH         ... 772 Bars OK
+  [ 34/34] SQQQ       ...C:\Gamebreaking\analyst_ml.py:619: RuntimeWarning: divide by zero encountered in divide
+  (closes - bb_lower) / (bb_upper - bb_lower),
+ 772 Bars OK
+
+[2/4] Regime Detection ...
+
+  [Regime] HMM trainiert: 4 Zustaende, 572 Tage, Score=-4017.6
+  [Regime]   State 0 -> sideways    (309 Tage, 54.0%)
+  [Regime]   State 1 -> bull        (62 Tage, 10.8%)
+  [Regime]   State 2 -> bear        (132 Tage, 23.1%)
+  [Regime]   State 3 -> crash       (69 Tage, 12.1%)
+
+[3/4] Feature Engineering ...
+
+  [ML-BT] Feature Engineering fuer 30 Ticker ...
+  [ML-BT] Regime-Features eingemergt (Coverage: 100.0%)
+  [ML-BT] Features: 21518 Zeilen fuer 29 Ticker
+
+[4/4] RL Walk-Forward Training (Challenger) ...
+
+  [RL] Walk-Forward: 1 Folds
+  [RL] Seeds/Fold: 3  |  Timesteps: 500,000
+08:11:59 [INFO] Fold 1: Train 2023-01-01 bis 2025-12-31, Test 2026-01-01 bis 2026-12-31
+08:11:59 [INFO]   Seeds: 3  |  Timesteps/Seed: 500,000
+08:11:59 [INFO]   [Seed 1/3] PPO seed=42 ...
+08:51:42 [INFO]   [Seed 1] Val-Sharpe: 0.980
+08:51:42 [INFO]   [Seed 2/3] PPO seed=49 ...
+09:30:59 [INFO]   [Seed 2] Val-Sharpe: 1.506
+09:30:59 [INFO]   [Seed 3/3] PPO seed=56 ...
+10:10:20 [INFO]   [Seed 3] Val-Sharpe: 1.075
+10:10:20 [INFO]   Fold 1: Bestes Val-Sharpe = 1.506
+10:10:20 [INFO]   Modell gespeichert: models\rl_agent_fold_1.zip
+  [RL] Fold 1: OOS-Sharpe=-2.956  Final=$7474
+
+  [RL] Report gespeichert: backtest_results\rl_report.json
+
+  Champion  Val-Sharpe: 2.631
+  Challenger Val-Sharpe: 1.506
+  ? Champion bleibt aktiv (Challenger nicht besser).
+  Stelle Champion-Modelle wieder her ...
+  [Archive] Modelle gesichert in models\archive\20260330_081127_rejected
+
+  Log gespeichert: logs\retrain_history.json
+==================================================================
+
+  ERGEBNIS: Champion bleibt aktiv.

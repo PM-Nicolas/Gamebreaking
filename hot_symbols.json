@@ -1,0 +1,123 @@
+{
+  "timestamp": "2026-03-25T15:49:38.732236",
+  "hot_stocks": [],
+  "fx_pairs": [
+    {
+      "symbol": "EURUSD",
+      "sec_type": "CASH",
+      "exchange": "IDEALPRO",
+      "base": "EUR",
+      "currency": "USD",
+      "name": "Euro / US-Dollar"
+    },
+    {
+      "symbol": "GBPUSD",
+      "sec_type": "CASH",
+      "exchange": "IDEALPRO",
+      "base": "GBP",
+      "currency": "USD",
+      "name": "British Pound / US-Dollar"
+    },
+    {
+      "symbol": "USDJPY",
+      "sec_type": "CASH",
+      "exchange": "IDEALPRO",
+      "base": "USD",
+      "currency": "JPY",
+      "name": "US-Dollar / Yen"
+    },
+    {
+      "symbol": "AUDUSD",
+      "sec_type": "CASH",
+      "exchange": "IDEALPRO",
+      "base": "AUD",
+      "currency": "USD",
+      "name": "Australischer Dollar / USD"
+    },
+    {
+      "symbol": "USDCAD",
+      "sec_type": "CASH",
+      "exchange": "IDEALPRO",
+      "base": "USD",
+      "currency": "CAD",
+      "name": "US-Dollar / Kanadischer Dollar"
+    },
+    {
+      "symbol": "USDCHF",
+      "sec_type": "CASH",
+      "exchange": "IDEALPRO",
+      "base": "USD",
+      "currency": "CHF",
+      "name": "US-Dollar / Schweizer Franken"
+    },
+    {
+      "symbol": "NZDUSD",
+      "sec_type": "CASH",
+      "exchange": "IDEALPRO",
+      "base": "NZD",
+      "currency": "USD",
+      "name": "Neuseeländischer Dollar / USD"
+    }
+  ],
+  "commodities": [
+    {
+      "symbol": "GC",
+      "sec_type": "FUT",
+      "exchange": "COMEX",
+      "currency": "USD",
+      "name": "Gold (Futures)",
+      "multiplier": 100
+    },
+    {
+      "symbol": "SI",
+      "sec_type": "FUT",
+      "exchange": "COMEX",
+      "currency": "USD",
+      "name": "Silber (Futures)",
+      "multiplier": 5000
+    },
+    {
+      "symbol": "CL",
+      "sec_type": "FUT",
+      "exchange": "NYMEX",
+      "currency": "USD",
+      "name": "Rohöl WTI (Futures)",
+      "multiplier": 1000
+    },
+    {
+      "symbol": "NG",
+      "sec_type": "FUT",
+      "exchange": "NYMEX",
+      "currency": "USD",
+      "name": "Natural Gas (Futures)",
+      "multiplier": 10000
+    },
+    {
+      "symbol": "GLD",
+      "sec_type": "STK",
+      "exchange": "SMART",
+      "currency": "USD",
+      "name": "Gold ETF (SPDR)"
+    },
+    {
+      "symbol": "SLV",
+      "sec_type": "STK",
+      "exchange": "SMART",
+      "currency": "USD",
+      "name": "Silber ETF (iShares)"
+    },
+    {
+      "symbol": "USO",
+      "sec_type": "STK",
+      "exchange": "SMART",
+      "currency": "USD",
+      "name": "Öl ETF (US Oil Fund)"
+    }
+  ],
+  "stats": {
+    "total_stocks": 0,
+    "injected_stocks": 0,
+    "fx_count": 7,
+    "commodity_count": 7
+  }
+}

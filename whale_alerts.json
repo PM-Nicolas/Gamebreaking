@@ -1,0 +1,202 @@
+[
+  {
+    "timestamp": "2026-03-26T23:22:48.637442",
+    "symbol": "PINS",
+    "sec_type": "STK",
+    "price": 17.955,
+    "volume": 1651807,
+    "notional_usd": 29658195.0,
+    "alert": "WHALE_BAR",
+    "note": "5-Min-Bar: $29,658,195 notional (institutional proxy)"
+  },
+  {
+    "timestamp": "2026-03-26T23:22:48.417575",
+    "symbol": "LYFT",
+    "sec_type": "STK",
+    "price": 12.995,
+    "volume": 1185078,
+    "notional_usd": 15400088.0,
+    "alert": "WHALE_BAR",
+    "note": "5-Min-Bar: $15,400,088 notional (institutional proxy)"
+  },
+  {
+    "timestamp": "2026-03-26T23:22:48.173408",
+    "symbol": "SNAP",
+    "sec_type": "STK",
+    "price": 4.005,
+    "volume": 3715619,
+    "notional_usd": 14881055.0,
+    "alert": "WHALE_BAR",
+    "note": "5-Min-Bar: $14,881,055 notional (institutional proxy)"
+  },
+  {
+    "timestamp": "2026-03-26T23:22:47.946982",
+    "symbol": "AFRM",
+    "sec_type": "STK",
+    "price": 43.87,
+    "volume": 359561,
+    "notional_usd": 15773941.0,
+    "alert": "WHALE_BAR",
+    "note": "5-Min-Bar: $15,773,941 notional (institutional proxy)"
+  },
+  {
+    "timestamp": "2026-03-26T23:22:47.712807",
+    "symbol": "UPST",
+    "sec_type": "STK",
+    "price": 25.32,
+    "volume": 269199,
+    "notional_usd": 6816119.0,
+    "alert": "WHALE_BAR",
+    "note": "5-Min-Bar: $6,816,119 notional (institutional proxy)"
+  },
+  {
+    "timestamp": "2026-03-26T23:22:47.435037",
+    "symbol": "OPEN",
+    "sec_type": "STK",
+    "price": 4.9059,
+    "volume": 1240198,
+    "notional_usd": 6084287.0,
+    "alert": "WHALE_BAR",
+    "note": "5-Min-Bar: $6,084,287 notional (institutional proxy)"
+  },
+  {
+    "timestamp": "2026-03-26T23:22:47.013203",
+    "symbol": "DKNG",
+    "sec_type": "STK",
+    "price": 21.25,
+    "volume": 1868305,
+    "notional_usd": 39701481.0,
+    "alert": "WHALE_BAR",
+    "note": "5-Min-Bar: $39,701,481 notional (institutional proxy)"
+  },
+  {
+    "timestamp": "2026-03-26T23:22:46.788695",
+    "symbol": "RBLX",
+    "sec_type": "STK",
+    "price": 53.85,
+    "volume": 668867,
+    "notional_usd": 36018487.0,
+    "alert": "WHALE_BAR",
+    "note": "5-Min-Bar: $36,018,487 notional (institutional proxy)"
+  },
+  {
+    "timestamp": "2026-03-26T23:22:46.540984",
+    "symbol": "COIN",
+    "sec_type": "STK",
+    "price": 173.31,
+    "volume": 431562,
+    "notional_usd": 74794009.0,
+    "alert": "WHALE_BAR",
+    "note": "5-Min-Bar: $74,794,009 notional (institutional proxy)"
+  },
+  {
+    "timestamp": "2026-03-26T23:22:46.320961",
+    "symbol": "HOOD",
+    "sec_type": "STK",
+    "price": 70.355,
+    "volume": 815232,
+    "notional_usd": 57355650.0,
+    "alert": "WHALE_BAR",
+    "note": "5-Min-Bar: $57,355,650 notional (institutional proxy)"
+  },
+  {
+    "timestamp": "2026-03-26T23:22:46.070640",
+    "symbol": "RIVN",
+    "sec_type": "STK",
+    "price": 15.22,
+    "volume": 616225,
+    "notional_usd": 9378945.0,
+    "alert": "WHALE_BAR",
+    "note": "5-Min-Bar: $9,378,945 notional (institutional proxy)"
+  },
+  {
+    "timestamp": "2026-03-26T23:22:45.848054",
+    "symbol": "SOFI",
+    "sec_type": "STK",
+    "price": 15.865,
+    "volume": 2580927,
+    "notional_usd": 40946406.0,
+    "alert": "WHALE_BAR",
+    "note": "5-Min-Bar: $40,946,406 notional (institutional proxy)"
+  },
+  {
+    "timestamp": "2026-03-26T23:22:45.613901",
+    "symbol": "PLTR",
+    "sec_type": "STK",
+    "price": 147.54,
+    "volume": 1733907,
+    "notional_usd": 255820627.0,
+    "alert": "WHALE_BAR",
+    "note": "5-Min-Bar: $255,820,627 notional (institutional proxy)"
+  },
+  {
+    "timestamp": "2026-03-26T23:22:45.388021",
+    "symbol": "HD",
+    "sec_type": "STK",
+    "price": 328.4,
+    "volume": 192899,
+    "notional_usd": 63348030.0,
+    "alert": "WHALE_BAR",
+    "note": "5-Min-Bar: $63,348,030 notional (institutional proxy)"
+  },
+  {
+    "timestamp": "2026-03-26T23:22:45.169941",
+    "symbol": "PG",
+    "sec_type": "STK",
+    "price": 142.33,
+    "volume": 420022,
+    "notional_usd": 59781732.0,
+    "alert": "WHALE_BAR",
+    "note": "5-Min-Bar: $59,781,732 notional (institutional proxy)"
+  },
+  {
+    "timestamp": "2026-03-26T23:22:44.959311",
+    "symbol": "JNJ",
+    "sec_type": "STK",
+    "price": 239.29,
+    "volume": 257631,
+    "notional_usd": 61648520.0,
+    "alert": "WHALE_BAR",
+    "note": "5-Min-Bar: $61,648,520 notional (institutional proxy)"
+  },
+  {
+    "timestamp": "2026-03-26T23:22:44.741107",
+    "symbol": "XOM",
+    "sec_type": "STK",
+    "price": 165.375,
+    "volume": 719224,
+    "notional_usd": 118941669.0,
+    "alert": "WHALE_BAR",
+    "note": "5-Min-Bar: $118,941,669 notional (institutional proxy)"
+  },
+  {
+    "timestamp": "2026-03-26T23:22:44.355208",
+    "symbol": "UNH",
+    "sec_type": "STK",
+    "price": 267.71,
+    "volume": 648074,
+    "notional_usd": 173495885.0,
+    "alert": "WHALE_BAR",
+    "note": "5-Min-Bar: $173,495,885 notional (institutional proxy)"
+  },
+  {
+    "timestamp": "2026-03-26T23:22:44.123460",
+    "symbol": "V",
+    "sec_type": "STK",
+    "price": 305.53,
+    "volume": 585014,
+    "notional_usd": 178739327.0,
+    "alert": "WHALE_BAR",
+    "note": "5-Min-Bar: $178,739,327 notional (institutional proxy)"
+  },
+  {
+    "timestamp": "2026-03-26T23:22:43.896428",
+    "symbol": "JPM",
+    "sec_type": "STK",
+    "price": 291.71,
+    "volume": 500099,
+    "notional_usd": 145883875.0,
+    "alert": "WHALE_BAR",
+    "note": "5-Min-Bar: $145,883,875 notional (institutional proxy)"
+  }
+]

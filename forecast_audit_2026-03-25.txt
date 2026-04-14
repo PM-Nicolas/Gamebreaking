@@ -1,0 +1,70 @@
+[13:21:31.627] [IBKR] Verbunden  Account=DUP483609  clientId=31
+[13:21:33.230] [IBKR] EUR/USD = 1.1597
+[13:21:33.231] [INFO] Überwache forecast_signals.json alle 3.0s
+[13:21:33.231] [INFO] Manuelle Freigabe: 'y' = bestätigen  |  'n' = ablehnen
+[14:54:52.380] [IBKR] Verbunden  Account=DUP483609  clientId=31
+[14:54:54.532] [IBKR] EUR/USD = 1.1575
+[14:54:54.533] [INFO] Überwache forecast_signals.json alle 3.0s
+[14:54:54.533] [INFO] Manuelle Freigabe: 'y' = bestätigen  |  'n' = ablehnen
+[14:55:46.213] [IBKR] Verbunden  Account=DUP483609  clientId=31
+[14:55:47.760] [IBKR] EUR/USD = 1.1574
+[14:55:47.763] [INFO] Überwache forecast_signals.json alle 3.0s
+[14:55:47.763] [INFO] Manuelle Freigabe: 'y' = bestätigen  |  'n' = ablehnen
+[14:56:20.663] [IBKR] Verbunden  Account=DUP483609  clientId=31
+[14:56:22.200] [IBKR] EUR/USD = 1.1574
+[14:56:22.201] [INFO] Überwache forecast_signals.json alle 3.0s
+[14:56:22.202] [INFO] Manuelle Freigabe: 'y' = bestätigen  |  'n' = ablehnen
+[15:01:02.603] [EXCEL] Keine Trades heute — kein Export
+[15:09:41.353] [IBKR] Verbunden  Account=DUP483609  clientId=31
+[15:09:43.490] [IBKR] EUR/USD = 1.1575
+[15:09:43.491] [INFO] Überwache forecast_signals.json alle 3.0s
+[15:09:43.491] [INFO] Manuelle Freigabe: 'y' = bestätigen  |  'n' = ablehnen
+[15:34:41.874] [IBKR] Verbunden  Account=DUP483609  clientId=31
+[15:34:44.016] [IBKR] EUR/USD = 1.1583
+[15:34:44.017] [INFO] Überwache forecast_signals.json alle 3.0s
+[15:34:44.018] [INFO] Manuelle Freigabe: 'y' = bestätigen  |  'n' = ablehnen
+[15:35:39.444] [IBKR] Verbunden  Account=DUP483609  clientId=31
+[15:35:40.999] [IBKR] EUR/USD = 1.1579
+[15:35:40.999] [INFO] Überwache forecast_signals.json alle 3.0s
+[15:35:41.000] [INFO] Manuelle Freigabe: 'y' = bestätigen  |  'n' = ablehnen
+[15:40:54.551] [EXCEL] Keine Trades heute — kein Export
+[15:45:30.214] [IBKR] Verbunden  Account=DUP483609  clientId=31
+[15:45:31.768] [IBKR] EUR/USD = 1.1579
+[15:45:31.768] [INFO] Überwache forecast_signals.json alle 3.0s
+[15:45:31.769] [INFO] Manuelle Freigabe: 'y' = bestätigen  |  'n' = ablehnen
+[17:30:04.087] [IBKR] Verbindung fehlgeschlagen: [WinError 1225] Der Remotecomputer hat die Netzwerkverbindung abgelehnt
+[17:30:04.088] [FATAL] Kein IBKR – Executor beendet.
+[17:30:20.049] [IBKR] Verbindung fehlgeschlagen: [WinError 1225] Der Remotecomputer hat die Netzwerkverbindung abgelehnt
+[17:30:20.050] [FATAL] Kein IBKR – Executor beendet.
+[17:30:34.048] [IBKR] Verbindung fehlgeschlagen: [WinError 1225] Der Remotecomputer hat die Netzwerkverbindung abgelehnt
+[17:30:34.048] [FATAL] Kein IBKR – Executor beendet.
+[17:33:30.953] [IBKR] Verbindung fehlgeschlagen: [WinError 1225] Der Remotecomputer hat die Netzwerkverbindung abgelehnt
+[17:33:30.954] [FATAL] Kein IBKR – Executor beendet.
+[17:33:46.859] [IBKR] Verbindung fehlgeschlagen: [WinError 1225] Der Remotecomputer hat die Netzwerkverbindung abgelehnt
+[17:33:46.860] [FATAL] Kein IBKR – Executor beendet.
+[17:34:00.845] [IBKR] Verbindung fehlgeschlagen: [WinError 1225] Der Remotecomputer hat die Netzwerkverbindung abgelehnt
+[17:34:00.845] [FATAL] Kein IBKR – Executor beendet.
+[17:34:14.915] [IBKR] Verbindung fehlgeschlagen: [WinError 1225] Der Remotecomputer hat die Netzwerkverbindung abgelehnt
+[17:34:14.916] [FATAL] Kein IBKR – Executor beendet.
+[17:34:28.851] [IBKR] Verbindung fehlgeschlagen: [WinError 1225] Der Remotecomputer hat die Netzwerkverbindung abgelehnt
+[17:34:28.852] [FATAL] Kein IBKR – Executor beendet.
+[17:34:42.860] [IBKR] Verbindung fehlgeschlagen: [WinError 1225] Der Remotecomputer hat die Netzwerkverbindung abgelehnt
+[17:34:42.861] [FATAL] Kein IBKR – Executor beendet.
+[17:34:56.151] [EXCEL] Keine Trades heute — kein Export
+[17:34:56.893] [IBKR] Verbindung fehlgeschlagen: [WinError 1225] Der Remotecomputer hat die Netzwerkverbindung abgelehnt
+[17:45:30.855] [PAPER] Kein IBKR – Paper-Portfolio geladen  Equity=10000.00 USD
+[17:45:30.855] [INFO] Überwache forecast_signals.json alle 3.0s
+[17:45:30.855] [INFO] Manuelle Freigabe: 'y' = bestätigen  |  'n' = ablehnen
+[17:46:35.340] [PAPER] Kein IBKR – Paper-Portfolio geladen  Equity=10000.00 USD
+[17:46:35.340] [INFO] Überwache forecast_signals.json alle 3.0s
+[17:46:35.341] [INFO] Manuelle Freigabe: 'y' = bestätigen  |  'n' = ablehnen
+[17:46:55.156] [PAPER] Kein IBKR – Paper-Portfolio geladen  Equity=10000.00 USD
+[17:46:55.157] [INFO] Überwache forecast_signals.json alle 3.0s
+[17:46:55.157] [INFO] Manuelle Freigabe: 'y' = bestätigen  |  'n' = ablehnen
+[17:49:19.781] [PAPER] Kein IBKR – Paper-Portfolio geladen  Equity=10000.00 USD
+[17:49:19.782] [INFO] Überwache forecast_signals.json alle 3.0s
+[17:49:19.782] [INFO] Manuelle Freigabe: 'y' = bestätigen  |  'n' = ablehnen
+[22:00:02.941] [SHUTDOWN] shutdown.flag erkannt – exportiere Excel und beende...
+[22:00:02.982] [EXCEL] Keine Trades heute — kein Export
+[22:00:03.170] [EXCEL] Keine Trades heute — kein Export
+[22:00:03.170] [EXIT] ForecastTrader Executor beendet.

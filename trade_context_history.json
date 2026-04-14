@@ -1,0 +1,180 @@
+[
+  {
+    "trade_id": "PAPER-1774553426462",
+    "timestamp": "2026-03-26T20:30:26.470393",
+    "symbol": "HOOD",
+    "action": "BUY",
+    "qty": 1.0,
+    "price": 70.23500061035156,
+    "ai_model": "claude-opus-4-6",
+    "opportunity_score": 64,
+    "confidence": 0.5116,
+    "reasoning": "[LOCAL] RSI=14  VolRatio=0.8x  Move=+324.2%  EMA=Bearish  Conf=56%",
+    "sentiment": "bullish",
+    "risk_level": "MEDIUM",
+    "gamechanger": false,
+    "momentum_triggered": false,
+    "catalysts": [],
+    "news_context": "\nMAKRO-KONTEXT (Säule D): Regime=RISK_OFF SPY=bearish QQQ=bearish VIX=27.98(HIGH) Market-Score=0/100",
+    "social_context": {
+      "hype_score": 0,
+      "viral": false,
+      "sources": 0,
+      "mentions_preview": ""
+    },
+    "result": {
+      "pnl_delta": 0.0,
+      "outcome": "FLAT"
+    },
+    "reviewed": false
+  },
+  {
+    "trade_id": "PAPER-1774553427154",
+    "timestamp": "2026-03-26T20:30:27.168889",
+    "symbol": "RBLX",
+    "action": "BUY",
+    "qty": 1.0,
+    "price": 53.79999923706055,
+    "ai_model": "claude-opus-4-6",
+    "opportunity_score": 64,
+    "confidence": 0.5116,
+    "reasoning": "[LOCAL] RSI=14  VolRatio=0.8x  Move=+224.9%  EMA=Bearish  Conf=56%",
+    "sentiment": "bullish",
+    "risk_level": "MEDIUM",
+    "gamechanger": false,
+    "momentum_triggered": false,
+    "catalysts": [],
+    "news_context": "\nMAKRO-KONTEXT (Säule D): Regime=RISK_OFF SPY=bearish QQQ=bearish VIX=27.98(HIGH) Market-Score=0/100",
+    "social_context": {
+      "hype_score": 0,
+      "viral": false,
+      "sources": 0,
+      "mentions_preview": ""
+    },
+    "result": {
+      "pnl_delta": 0.0,
+      "outcome": "FLAT"
+    },
+    "reviewed": false
+  },
+  {
+    "trade_id": "PAPER-1774553531651",
+    "timestamp": "2026-03-26T20:32:11.665203",
+    "symbol": "JPM",
+    "action": "BUY",
+    "qty": 1.0,
+    "price": 291.4800109863281,
+    "ai_model": "claude-opus-4-6",
+    "opportunity_score": 74,
+    "confidence": 0.5901,
+    "reasoning": "[LOCAL] RSI=22  VolRatio=2.0x  Move=-51.0%  EMA=Bearish  Conf=64%",
+    "sentiment": "bullish",
+    "risk_level": "HIGH",
+    "gamechanger": false,
+    "momentum_triggered": false,
+    "catalysts": [
+      "Vol-Spike 2.0×"
+    ],
+    "news_context": "\nMAKRO-KONTEXT (Säule D): Regime=RISK_OFF SPY=bearish QQQ=bearish VIX=27.98(HIGH) Market-Score=0/100",
+    "social_context": {
+      "hype_score": 0,
+      "viral": false,
+      "sources": 0,
+      "mentions_preview": ""
+    },
+    "result": {
+      "pnl_delta": 0.0,
+      "outcome": "FLAT"
+    },
+    "reviewed": false
+  },
+  {
+    "trade_id": "PAPER-1774553532429",
+    "timestamp": "2026-03-26T20:32:12.444283",
+    "symbol": "XOM",
+    "action": "BUY",
+    "qty": 1.0,
+    "price": 165.5399932861328,
+    "ai_model": "claude-opus-4-6",
+    "opportunity_score": 74,
+    "confidence": 0.5901,
+    "reasoning": "[LOCAL] RSI=22  VolRatio=2.0x  Move=-72.2%  EMA=Bearish  Conf=64%",
+    "sentiment": "bullish",
+    "risk_level": "HIGH",
+    "gamechanger": false,
+    "momentum_triggered": false,
+    "catalysts": [
+      "Vol-Spike 2.0×"
+    ],
+    "news_context": "\nMAKRO-KONTEXT (Säule D): Regime=RISK_OFF SPY=bearish QQQ=bearish VIX=27.98(HIGH) Market-Score=0/100",
+    "social_context": {
+      "hype_score": 0,
+      "viral": false,
+      "sources": 0,
+      "mentions_preview": ""
+    },
+    "result": {
+      "pnl_delta": 0.0,
+      "outcome": "FLAT"
+    },
+    "reviewed": false
+  },
+  {
+    "trade_id": "PAPER-1774553539254",
+    "timestamp": "2026-03-26T20:32:19.267687",
+    "symbol": "BYND",
+    "action": "BUY",
+    "qty": 50.0,
+    "price": 0.6624000072479248,
+    "ai_model": "claude-opus-4-6",
+    "opportunity_score": 65,
+    "confidence": 0.5256,
+    "reasoning": "[LOCAL] RSI=21  VolRatio=0.7x  Move=-96.9%  EMA=Bearish  Conf=58%",
+    "sentiment": "bullish",
+    "risk_level": "MEDIUM",
+    "gamechanger": false,
+    "momentum_triggered": false,
+    "catalysts": [],
+    "news_context": "\nMAKRO-KONTEXT (Säule D): Regime=RISK_OFF SPY=bearish QQQ=bearish VIX=27.98(HIGH) Market-Score=0/100",
+    "social_context": {
+      "hype_score": 0,
+      "viral": false,
+      "sources": 0,
+      "mentions_preview": ""
+    },
+    "result": {
+      "pnl_delta": 0.0,
+      "outcome": "FLAT"
+    },
+    "reviewed": false
+  },
+  {
+    "trade_id": "PAPER-1774553572436",
+    "timestamp": "2026-03-26T20:32:52.450545",
+    "symbol": "SNAP",
+    "action": "BUY",
+    "qty": 50.0,
+    "price": 3.9798998832702637,
+    "ai_model": "claude-opus-4-6",
+    "opportunity_score": 73,
+    "confidence": 0.6355,
+    "reasoning": "[LOCAL] RSI=16  VolRatio=1.9x  Move=-11.5%  EMA=Bearish  Conf=64%",
+    "sentiment": "bullish",
+    "risk_level": "MEDIUM",
+    "gamechanger": false,
+    "momentum_triggered": true,
+    "catalysts": [],
+    "news_context": "WHALE-ALERT: 5-Min-Bar mit $2,049,228 Notional (Vol: 515,529 @ $3.9750). Mögliche institutionelle Akkumulation/Distribution — sofort analysieren.",
+    "social_context": {
+      "hype_score": 0,
+      "viral": false,
+      "sources": 0,
+      "mentions_preview": ""
+    },
+    "result": {
+      "pnl_delta": 0.0,
+      "outcome": "FLAT"
+    },
+    "reviewed": false
+  }
+]

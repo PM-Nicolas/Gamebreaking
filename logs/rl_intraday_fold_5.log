@@ -1,0 +1,13 @@
+19:08:38 [INFO] [Intraday] Fold 5: Train 2025-01-01 bis 2025-09-30, Test 2025-10-01 bis 2025-12-31
+19:08:38 [INFO]   Seeds: 3  |  Timesteps/Seed: 300,000
+19:08:38 [INFO]   [Seed 1/3] PPO Intraday seed=42 ...
+19:13:20 [INFO]   [Seed 1] Val-Diagnostik: mean_ret=-0.0034%  std=0.0294%  n_rets=14395
+19:13:20 [INFO]   [Seed 1] Val-Sharpe (Intraday): -10.000
+19:13:20 [INFO]   [Seed 2/3] PPO Intraday seed=49 ...
+19:17:39 [INFO]   [Seed 2] Val-Diagnostik: mean_ret=-0.0098%  std=0.0583%  n_rets=14391
+19:17:39 [INFO]   [Seed 2] Val-Sharpe (Intraday): -10.000
+19:17:39 [INFO]   [Seed 3/3] PPO Intraday seed=56 ...
+19:22:24 [INFO]   [Seed 3] Val-Diagnostik: mean_ret=-0.0266%  std=0.0897%  n_rets=14395
+19:22:24 [INFO]   [Seed 3] Val-Sharpe (Intraday): -10.000
+19:22:24 [INFO]   Fold 5: Bestes Val-Sharpe (Intraday) = -10.000
+19:22:24 [INFO]   Intraday-Modell gespeichert: models\rl_intraday_fold_5.zip

@@ -1,0 +1,42 @@
+================================================================
+  GAMEBREAKING  –  ForecastTrader Executor
+  Modus:       PAPER (Paper-Broker)
+  Autopilot:   <= 150 EUR  |  Min-Edge: 10%  |  Min-Conf: 75%
+  Excel:       forecast_trades.xlsx  (getrennt von trading_stats.xlsx)
+  Audit-Log:   forecast_audit_2026-03-25.txt
+================================================================
+[17:49:19.781] [PAPER] Kein IBKR – Paper-Portfolio geladen  Equity=10000.00 USD
+[17:49:19.782] [INFO] Überwache forecast_signals.json alle 3.0s
+[17:49:19.782] [INFO] Manuelle Freigabe: 'y' = bestätigen  |  'n' = ablehnen
+
+[EXIT] Exportiere Excel vor Beenden...
+[22:00:02.982] [EXCEL] Keine Trades heute — kein Export
+[EXIT] forecast_executor.py beendet.
+================================================================
+  GAMEBREAKING  –  ForecastTrader Executor
+  Modus:       PAPER (Paper-Broker)
+  Autopilot:   <= 150 EUR  |  Min-Edge: 10%  |  Min-Conf: 75%
+  Excel:       forecast_trades.xlsx  (getrennt von trading_stats.xlsx)
+  Audit-Log:   forecast_audit_2026-03-26.txt
+================================================================
+[08:23:30.212] [PAPER] Kein IBKR – Paper-Portfolio geladen  Equity=10000.00 USD
+[08:23:30.212] [INFO] Überwache forecast_signals.json alle 3.0s
+[08:23:30.213] [INFO] Manuelle Freigabe: 'y' = bestätigen  |  'n' = ablehnen
+
+[EXIT] Exportiere Excel vor Beenden...
+[20:21:01.105] [EXCEL] Keine Trades heute — kein Export
+[EXIT] forecast_executor.py beendet.
+================================================================
+  GAMEBREAKING  –  ForecastTrader Executor
+  Modus:       PAPER (Paper-Broker)
+  Autopilot:   <= 150 EUR  |  Min-Edge: 10%  |  Min-Conf: 75%
+  Excel:       forecast_trades.xlsx  (getrennt von trading_stats.xlsx)
+  Audit-Log:   forecast_audit_2026-03-26.txt
+================================================================
+[20:30:14.713] [PAPER] Kein IBKR – Paper-Portfolio geladen  Equity=10000.00 USD
+[20:30:14.713] [INFO] Überwache forecast_signals.json alle 3.0s
+[20:30:14.713] [INFO] Manuelle Freigabe: 'y' = bestätigen  |  'n' = ablehnen
+
+[EXIT] Exportiere Excel vor Beenden...
+[23:23:06.170] [EXCEL] Keine Trades heute — kein Export
+[EXIT] forecast_executor.py beendet.

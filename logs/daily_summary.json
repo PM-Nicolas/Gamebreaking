@@ -1,0 +1,56 @@
+[
+  {
+    "date": "2026-04-02",
+    "mode": "paper",
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "tickers": [
+      "AAPL",
+      "MSFT",
+      "NVDA",
+      "AMD",
+      "TSLA",
+      "AMZN",
+      "GOOGL",
+      "META",
+      "XOM",
+      "WMT",
+      "UNH",
+      "BTC/USD",
+      "ETH/USD",
+      "SOL/USD",
+      "ADA/USD",
+      "XRP/USD",
+      "ES",
+      "NQ",
+      "GC",
+      "CL"
+    ],
+    "dry_run": false
+  },
+  {
+    "date": "2026-04-03",
+    "mode": "paper",
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "tickers": [
+      "AAPL",
+      "MSFT",
+      "NVDA",
+      "AMD",
+      "TSLA",
+      "AMZN",
+      "GOOGL",
+      "META",
+      "XOM",
+      "WMT",
+      "UNH",
+      "BTC/USD",
+      "ETH/USD",
+      "SOL/USD",
+      "ADA/USD",
+      "XRP/USD"
+    ],
+    "dry_run": false
+  }
+]

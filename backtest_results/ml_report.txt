@@ -1,0 +1,18 @@
+==================================================================
+  ML-BACKTEST REPORT
+  Zeitraum: 2016-01-01 bis 2026-03-26
+  Ticker:   11
+==================================================================
+  total_return_pct               11.36
+  cagr_pct                       1.18
+  sharpe                         0.281
+  sortino                        0.114
+  calmar                         0.118
+  max_drawdown_pct               -10.02
+  win_rate_pct                   54.55
+  profit_factor                  1.631
+  n_trades                       33
+  avg_win_usd                    166.13
+  avg_loss_usd                   -122.25
+  avg_hold_days                  14.5
+  final_equity                   11135.84

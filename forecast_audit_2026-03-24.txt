@@ -1,0 +1,40 @@
+[08:12:28.426] [IBKR] Verbindung fehlgeschlagen: [WinError 1225] Der Remotecomputer hat die Netzwerkverbindung abgelehnt
+[08:12:28.427] [FATAL] Kein IBKR – Executor beendet.
+[08:13:40.034] [IBKR] Verbunden  Account=DUP483609  clientId=31
+[08:13:41.779] [IBKR] EUR/USD = 1.1612
+[08:13:41.779] [INFO] Überwache forecast_signals.json alle 3.0s
+[08:13:41.780] [INFO] Manuelle Freigabe: 'y' = bestätigen  |  'n' = ablehnen
+[18:04:55.411] [IBKR] Verbindung fehlgeschlagen: [WinError 1225] Der Remotecomputer hat die Netzwerkverbindung abgelehnt
+[18:04:55.412] [FATAL] Kein IBKR – Executor beendet.
+[18:06:27.616] [IBKR] Verbunden  Account=DUP483609  clientId=31
+[18:06:29.349] [IBKR] EUR/USD = 1.1565
+[18:06:29.349] [INFO] Überwache forecast_signals.json alle 3.0s
+[18:06:29.350] [INFO] Manuelle Freigabe: 'y' = bestätigen  |  'n' = ablehnen
+[18:24:11.629] [IBKR] Verbunden  Account=DUP483609  clientId=31
+[18:24:13.161] [IBKR] EUR/USD = 1.1571
+[18:24:13.161] [INFO] Überwache forecast_signals.json alle 3.0s
+[18:24:13.162] [INFO] Manuelle Freigabe: 'y' = bestätigen  |  'n' = ablehnen
+[18:35:23.474] [EXCEL] Keine Trades heute — kein Export
+[18:47:49.183] [IBKR] Verbunden  Account=DUP483609  clientId=31
+[18:47:50.729] [IBKR] EUR/USD = 1.1566
+[18:47:50.730] [INFO] Überwache forecast_signals.json alle 3.0s
+[18:47:50.730] [INFO] Manuelle Freigabe: 'y' = bestätigen  |  'n' = ablehnen
+[18:49:50.390] [IBKR] Verbunden  Account=DUP483609  clientId=31
+[18:49:52.506] [IBKR] EUR/USD = 1.1567
+[18:49:52.507] [INFO] Überwache forecast_signals.json alle 3.0s
+[18:49:52.508] [INFO] Manuelle Freigabe: 'y' = bestätigen  |  'n' = ablehnen
+[18:50:13.313] [EXCEL] Keine Trades heute — kein Export
+[18:50:40.991] [IBKR] Verbunden  Account=DUP483609  clientId=31
+[18:50:42.534] [IBKR] EUR/USD = 1.1566
+[18:50:42.535] [INFO] Überwache forecast_signals.json alle 3.0s
+[18:50:42.536] [INFO] Manuelle Freigabe: 'y' = bestätigen  |  'n' = ablehnen
+[19:31:11.970] [EXCEL] Keine Trades heute — kein Export
+[20:09:55.211] [IBKR] Verbunden  Account=DUP483609  clientId=31
+[20:09:56.753] [IBKR] EUR/USD = 1.1591
+[20:09:56.754] [INFO] Überwache forecast_signals.json alle 3.0s
+[20:09:56.755] [INFO] Manuelle Freigabe: 'y' = bestätigen  |  'n' = ablehnen
+[20:10:26.586] [IBKR] Verbunden  Account=DUP483609  clientId=31
+[20:10:28.711] [IBKR] EUR/USD = 1.1592
+[20:10:28.712] [INFO] Überwache forecast_signals.json alle 3.0s
+[20:10:28.712] [INFO] Manuelle Freigabe: 'y' = bestätigen  |  'n' = ablehnen
+[20:46:35.926] [EXCEL] Keine Trades heute — kein Export

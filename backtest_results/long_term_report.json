@@ -1,0 +1,227 @@
+{
+  "sharpe_ratio": 0.2407,
+  "total_return_pct": 1394.42,
+  "max_drawdown_pct": -70.04,
+  "win_rate": 0.3531,
+  "profit_factor": 12.0795,
+  "n_trades": 5446,
+  "avg_trade_duration_bars": 600.1,
+  "avg_win_pct": 11.246,
+  "avg_loss_pct": -0.217,
+  "final_equity": 149442.29,
+  "initial_capital": 10000.0,
+  "performance_per_ticker": {
+    "ADA-USD": {
+      "n_trades": 11,
+      "win_rate": 0.2727272727272727,
+      "total_pnl": -73.34
+    },
+    "TSLA": {
+      "n_trades": 1035,
+      "win_rate": 0.41256038647342996,
+      "total_pnl": 19310.31
+    },
+    "AMD": {
+      "n_trades": 1160,
+      "win_rate": 0.3732758620689655,
+      "total_pnl": 15935.24
+    },
+    "UNH": {
+      "n_trades": 184,
+      "win_rate": 0.33152173913043476,
+      "total_pnl": 2742.95
+    },
+    "NVDA": {
+      "n_trades": 913,
+      "win_rate": 0.3964950711938664,
+      "total_pnl": 12268.15
+    },
+    "XOM": {
+      "n_trades": 244,
+      "win_rate": 0.3483606557377049,
+      "total_pnl": 2047.12
+    },
+    "BTC-USD": {
+      "n_trades": 12,
+      "win_rate": 0.4166666666666667,
+      "total_pnl": -91.01
+    },
+    "ETH-USD": {
+      "n_trades": 4,
+      "win_rate": 0.75,
+      "total_pnl": 73227.9
+    },
+    "AMZN": {
+      "n_trades": 391,
+      "win_rate": 0.27877237851662406,
+      "total_pnl": 3607.07
+    },
+    "META": {
+      "n_trades": 495,
+      "win_rate": 0.3111111111111111,
+      "total_pnl": 3876.98
+    },
+    "MSFT": {
+      "n_trades": 249,
+      "win_rate": 0.285140562248996,
+      "total_pnl": 1618.28
+    },
+    "GOOGL": {
+      "n_trades": 258,
+      "win_rate": 0.24031007751937986,
+      "total_pnl": 1932.03
+    },
+    "XRP-USD": {
+      "n_trades": 21,
+      "win_rate": 0.47619047619047616,
+      "total_pnl": -25.04
+    },
+    "WMT": {
+      "n_trades": 117,
+      "win_rate": 0.3333333333333333,
+      "total_pnl": 1207.55
+    },
+    "AAPL": {
+      "n_trades": 352,
+      "win_rate": 0.28125,
+      "total_pnl": 1858.21
+    }
+  },
+  "performance_per_regime": {},
+  "performance_per_asset_class": {
+    "Aktien": {
+      "n_trades": 5398,
+      "win_rate": 0.3523527232308262,
+      "total_pnl": 66403.89,
+      "symbols": [
+        "AAPL",
+        "AMD",
+        "AMZN",
+        "GOOGL",
+        "META",
+        "MSFT",
+        "NVDA",
+        "TSLA",
+        "UNH",
+        "WMT",
+        "XOM"
+      ]
+    },
+    "Crypto": {
+      "n_trades": 48,
+      "win_rate": 0.4375,
+      "total_pnl": 73038.51,
+      "symbols": [
+        "ADA-USD",
+        "BTC-USD",
+        "ETH-USD",
+        "XRP-USD"
+      ]
+    }
+  },
+  "equity_curve_length": 715330,
+  "bar_minutes": 15,
+  "start_date": "2016-01-01",
+  "end_date": "2026-03-29",
+  "per_year": {
+    "2023": {
+      "return_pct": 8.49,
+      "sharpe": 0.575,
+      "max_drawdown": -7.18,
+      "win_rate": 34.4,
+      "profit_factor": 8.235,
+      "n_trades": 628,
+      "total_pnl": 8004.05,
+      "start_equity": 116739.52,
+      "end_equity": 126645.27
+    },
+    "2024": {
+      "return_pct": 41.45,
+      "sharpe": 0.282,
+      "max_drawdown": -31.0,
+      "win_rate": 46.3,
+      "profit_factor": 8.674,
+      "n_trades": 518,
+      "total_pnl": 14420.31,
+      "start_equity": 127138.01,
+      "end_equity": 179842.16
+    },
+    "2025": {
+      "return_pct": 0.24,
+      "sharpe": 0.064,
+      "max_drawdown": -40.88,
+      "win_rate": 53.8,
+      "profit_factor": 7.041,
+      "n_trades": 351,
+      "total_pnl": 14829.22,
+      "start_equity": 180797.74,
+      "end_equity": 181240.06
+    },
+    "2026": {
+      "return_pct": -17.67,
+      "sharpe": -0.579,
+      "max_drawdown": -28.05,
+      "win_rate": 72.7,
+      "profit_factor": 8.276,
+      "n_trades": 66,
+      "total_pnl": 4185.0,
+      "start_equity": 181525.22,
+      "end_equity": 149442.7
+    }
+  },
+  "per_asset_class": {
+    "Aktien": {
+      "n_trades": 5398,
+      "win_rate": 0.3523527232308262,
+      "total_pnl": 66403.89,
+      "symbols": [
+        "AAPL",
+        "AMD",
+        "AMZN",
+        "GOOGL",
+        "META",
+        "MSFT",
+        "NVDA",
+        "TSLA",
+        "UNH",
+        "WMT",
+        "XOM"
+      ]
+    },
+    "Crypto": {
+      "n_trades": 48,
+      "win_rate": 0.4375,
+      "total_pnl": 73038.51,
+      "symbols": [
+        "ADA-USD",
+        "BTC-USD",
+        "ETH-USD",
+        "XRP-USD"
+      ]
+    }
+  },
+  "tickers": [
+    "AAPL",
+    "MSFT",
+    "NVDA",
+    "AMD",
+    "TSLA",
+    "AMZN",
+    "GOOGL",
+    "META",
+    "XOM",
+    "WMT",
+    "UNH",
+    "BTC-USD",
+    "ETH-USD",
+    "XRP-USD",
+    "ADA-USD",
+    "SOL-USD"
+  ],
+  "reference": {
+    "sharpe": 3.218,
+    "return_pct": 58.21,
+    "label": "15-Monate (Run 4, 20/40 Cap)"
+  },
+  "runtime_total_s": 8066.0
+}

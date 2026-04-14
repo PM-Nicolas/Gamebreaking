@@ -1,0 +1,13 @@
+18:55:10 [INFO] [Intraday] Fold 4: Train 2024-10-01 bis 2025-06-30, Test 2025-07-01 bis 2025-09-30
+18:55:10 [INFO]   Seeds: 3  |  Timesteps/Seed: 300,000
+18:55:10 [INFO]   [Seed 1/3] PPO Intraday seed=42 ...
+18:59:34 [INFO]   [Seed 1] Val-Diagnostik: mean_ret=-0.0001%  std=0.0179%  n_rets=14400
+18:59:34 [INFO]   [Seed 1] Val-Sharpe (Intraday): -0.444
+18:59:34 [INFO]   [Seed 2/3] PPO Intraday seed=49 ...
+19:03:59 [INFO]   [Seed 2] Val-Diagnostik: mean_ret=0.0000%  std=0.0057%  n_rets=14400
+19:03:59 [INFO]   [Seed 2] Val-Sharpe (Intraday): 1.016
+19:03:59 [INFO]   [Seed 3/3] PPO Intraday seed=56 ...
+19:08:38 [INFO]   [Seed 3] Val-Diagnostik: std≤1e-9 oder n<50 -> HOLD-Agent (keine Trades)
+19:08:38 [INFO]   [Seed 3] Val-Sharpe (Intraday): 0.000
+19:08:38 [INFO]   Fold 4: Bestes Val-Sharpe (Intraday) = 1.016
+19:08:38 [INFO]   Intraday-Modell gespeichert: models\rl_intraday_fold_4.zip

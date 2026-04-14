@@ -1,0 +1,1091 @@
+[
+  {
+    "timestamp": "2026-04-01T14:57:17.195935",
+    "equity": 10000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-01T17:07:19.951285",
+    "equity": 10000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-01T17:07:54.817992",
+    "equity": 10000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-01T17:16:46.400375",
+    "equity": 10000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-01T22:06:56.928678",
+    "equity": 10000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-01T22:15:01.742778",
+    "equity": 10000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-01T22:18:19.985419",
+    "equity": 10000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-02T12:24:05.461175",
+    "equity": 10000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-02T12:30:01.613986",
+    "equity": 10000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-02T12:45:02.134646",
+    "equity": 10000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-02T13:04:16.723080",
+    "equity": 10000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-02T13:14:49.916362",
+    "equity": 10000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-02T13:15:01.598436",
+    "equity": 10000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-02T13:18:23.599113",
+    "equity": 10000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-02T13:20:39.247495",
+    "equity": 10000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-02T13:30:06.493472",
+    "equity": 10000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-02T13:45:03.898955",
+    "equity": 10000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-02T13:47:03.889391",
+    "equity": 10000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-02T13:51:03.223749",
+    "equity": 10000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-02T13:53:28.379526",
+    "equity": 10000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-02T13:57:29.304737",
+    "equity": 10000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-02T14:00:14.055040",
+    "equity": 10000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-02T14:04:07.826257",
+    "equity": 10000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-02T14:15:03.906438",
+    "equity": 10000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-02T14:30:03.841827",
+    "equity": 10000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-02T14:45:04.012556",
+    "equity": 10000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-02T15:00:04.057038",
+    "equity": 10000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-02T15:15:03.975179",
+    "equity": 10000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-02T15:30:04.171092",
+    "equity": 10000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-02T15:45:03.959760",
+    "equity": 10000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-02T16:00:03.983447",
+    "equity": 10000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-02T16:15:04.018597",
+    "equity": 10000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-02T16:30:04.093495",
+    "equity": 10000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-02T16:45:04.284271",
+    "equity": 10000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-02T17:00:03.953845",
+    "equity": 10000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-02T17:15:04.164163",
+    "equity": 10000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-02T17:30:03.999711",
+    "equity": 10000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-02T17:45:04.006090",
+    "equity": 10000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-02T18:00:04.051393",
+    "equity": 10000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-02T18:15:04.290541",
+    "equity": 10000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-02T18:30:04.119326",
+    "equity": 10000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-02T18:45:04.074708",
+    "equity": 10000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-02T19:00:04.094218",
+    "equity": 10000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-02T19:01:41.775787",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-02T19:15:04.011016",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-02T19:30:04.159710",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-02T19:45:04.048592",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-02T20:00:01.803872",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-02T20:15:01.829099",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-02T20:30:01.121563",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-02T20:55:30.244750",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-02T21:00:01.634417",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-02T21:05:03.628251",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-03T08:35:59.476244",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-03T08:45:01.608712",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-03T09:00:02.128997",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-03T09:15:01.650939",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-03T09:30:01.655053",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-03T09:45:01.637366",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-03T10:00:01.631733",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-03T10:15:01.638297",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-03T10:30:01.604510",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-03T10:45:01.634607",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-03T11:00:01.602979",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-03T11:15:01.646820",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-03T11:30:01.610404",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-03T11:45:01.656962",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-03T12:00:01.671954",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-03T12:15:01.656439",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-03T12:30:01.701416",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-03T12:45:01.658296",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-03T13:00:06.253009",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-03T13:15:01.648325",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-03T13:30:07.620394",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-03T13:45:03.440869",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-03T14:00:03.357694",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-03T14:15:03.568172",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-03T14:30:03.777829",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-03T14:45:03.462731",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-03T14:50:08.995890",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-03T15:00:03.344582",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-03T15:01:15.598936",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-03T15:08:52.203785",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-03T15:15:03.296422",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-03T15:30:03.355251",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-03T15:45:03.379703",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-03T16:00:03.489740",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-03T16:15:03.335622",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-03T16:30:03.509486",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-03T16:45:03.627850",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-03T17:00:03.429357",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-03T17:15:03.390659",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-03T17:30:03.362347",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-03T17:45:03.535922",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-03T18:00:03.609617",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-03T18:15:03.482199",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-03T18:30:03.502314",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-03T18:45:03.527909",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-03T19:00:03.399652",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-03T19:15:03.397058",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-03T19:30:03.442503",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-03T19:45:03.505730",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-03T20:00:01.651989",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-03T20:15:01.651374",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-03T20:30:01.672214",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-03T20:45:01.669790",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-03T21:00:02.226174",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-03T21:15:02.091202",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-03T21:30:01.850785",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-03T21:45:02.022304",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-03T21:45:38.755950",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-04T10:04:58.521538",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-04T10:15:01.670511",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-04T10:30:02.314480",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-04T10:45:01.865237",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-04T11:00:01.831564",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-04T11:15:01.781976",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-04T11:30:02.048180",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-04T11:45:01.728825",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-04T12:00:01.749769",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  },
+  {
+    "timestamp": "2026-04-04T12:15:01.724009",
+    "equity": 12000.0,
+    "daily_pnl": 0.0,
+    "daily_trades": 0,
+    "drawdown": 0.0,
+    "open_positions": 0,
+    "positions": {}
+  }
+]

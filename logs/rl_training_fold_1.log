@@ -1,0 +1,10 @@
+08:11:59 [INFO] Fold 1: Train 2023-01-01 bis 2025-12-31, Test 2026-01-01 bis 2026-12-31
+08:11:59 [INFO]   Seeds: 3  |  Timesteps/Seed: 500,000
+08:11:59 [INFO]   [Seed 1/3] PPO seed=42 ...
+08:51:42 [INFO]   [Seed 1] Val-Sharpe: 0.980
+08:51:42 [INFO]   [Seed 2/3] PPO seed=49 ...
+09:30:59 [INFO]   [Seed 2] Val-Sharpe: 1.506
+09:30:59 [INFO]   [Seed 3/3] PPO seed=56 ...
+10:10:20 [INFO]   [Seed 3] Val-Sharpe: 1.075
+10:10:20 [INFO]   Fold 1: Bestes Val-Sharpe = 1.506
+10:10:20 [INFO]   Modell gespeichert: models\rl_agent_fold_1.zip

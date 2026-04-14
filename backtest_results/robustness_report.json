@@ -1,0 +1,924 @@
+{
+  "run_date": "2026-04-01",
+  "verdict": "ROBUST",
+  "findings": [
+    "Keine signifikanten Schwachstellen gefunden."
+  ],
+  "base_metrics": {
+    "sharpe_ratio": 2.4826,
+    "total_return_pct": 46.57,
+    "max_drawdown_pct": -2.21,
+    "win_rate": 0.2156,
+    "profit_factor": 2.414,
+    "n_trades": 3089,
+    "avg_trade_duration_bars": 25.8,
+    "avg_win_pct": 1.37,
+    "avg_loss_pct": -0.179,
+    "final_equity": 14656.79,
+    "initial_capital": 10000.0,
+    "performance_per_ticker": {
+      "AMD": {
+        "n_trades": 959,
+        "win_rate": 0.21063607924921793,
+        "total_pnl": 1419.04
+      },
+      "AAPL": {
+        "n_trades": 171,
+        "win_rate": 0.26900584795321636,
+        "total_pnl": 366.65
+      },
+      "TSLA": {
+        "n_trades": 1260,
+        "win_rate": 0.2,
+        "total_pnl": 1678.87
+      },
+      "NVDA": {
+        "n_trades": 699,
+        "win_rate": 0.2374821173104435,
+        "total_pnl": 1192.12
+      }
+    },
+    "performance_per_regime": {},
+    "equity_curve_length": 70401,
+    "bar_minutes": 15
+  },
+  "threshold_results": [
+    {
+      "label": "Offset -0.05",
+      "offset": -0.05,
+      "n_long": 10680,
+      "n_short": 10106,
+      "n_neutral": 260816,
+      "sharpe_ratio": 2.2575,
+      "total_return_pct": 43.63,
+      "max_drawdown_pct": -2.88,
+      "win_rate": 0.1871,
+      "profit_factor": 1.8928,
+      "n_trades": 5282,
+      "avg_trade_duration_bars": 21.2,
+      "avg_win_pct": 1.2,
+      "avg_loss_pct": -0.168,
+      "final_equity": 14362.62,
+      "initial_capital": 10000.0,
+      "performance_per_ticker": {
+        "AMD": {
+          "n_trades": 1582,
+          "win_rate": 0.18710493046776233,
+          "total_pnl": 1292.34
+        },
+        "AAPL": {
+          "n_trades": 348,
+          "win_rate": 0.21839080459770116,
+          "total_pnl": 312.09
+        },
+        "TSLA": {
+          "n_trades": 2085,
+          "win_rate": 0.17793764988009592,
+          "total_pnl": 1619.85
+        },
+        "NVDA": {
+          "n_trades": 1267,
+          "win_rate": 0.19337016574585636,
+          "total_pnl": 1138.03
+        }
+      },
+      "performance_per_regime": {},
+      "equity_curve_length": 70401,
+      "bar_minutes": 15
+    },
+    {
+      "label": "Offset -0.02",
+      "offset": -0.02,
+      "n_long": 8215,
+      "n_short": 8041,
+      "n_neutral": 265346,
+      "sharpe_ratio": 2.4724,
+      "total_return_pct": 47.91,
+      "max_drawdown_pct": -2.29,
+      "win_rate": 0.2052,
+      "profit_factor": 2.2023,
+      "n_trades": 3958,
+      "avg_trade_duration_bars": 24.3,
+      "avg_win_pct": 1.293,
+      "avg_loss_pct": -0.174,
+      "final_equity": 14790.88,
+      "initial_capital": 10000.0,
+      "performance_per_ticker": {
+        "AMD": {
+          "n_trades": 1183,
+          "win_rate": 0.20710059171597633,
+          "total_pnl": 1395.12
+        },
+        "AAPL": {
+          "n_trades": 235,
+          "win_rate": 0.26382978723404255,
+          "total_pnl": 429.69
+        },
+        "TSLA": {
+          "n_trades": 1618,
+          "win_rate": 0.18974042027194066,
+          "total_pnl": 1732.94
+        },
+        "NVDA": {
+          "n_trades": 922,
+          "win_rate": 0.21475054229934923,
+          "total_pnl": 1233.27
+        }
+      },
+      "performance_per_regime": {},
+      "equity_curve_length": 70401,
+      "bar_minutes": 15
+    },
+    {
+      "label": "Offset +/-0.00",
+      "offset": 0.0,
+      "n_long": 6547,
+      "n_short": 6753,
+      "n_neutral": 268302,
+      "sharpe_ratio": 2.4826,
+      "total_return_pct": 46.57,
+      "max_drawdown_pct": -2.21,
+      "win_rate": 0.2156,
+      "profit_factor": 2.414,
+      "n_trades": 3089,
+      "avg_trade_duration_bars": 25.8,
+      "avg_win_pct": 1.37,
+      "avg_loss_pct": -0.179,
+      "final_equity": 14656.79,
+      "initial_capital": 10000.0,
+      "performance_per_ticker": {
+        "AMD": {
+          "n_trades": 959,
+          "win_rate": 0.21063607924921793,
+          "total_pnl": 1419.04
+        },
+        "AAPL": {
+          "n_trades": 171,
+          "win_rate": 0.26900584795321636,
+          "total_pnl": 366.65
+        },
+        "TSLA": {
+          "n_trades": 1260,
+          "win_rate": 0.2,
+          "total_pnl": 1678.87
+        },
+        "NVDA": {
+          "n_trades": 699,
+          "win_rate": 0.2374821173104435,
+          "total_pnl": 1192.12
+        }
+      },
+      "performance_per_regime": {},
+      "equity_curve_length": 70401,
+      "bar_minutes": 15
+    },
+    {
+      "label": "Offset +0.02",
+      "offset": 0.02,
+      "n_long": 5778,
+      "n_short": 6345,
+      "n_neutral": 269479,
+      "sharpe_ratio": 2.5374,
+      "total_return_pct": 47.65,
+      "max_drawdown_pct": -2.21,
+      "win_rate": 0.2332,
+      "profit_factor": 2.5388,
+      "n_trades": 2680,
+      "avg_trade_duration_bars": 28.5,
+      "avg_win_pct": 1.409,
+      "avg_loss_pct": -0.187,
+      "final_equity": 14765.19,
+      "initial_capital": 10000.0,
+      "performance_per_ticker": {
+        "AMD": {
+          "n_trades": 824,
+          "win_rate": 0.2342233009708738,
+          "total_pnl": 1479.35
+        },
+        "AAPL": {
+          "n_trades": 140,
+          "win_rate": 0.30714285714285716,
+          "total_pnl": 361.28
+        },
+        "TSLA": {
+          "n_trades": 1081,
+          "win_rate": 0.21461609620721553,
+          "total_pnl": 1742.2
+        },
+        "NVDA": {
+          "n_trades": 635,
+          "win_rate": 0.247244094488189,
+          "total_pnl": 1182.21
+        }
+      },
+      "performance_per_regime": {},
+      "equity_curve_length": 70401,
+      "bar_minutes": 15
+    },
+    {
+      "label": "Offset +0.05",
+      "offset": 0.05,
+      "n_long": 5033,
+      "n_short": 5744,
+      "n_neutral": 270825,
+      "sharpe_ratio": 2.6438,
+      "total_return_pct": 49.64,
+      "max_drawdown_pct": -2.21,
+      "win_rate": 0.2512,
+      "profit_factor": 2.7853,
+      "n_trades": 2225,
+      "avg_trade_duration_bars": 31.6,
+      "avg_win_pct": 1.505,
+      "avg_loss_pct": -0.192,
+      "final_equity": 14963.69,
+      "initial_capital": 10000.0,
+      "performance_per_ticker": {
+        "AMD": {
+          "n_trades": 660,
+          "win_rate": 0.2636363636363636,
+          "total_pnl": 1640.82
+        },
+        "AAPL": {
+          "n_trades": 117,
+          "win_rate": 0.3076923076923077,
+          "total_pnl": 293.08
+        },
+        "TSLA": {
+          "n_trades": 901,
+          "win_rate": 0.2253052164261931,
+          "total_pnl": 1790.24
+        },
+        "NVDA": {
+          "n_trades": 547,
+          "win_rate": 0.26691042047531993,
+          "total_pnl": 1239.43
+        }
+      },
+      "performance_per_regime": {},
+      "equity_curve_length": 70401,
+      "bar_minutes": 15
+    }
+  ],
+  "h1_metrics": {
+    "sharpe_ratio": 2.5634,
+    "total_return_pct": 27.88,
+    "max_drawdown_pct": -1.89,
+    "win_rate": 0.2391,
+    "profit_factor": 2.2841,
+    "n_trades": 1740,
+    "avg_trade_duration_bars": 28.8,
+    "avg_win_pct": 1.378,
+    "avg_loss_pct": -0.198,
+    "final_equity": 12787.83,
+    "initial_capital": 10000.0,
+    "performance_per_ticker": {
+      "AMD": {
+        "n_trades": 314,
+        "win_rate": 0.27388535031847133,
+        "total_pnl": 600.38
+      },
+      "AAPL": {
+        "n_trades": 122,
+        "win_rate": 0.3114754098360656,
+        "total_pnl": 179.31
+      },
+      "TSLA": {
+        "n_trades": 792,
+        "win_rate": 0.22348484848484848,
+        "total_pnl": 1204.2
+      },
+      "NVDA": {
+        "n_trades": 512,
+        "win_rate": 0.224609375,
+        "total_pnl": 803.8
+      }
+    },
+    "performance_per_regime": {},
+    "equity_curve_length": 34992,
+    "bar_minutes": 15,
+    "_label": "H1 2024-10-01-2025-06-28"
+  },
+  "h2_metrics": {
+    "sharpe_ratio": 2.8144,
+    "total_return_pct": 15.9,
+    "max_drawdown_pct": -1.33,
+    "win_rate": 0.1893,
+    "profit_factor": 2.8561,
+    "n_trades": 1352,
+    "avg_trade_duration_bars": 21.9,
+    "avg_win_pct": 1.352,
+    "avg_loss_pct": -0.149,
+    "final_equity": 11590.35,
+    "initial_capital": 10000.0,
+    "performance_per_ticker": {
+      "AAPL": {
+        "n_trades": 49,
+        "win_rate": 0.30612244897959184,
+        "total_pnl": 163.14
+      },
+      "TSLA": {
+        "n_trades": 469,
+        "win_rate": 0.17484008528784648,
+        "total_pnl": 417.04
+      },
+      "NVDA": {
+        "n_trades": 187,
+        "win_rate": 0.24064171122994651,
+        "total_pnl": 308.17
+      },
+      "AMD": {
+        "n_trades": 647,
+        "win_rate": 0.17619783616692428,
+        "total_pnl": 702.05
+      }
+    },
+    "performance_per_regime": {},
+    "equity_curve_length": 35410,
+    "bar_minutes": 15,
+    "_label": "H2 2025-06-29-2026-03-27"
+  },
+  "loo_results": [
+    {
+      "label": "ohne AAPL",
+      "metrics": {
+        "sharpe_ratio": 2.421,
+        "total_return_pct": 34.28,
+        "max_drawdown_pct": -1.96,
+        "win_rate": 0.2365,
+        "profit_factor": 2.151,
+        "n_trades": 2393,
+        "avg_trade_duration_bars": 18.9,
+        "avg_win_pct": 1.339,
+        "avg_loss_pct": -0.204,
+        "final_equity": 13428.19,
+        "initial_capital": 10000.0,
+        "performance_per_ticker": {
+          "AMD": {
+            "n_trades": 821,
+            "win_rate": 0.23264311814859928,
+            "total_pnl": 1087.85
+          },
+          "TSLA": {
+            "n_trades": 1071,
+            "win_rate": 0.22969187675070027,
+            "total_pnl": 1447.36
+          },
+          "NVDA": {
+            "n_trades": 501,
+            "win_rate": 0.25748502994011974,
+            "total_pnl": 892.86
+          }
+        },
+        "performance_per_regime": {},
+        "equity_curve_length": 53276,
+        "bar_minutes": 15
+      }
+    },
+    {
+      "label": "ohne TSLA",
+      "metrics": {
+        "sharpe_ratio": 2.8897,
+        "total_return_pct": 27.1,
+        "max_drawdown_pct": -1.16,
+        "win_rate": 0.2911,
+        "profit_factor": 3.1477,
+        "n_trades": 1343,
+        "avg_trade_duration_bars": 27.0,
+        "avg_win_pct": 1.335,
+        "avg_loss_pct": -0.193,
+        "final_equity": 12710.13,
+        "initial_capital": 10000.0,
+        "performance_per_ticker": {
+          "AMD": {
+            "n_trades": 695,
+            "win_rate": 0.26762589928057556,
+            "total_pnl": 1294.32
+          },
+          "AAPL": {
+            "n_trades": 109,
+            "win_rate": 0.3944954128440367,
+            "total_pnl": 317.1
+          },
+          "NVDA": {
+            "n_trades": 539,
+            "win_rate": 0.300556586270872,
+            "total_pnl": 1098.69
+          }
+        },
+        "performance_per_regime": {},
+        "equity_curve_length": 52548,
+        "bar_minutes": 15
+      }
+    },
+    {
+      "label": "ohne NVDA",
+      "metrics": {
+        "sharpe_ratio": 2.7727,
+        "total_return_pct": 41.12,
+        "max_drawdown_pct": -2.28,
+        "win_rate": 0.2823,
+        "profit_factor": 2.8332,
+        "n_trades": 1920,
+        "avg_trade_duration_bars": 22.6,
+        "avg_win_pct": 1.377,
+        "avg_loss_pct": -0.196,
+        "final_equity": 14112.34,
+        "initial_capital": 10000.0,
+        "performance_per_ticker": {
+          "AAPL": {
+            "n_trades": 156,
+            "win_rate": 0.3782051282051282,
+            "total_pnl": 448.91
+          },
+          "TSLA": {
+            "n_trades": 1016,
+            "win_rate": 0.2755905511811024,
+            "total_pnl": 2029.93
+          },
+          "AMD": {
+            "n_trades": 748,
+            "win_rate": 0.2713903743315508,
+            "total_pnl": 1633.21
+          }
+        },
+        "performance_per_regime": {},
+        "equity_curve_length": 52545,
+        "bar_minutes": 15
+      }
+    },
+    {
+      "label": "ohne AMD",
+      "metrics": {
+        "sharpe_ratio": 2.7075,
+        "total_return_pct": 28.54,
+        "max_drawdown_pct": -1.48,
+        "win_rate": 0.2928,
+        "profit_factor": 3.0471,
+        "n_trades": 1202,
+        "avg_trade_duration_bars": 27.9,
+        "avg_win_pct": 1.464,
+        "avg_loss_pct": -0.211,
+        "final_equity": 12853.52,
+        "initial_capital": 10000.0,
+        "performance_per_ticker": {
+          "AAPL": {
+            "n_trades": 39,
+            "win_rate": 0.7435897435897436,
+            "total_pnl": 356.58
+          },
+          "TSLA": {
+            "n_trades": 720,
+            "win_rate": 0.2722222222222222,
+            "total_pnl": 1557.57
+          },
+          "NVDA": {
+            "n_trades": 443,
+            "win_rate": 0.2866817155756208,
+            "total_pnl": 939.61
+          }
+        },
+        "performance_per_regime": {},
+        "equity_curve_length": 52835,
+        "bar_minutes": 15
+      }
+    }
+  ],
+  "high_threshold_scan": [
+    {
+      "offset": -0.05,
+      "n_long": 10680,
+      "n_short": 10106,
+      "n_signals": 20786,
+      "in_sweetspot": false,
+      "sharpe_ratio": 2.2575,
+      "total_return_pct": 43.63,
+      "max_drawdown_pct": -2.88,
+      "win_rate": 0.1871,
+      "profit_factor": 1.8928,
+      "n_trades": 5282,
+      "avg_trade_duration_bars": 21.2,
+      "avg_win_pct": 1.2,
+      "avg_loss_pct": -0.168,
+      "final_equity": 14362.62,
+      "initial_capital": 10000.0,
+      "performance_per_ticker": {
+        "AMD": {
+          "n_trades": 1582,
+          "win_rate": 0.18710493046776233,
+          "total_pnl": 1292.34
+        },
+        "AAPL": {
+          "n_trades": 348,
+          "win_rate": 0.21839080459770116,
+          "total_pnl": 312.09
+        },
+        "TSLA": {
+          "n_trades": 2085,
+          "win_rate": 0.17793764988009592,
+          "total_pnl": 1619.85
+        },
+        "NVDA": {
+          "n_trades": 1267,
+          "win_rate": 0.19337016574585636,
+          "total_pnl": 1138.03
+        }
+      },
+      "performance_per_regime": {},
+      "equity_curve_length": 70401,
+      "bar_minutes": 15
+    },
+    {
+      "offset": -0.02,
+      "n_long": 8215,
+      "n_short": 8041,
+      "n_signals": 16256,
+      "in_sweetspot": false,
+      "sharpe_ratio": 2.4724,
+      "total_return_pct": 47.91,
+      "max_drawdown_pct": -2.29,
+      "win_rate": 0.2052,
+      "profit_factor": 2.2023,
+      "n_trades": 3958,
+      "avg_trade_duration_bars": 24.3,
+      "avg_win_pct": 1.293,
+      "avg_loss_pct": -0.174,
+      "final_equity": 14790.88,
+      "initial_capital": 10000.0,
+      "performance_per_ticker": {
+        "AMD": {
+          "n_trades": 1183,
+          "win_rate": 0.20710059171597633,
+          "total_pnl": 1395.12
+        },
+        "AAPL": {
+          "n_trades": 235,
+          "win_rate": 0.26382978723404255,
+          "total_pnl": 429.69
+        },
+        "TSLA": {
+          "n_trades": 1618,
+          "win_rate": 0.18974042027194066,
+          "total_pnl": 1732.94
+        },
+        "NVDA": {
+          "n_trades": 922,
+          "win_rate": 0.21475054229934923,
+          "total_pnl": 1233.27
+        }
+      },
+      "performance_per_regime": {},
+      "equity_curve_length": 70401,
+      "bar_minutes": 15
+    },
+    {
+      "offset": 0.0,
+      "n_long": 6547,
+      "n_short": 6753,
+      "n_signals": 13300,
+      "in_sweetspot": false,
+      "sharpe_ratio": 2.4826,
+      "total_return_pct": 46.57,
+      "max_drawdown_pct": -2.21,
+      "win_rate": 0.2156,
+      "profit_factor": 2.414,
+      "n_trades": 3089,
+      "avg_trade_duration_bars": 25.8,
+      "avg_win_pct": 1.37,
+      "avg_loss_pct": -0.179,
+      "final_equity": 14656.79,
+      "initial_capital": 10000.0,
+      "performance_per_ticker": {
+        "AMD": {
+          "n_trades": 959,
+          "win_rate": 0.21063607924921793,
+          "total_pnl": 1419.04
+        },
+        "AAPL": {
+          "n_trades": 171,
+          "win_rate": 0.26900584795321636,
+          "total_pnl": 366.65
+        },
+        "TSLA": {
+          "n_trades": 1260,
+          "win_rate": 0.2,
+          "total_pnl": 1678.87
+        },
+        "NVDA": {
+          "n_trades": 699,
+          "win_rate": 0.2374821173104435,
+          "total_pnl": 1192.12
+        }
+      },
+      "performance_per_regime": {},
+      "equity_curve_length": 70401,
+      "bar_minutes": 15
+    },
+    {
+      "offset": 0.02,
+      "n_long": 5778,
+      "n_short": 6345,
+      "n_signals": 12123,
+      "in_sweetspot": false,
+      "sharpe_ratio": 2.5374,
+      "total_return_pct": 47.65,
+      "max_drawdown_pct": -2.21,
+      "win_rate": 0.2332,
+      "profit_factor": 2.5388,
+      "n_trades": 2680,
+      "avg_trade_duration_bars": 28.5,
+      "avg_win_pct": 1.409,
+      "avg_loss_pct": -0.187,
+      "final_equity": 14765.19,
+      "initial_capital": 10000.0,
+      "performance_per_ticker": {
+        "AMD": {
+          "n_trades": 824,
+          "win_rate": 0.2342233009708738,
+          "total_pnl": 1479.35
+        },
+        "AAPL": {
+          "n_trades": 140,
+          "win_rate": 0.30714285714285716,
+          "total_pnl": 361.28
+        },
+        "TSLA": {
+          "n_trades": 1081,
+          "win_rate": 0.21461609620721553,
+          "total_pnl": 1742.2
+        },
+        "NVDA": {
+          "n_trades": 635,
+          "win_rate": 0.247244094488189,
+          "total_pnl": 1182.21
+        }
+      },
+      "performance_per_regime": {},
+      "equity_curve_length": 70401,
+      "bar_minutes": 15
+    },
+    {
+      "offset": 0.05,
+      "n_long": 5033,
+      "n_short": 5744,
+      "n_signals": 10777,
+      "in_sweetspot": false,
+      "sharpe_ratio": 2.6438,
+      "total_return_pct": 49.64,
+      "max_drawdown_pct": -2.21,
+      "win_rate": 0.2512,
+      "profit_factor": 2.7853,
+      "n_trades": 2225,
+      "avg_trade_duration_bars": 31.6,
+      "avg_win_pct": 1.505,
+      "avg_loss_pct": -0.192,
+      "final_equity": 14963.69,
+      "initial_capital": 10000.0,
+      "performance_per_ticker": {
+        "AMD": {
+          "n_trades": 660,
+          "win_rate": 0.2636363636363636,
+          "total_pnl": 1640.82
+        },
+        "AAPL": {
+          "n_trades": 117,
+          "win_rate": 0.3076923076923077,
+          "total_pnl": 293.08
+        },
+        "TSLA": {
+          "n_trades": 901,
+          "win_rate": 0.2253052164261931,
+          "total_pnl": 1790.24
+        },
+        "NVDA": {
+          "n_trades": 547,
+          "win_rate": 0.26691042047531993,
+          "total_pnl": 1239.43
+        }
+      },
+      "performance_per_regime": {},
+      "equity_curve_length": 70401,
+      "bar_minutes": 15
+    },
+    {
+      "offset": 0.08,
+      "n_long": 4638,
+      "n_short": 5398,
+      "n_signals": 10036,
+      "in_sweetspot": false,
+      "sharpe_ratio": 2.6256,
+      "total_return_pct": 49.06,
+      "max_drawdown_pct": -2.21,
+      "win_rate": 0.2584,
+      "profit_factor": 2.836,
+      "n_trades": 2047,
+      "avg_trade_duration_bars": 32.8,
+      "avg_win_pct": 1.539,
+      "avg_loss_pct": -0.199,
+      "final_equity": 14906.15,
+      "initial_capital": 10000.0,
+      "performance_per_ticker": {
+        "AMD": {
+          "n_trades": 589,
+          "win_rate": 0.26825127334465193,
+          "total_pnl": 1610.52
+        },
+        "AAPL": {
+          "n_trades": 112,
+          "win_rate": 0.29464285714285715,
+          "total_pnl": 245.04
+        },
+        "TSLA": {
+          "n_trades": 830,
+          "win_rate": 0.23734939759036144,
+          "total_pnl": 1801.98
+        },
+        "NVDA": {
+          "n_trades": 516,
+          "win_rate": 0.27325581395348836,
+          "total_pnl": 1248.45
+        }
+      },
+      "performance_per_regime": {},
+      "equity_curve_length": 70401,
+      "bar_minutes": 15
+    },
+    {
+      "offset": 0.1,
+      "n_long": 4434,
+      "n_short": 5190,
+      "n_signals": 9624,
+      "in_sweetspot": false,
+      "sharpe_ratio": 2.6449,
+      "total_return_pct": 49.29,
+      "max_drawdown_pct": -2.21,
+      "win_rate": 0.2625,
+      "profit_factor": 2.9198,
+      "n_trades": 1958,
+      "avg_trade_duration_bars": 33.1,
+      "avg_win_pct": 1.55,
+      "avg_loss_pct": -0.199,
+      "final_equity": 14929.4,
+      "initial_capital": 10000.0,
+      "performance_per_ticker": {
+        "AMD": {
+          "n_trades": 536,
+          "win_rate": 0.27425373134328357,
+          "total_pnl": 1617.41
+        },
+        "AAPL": {
+          "n_trades": 112,
+          "win_rate": 0.29464285714285715,
+          "total_pnl": 245.14
+        },
+        "TSLA": {
+          "n_trades": 807,
+          "win_rate": 0.24287484510532836,
+          "total_pnl": 1812.17
+        },
+        "NVDA": {
+          "n_trades": 503,
+          "win_rate": 0.27435387673956263,
+          "total_pnl": 1254.66
+        }
+      },
+      "performance_per_regime": {},
+      "equity_curve_length": 70401,
+      "bar_minutes": 15
+    },
+    {
+      "offset": 0.12,
+      "n_long": 4325,
+      "n_short": 5092,
+      "n_signals": 9417,
+      "in_sweetspot": false,
+      "sharpe_ratio": 2.6472,
+      "total_return_pct": 49.36,
+      "max_drawdown_pct": -2.21,
+      "win_rate": 0.2644,
+      "profit_factor": 2.9522,
+      "n_trades": 1906,
+      "avg_trade_duration_bars": 33.6,
+      "avg_win_pct": 1.567,
+      "avg_loss_pct": -0.201,
+      "final_equity": 14935.66,
+      "initial_capital": 10000.0,
+      "performance_per_ticker": {
+        "AMD": {
+          "n_trades": 527,
+          "win_rate": 0.2808349146110057,
+          "total_pnl": 1641.02
+        },
+        "AAPL": {
+          "n_trades": 112,
+          "win_rate": 0.29464285714285715,
+          "total_pnl": 245.08
+        },
+        "TSLA": {
+          "n_trades": 766,
+          "win_rate": 0.24412532637075718,
+          "total_pnl": 1785.15
+        },
+        "NVDA": {
+          "n_trades": 501,
+          "win_rate": 0.2714570858283433,
+          "total_pnl": 1264.33
+        }
+      },
+      "performance_per_regime": {},
+      "equity_curve_length": 70401,
+      "bar_minutes": 15
+    },
+    {
+      "offset": 0.15,
+      "n_long": 4282,
+      "n_short": 5011,
+      "n_signals": 9293,
+      "in_sweetspot": false,
+      "sharpe_ratio": 2.6269,
+      "total_return_pct": 48.83,
+      "max_drawdown_pct": -2.21,
+      "win_rate": 0.266,
+      "profit_factor": 2.9757,
+      "n_trades": 1880,
+      "avg_trade_duration_bars": 33.6,
+      "avg_win_pct": 1.556,
+      "avg_loss_pct": -0.2,
+      "final_equity": 14883.42,
+      "initial_capital": 10000.0,
+      "performance_per_ticker": {
+        "AMD": {
+          "n_trades": 515,
+          "win_rate": 0.28932038834951457,
+          "total_pnl": 1665.27
+        },
+        "AAPL": {
+          "n_trades": 112,
+          "win_rate": 0.29464285714285715,
+          "total_pnl": 244.4
+        },
+        "TSLA": {
+          "n_trades": 758,
+          "win_rate": 0.24406332453825857,
+          "total_pnl": 1771.37
+        },
+        "NVDA": {
+          "n_trades": 495,
+          "win_rate": 0.2686868686868687,
+          "total_pnl": 1202.54
+        }
+      },
+      "performance_per_regime": {},
+      "equity_curve_length": 70401,
+      "bar_minutes": 15
+    },
+    {
+      "offset": 0.2,
+      "n_long": 4282,
+      "n_short": 5011,
+      "n_signals": 9293,
+      "in_sweetspot": false,
+      "sharpe_ratio": 2.6269,
+      "total_return_pct": 48.83,
+      "max_drawdown_pct": -2.21,
+      "win_rate": 0.266,
+      "profit_factor": 2.9757,
+      "n_trades": 1880,
+      "avg_trade_duration_bars": 33.6,
+      "avg_win_pct": 1.556,
+      "avg_loss_pct": -0.2,
+      "final_equity": 14883.42,
+      "initial_capital": 10000.0,
+      "performance_per_ticker": {
+        "AMD": {
+          "n_trades": 515,
+          "win_rate": 0.28932038834951457,
+          "total_pnl": 1665.27
+        },
+        "AAPL": {
+          "n_trades": 112,
+          "win_rate": 0.29464285714285715,
+          "total_pnl": 244.4
+        },
+        "TSLA": {
+          "n_trades": 758,
+          "win_rate": 0.24406332453825857,
+          "total_pnl": 1771.37
+        },
+        "NVDA": {
+          "n_trades": 495,
+          "win_rate": 0.2686868686868687,
+          "total_pnl": 1202.54
+        }
+      },
+      "performance_per_regime": {},
+      "equity_curve_length": 70401,
+      "bar_minutes": 15
+    }
+  ],
+  "sweet_spot": null,
+  "sweet_spot_config": {
+    "wr_min": 0.35,
+    "wr_max": 0.45,
+    "min_sharpe": 1.5
+  }
+}

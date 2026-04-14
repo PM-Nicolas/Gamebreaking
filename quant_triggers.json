@@ -1,0 +1,112 @@
+[
+  {
+    "timestamp": "2026-03-26T23:22:46.320961",
+    "symbol": "HOOD",
+    "sec_type": "STK",
+    "trigger_type": "WHALE_BAR",
+    "vol_ratio": 0.0,
+    "vol_pct": 0.0,
+    "current_price": 70.355,
+    "anomaly_context": "WHALE-ALERT: 5-Min-Bar mit $57,355,650 Notional (Vol: 815,232 @ $70.3550). Mögliche institutionelle Akkumulation/Distribution — sofort analysieren.",
+    "processed": false
+  },
+  {
+    "timestamp": "2026-03-26T23:22:46.540984",
+    "symbol": "COIN",
+    "sec_type": "STK",
+    "trigger_type": "WHALE_BAR",
+    "vol_ratio": 0.0,
+    "vol_pct": 0.0,
+    "current_price": 173.31,
+    "anomaly_context": "WHALE-ALERT: 5-Min-Bar mit $74,794,009 Notional (Vol: 431,562 @ $173.3100). Mögliche institutionelle Akkumulation/Distribution — sofort analysieren.",
+    "processed": false
+  },
+  {
+    "timestamp": "2026-03-26T23:22:46.788695",
+    "symbol": "RBLX",
+    "sec_type": "STK",
+    "trigger_type": "WHALE_BAR",
+    "vol_ratio": 0.0,
+    "vol_pct": 0.0,
+    "current_price": 53.85,
+    "anomaly_context": "WHALE-ALERT: 5-Min-Bar mit $36,018,487 Notional (Vol: 668,867 @ $53.8500). Mögliche institutionelle Akkumulation/Distribution — sofort analysieren.",
+    "processed": false
+  },
+  {
+    "timestamp": "2026-03-26T23:22:47.013203",
+    "symbol": "DKNG",
+    "sec_type": "STK",
+    "trigger_type": "WHALE_BAR",
+    "vol_ratio": 0.0,
+    "vol_pct": 0.0,
+    "current_price": 21.25,
+    "anomaly_context": "WHALE-ALERT: 5-Min-Bar mit $39,701,481 Notional (Vol: 1,868,305 @ $21.2500). Mögliche institutionelle Akkumulation/Distribution — sofort analysieren.",
+    "processed": false
+  },
+  {
+    "timestamp": "2026-03-26T23:22:47.435037",
+    "symbol": "OPEN",
+    "sec_type": "STK",
+    "trigger_type": "WHALE_BAR",
+    "vol_ratio": 0.0,
+    "vol_pct": 0.0,
+    "current_price": 4.9059,
+    "anomaly_context": "WHALE-ALERT: 5-Min-Bar mit $6,084,287 Notional (Vol: 1,240,198 @ $4.9059). Mögliche institutionelle Akkumulation/Distribution — sofort analysieren.",
+    "processed": false
+  },
+  {
+    "timestamp": "2026-03-26T23:22:47.712807",
+    "symbol": "UPST",
+    "sec_type": "STK",
+    "trigger_type": "WHALE_BAR",
+    "vol_ratio": 0.0,
+    "vol_pct": 0.0,
+    "current_price": 25.32,
+    "anomaly_context": "WHALE-ALERT: 5-Min-Bar mit $6,816,119 Notional (Vol: 269,199 @ $25.3200). Mögliche institutionelle Akkumulation/Distribution — sofort analysieren.",
+    "processed": false
+  },
+  {
+    "timestamp": "2026-03-26T23:22:47.946982",
+    "symbol": "AFRM",
+    "sec_type": "STK",
+    "trigger_type": "WHALE_BAR",
+    "vol_ratio": 0.0,
+    "vol_pct": 0.0,
+    "current_price": 43.87,
+    "anomaly_context": "WHALE-ALERT: 5-Min-Bar mit $15,773,941 Notional (Vol: 359,561 @ $43.8700). Mögliche institutionelle Akkumulation/Distribution — sofort analysieren.",
+    "processed": false
+  },
+  {
+    "timestamp": "2026-03-26T23:22:48.173408",
+    "symbol": "SNAP",
+    "sec_type": "STK",
+    "trigger_type": "WHALE_BAR",
+    "vol_ratio": 0.0,
+    "vol_pct": 0.0,
+    "current_price": 4.005,
+    "anomaly_context": "WHALE-ALERT: 5-Min-Bar mit $14,881,055 Notional (Vol: 3,715,619 @ $4.0050). Mögliche institutionelle Akkumulation/Distribution — sofort analysieren.",
+    "processed": false
+  },
+  {
+    "timestamp": "2026-03-26T23:22:48.417575",
+    "symbol": "LYFT",
+    "sec_type": "STK",
+    "trigger_type": "WHALE_BAR",
+    "vol_ratio": 0.0,
+    "vol_pct": 0.0,
+    "current_price": 12.995,
+    "anomaly_context": "WHALE-ALERT: 5-Min-Bar mit $15,400,088 Notional (Vol: 1,185,078 @ $12.9950). Mögliche institutionelle Akkumulation/Distribution — sofort analysieren.",
+    "processed": false
+  },
+  {
+    "timestamp": "2026-03-26T23:22:48.637442",
+    "symbol": "PINS",
+    "sec_type": "STK",
+    "trigger_type": "WHALE_BAR",
+    "vol_ratio": 0.0,
+    "vol_pct": 0.0,
+    "current_price": 17.955,
+    "anomaly_context": "WHALE-ALERT: 5-Min-Bar mit $29,658,195 Notional (Vol: 1,651,807 @ $17.9550). Mögliche institutionelle Akkumulation/Distribution — sofort analysieren.",
+    "processed": false
+  }
+]

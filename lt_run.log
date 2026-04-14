@@ -1,0 +1,450 @@
+
+====================================================================
+  LANGZEIT-BACKTEST  --  2016-01-01 bis 2026-03-29
+  Aktien:   ['AAPL', 'MSFT', 'NVDA', 'AMD', 'TSLA', 'AMZN', 'GOOGL', 'META', 'XOM', 'WMT', 'UNH']
+  Crypto:   ['BTC-USD', 'ETH-USD', 'XRP-USD', 'ADA-USD', 'SOL-USD']
+  Kapital:  10000
+  Alpaca:   OK
+  CryptoC:  OK
+  Cache:    data_cache\intraday\lt
+====================================================================
+
+[Zeitschaetzung] Erster Lauf (ohne Cache): ~90-140 Minuten
+[Zeitschaetzung]   - Alpaca Stocks:        ~20-40 Min
+[Zeitschaetzung]   - CryptoCompare Crypto: ~5-10 Min  (histohour, ~40 Req/Symbol)
+[Zeitschaetzung]   - Training (~111 Folds): ~50-80 Min
+[Zeitschaetzung]   - Backtest:              ~10-15 Min
+[Zeitschaetzung] Mit Cache (Folgerlaeufe):  ~60-90 Minuten
+
+[1/4] Lade Intraday-Bars ...
+  [Alpaca Cache] AAPL: 154809 Bars geladen
+  [Alpaca Cache] MSFT: 143429 Bars geladen
+  [Alpaca Cache] NVDA: 145646 Bars geladen
+  [Alpaca Cache] AMD: 150824 Bars geladen
+  [Alpaca Cache] TSLA: 149274 Bars geladen
+  [Alpaca Cache] AMZN: 138094 Bars geladen
+  [Alpaca Cache] GOOGL: 117607 Bars geladen
+  [Alpaca Cache] META: 147999 Bars geladen
+  [Alpaca Cache] XOM: 122708 Bars geladen
+  [Alpaca Cache] WMT: 110413 Bars geladen
+  [Alpaca Cache] UNH: 90584 Bars geladen
+  [CC Cache] BTC-USD: 323901 Bars geladen
+  [CC Cache] ETH-USD: 323901 Bars geladen
+  [CC Cache] XRP-USD: 323901 Bars geladen
+  [CC] ADA-USD (ADA/USD): Lade Stundendaten 2017-10-01 - 2026-03-29 ...
+    ADA-USD: 20 Requests, ~54% abgedeckt ...
+  [CC] ADA-USD: 74403 Stunden-Bars geladen -- resample auf 15min (ffill) ...
+  [CC] ADA-USD: 297613 15min-Bars (2017-10-01 - 2026-03-29), 38 Requests
+  [CC] SOL-USD (SOL/USD): Lade Stundendaten 2020-04-01 - 2026-03-29 ...
+    SOL-USD: 20 Requests, ~76% abgedeckt ...
+  [CC] SOL-USD: 52287 Stunden-Bars geladen -- resample auf 15min (ffill) ...
+  [CC] SOL-USD: 209165 15min-Bars (2020-04-01 - 2026-03-29), 27 Requests
+
+[1/4] 16/16 Symbole geladen (101s)
+
+[2/4] Lade Daily-Features (Polygon) ...
+  [Daily] Lade Daily-Features via Polygon fuer 11 Ticker ...
+  [Daily] 11/11 Ticker mit Daily-Features
+
+[3/4] Baue Feature-DataFrame (16 Symbole) ...
+  Gesamt: 2949868 Bars, 16 Symbole, 123 Monate (749s)
+
+[4/4] Walk-Forward Training + Backtest ...
+
+  [LGBM-Intraday] Walk-Forward Training  bar=15min  Folds=114
+  [LGBM-Intraday] Datensatz: 2949868 Bars, 123 Monate
+  [LGBM-Intraday] Net-Train: 7 Mo | Val: 2 Mo | Test: 1 Mo
+  [LGBM-Intraday] Fold  1/114  Tr:2016-01-2016-07  Val:2016-08  Tst:2016-10  (68599/19953/10064)
+    ValAUC: long_26bar:0.777 | long_4bar:0.741 | long_78bar:0.652 | short_26bar:0.747 | short_4bar:0.736 | short_78bar:0.606  long_thr=0.64  short_thr=0.58  Signale: 122L / 190S / 9752N
+  [LGBM-Intraday] Fold  2/114  Tr:2016-02-2016-08  Val:2016-09  Tst:2016-11  (69600/19430/10430)
+    ValAUC: long_26bar:0.786 | long_4bar:0.735 | long_78bar:0.619 | short_26bar:0.765 | short_4bar:0.721 | short_78bar:0.640  long_thr=0.64  short_thr=0.62  Signale: 110L / 181S / 10139N
+  [LGBM-Intraday] Fold  3/114  Tr:2016-03-2016-09  Val:2016-10  Tst:2016-12  (69147/20494/9555)
+    ValAUC: long_26bar:0.781 | long_4bar:0.713 | long_78bar:0.608 | short_26bar:0.783 | short_4bar:0.704 | short_78bar:0.604  long_thr=0.64  short_thr=0.64  Signale: 95L / 116S / 9344N
+  [LGBM-Intraday] Fold  4/114  Tr:2016-04-2016-10  Val:2016-11  Tst:2017-01  (69482/19985/18749)
+    ValAUC: long_26bar:0.802 | long_4bar:0.716 | long_78bar:0.676 | short_26bar:0.799 | short_4bar:0.706 | short_78bar:0.645  long_thr=0.66  short_thr=0.70  Signale: 56L / 62S / 18631N
+  [LGBM-Intraday] Fold  5/114  Tr:2016-05-2016-11  Val:2016-12  Tst:2017-02  (70005/28304/17764)
+    ValAUC: long_26bar:0.754 | long_4bar:0.670 | long_78bar:0.619 | short_26bar:0.725 | short_4bar:0.681 | short_78bar:0.639  long_thr=0.64  short_thr=0.68  Signale: 220L / 90S / 17454N
+  [LGBM-Intraday] Fold  6/114  Tr:2016-06-2016-12  Val:2017-01  Tst:2017-03  (69641/36513/19583)
+    ValAUC: long_26bar:0.705 | long_4bar:0.646 | long_78bar:0.599 | short_26bar:0.673 | short_4bar:0.656 | short_78bar:0.618  long_thr=0.68  short_thr=0.55  Signale: 44L / 0S / 19539N
+  [LGBM-Intraday] Fold  7/114  Tr:2016-07-2017-01  Val:2017-02  Tst:2017-04  (78304/37347/18135)
+    ValAUC: long_26bar:0.710 | long_4bar:0.688 | long_78bar:0.606 | short_26bar:0.701 | short_4bar:0.690 | short_78bar:0.612  long_thr=0.64  short_thr=0.55  Signale: 86L / 0S / 18049N
+  [LGBM-Intraday] Fold  8/114  Tr:2016-08-2017-02  Val:2017-03  Tst:2017-05  (86515/37718/20112)
+    ValAUC: long_26bar:0.698 | long_4bar:0.683 | long_78bar:0.585 | short_26bar:0.705 | short_4bar:0.686 | short_78bar:0.605  long_thr=0.64  short_thr=0.55  Signale: 141L / 0S / 19971N
+  [LGBM-Intraday] Fold  9/114  Tr:2016-09-2017-03  Val:2017-04  Tst:2017-06  (95511/38247/19541)
+    ValAUC: long_26bar:0.711 | long_4bar:0.696 | long_78bar:0.619 | short_26bar:0.719 | short_4bar:0.686 | short_78bar:0.603  long_thr=0.66  short_thr=0.62  Signale: 69L / 136S / 19336N
+  [LGBM-Intraday] Fold 10/114  Tr:2016-10-2017-04  Val:2017-05  Tst:2017-07  (104280/39653/19315)
+    ValAUC: long_26bar:0.712 | long_4bar:0.690 | long_78bar:0.621 | short_26bar:0.700 | short_4bar:0.672 | short_78bar:0.569  long_thr=0.70  short_thr=0.64  Signale: 22L / 47S / 19246N
+  [LGBM-Intraday] Fold 11/114  Tr:2016-11-2017-05  Val:2017-06  Tst:2017-08  (114328/38856/20888)
+    ValAUC: long_26bar:0.690 | long_4bar:0.660 | long_78bar:0.586 | short_26bar:0.708 | short_4bar:0.670 | short_78bar:0.623  long_thr=0.68  short_thr=0.60  Signale: 28L / 79S / 20781N
+  [LGBM-Intraday] Fold 12/114  Tr:2016-12-2017-06  Val:2017-07  Tst:2017-09  (123439/40203/18036)
+    ValAUC: long_26bar:0.698 | long_4bar:0.666 | long_78bar:0.608 | short_26bar:0.710 | short_4bar:0.681 | short_78bar:0.605  long_thr=0.68  short_thr=0.56  Signale: 25L / 126S / 17885N
+  [LGBM-Intraday] Fold 13/114  Tr:2017-01-2017-07  Val:2017-08  Tst:2017-10  (133199/38924/23116)
+    ValAUC: long_26bar:0.706 | long_4bar:0.679 | long_78bar:0.619 | short_26bar:0.699 | short_4bar:0.674 | short_78bar:0.603  long_thr=0.70  short_thr=0.58  Signale: 0L / 85S / 23031N
+  [LGBM-Intraday] Fold 14/114  Tr:2017-02-2017-08  Val:2017-09  Tst:2017-11  (135338/41152/22405)
+    ValAUC: long_26bar:0.666 | long_4bar:0.666 | long_78bar:0.579 | short_26bar:0.694 | short_4bar:0.669 | short_78bar:0.615  long_thr=0.62  short_thr=0.60  Signale: 76L / 33S / 22296N
+  [LGBM-Intraday] Fold 15/114  Tr:2017-03-2017-09  Val:2017-10  Tst:2017-12  (135610/45521/21511)
+    ValAUC: long_26bar:0.668 | long_4bar:0.664 | long_78bar:0.598 | short_26bar:0.688 | short_4bar:0.668 | short_78bar:0.602  long_thr=0.66  short_thr=0.60  Signale: 8L / 64S / 21439N
+  [LGBM-Intraday] Fold 16/114  Tr:2017-04-2017-10  Val:2017-11  Tst:2018-01  (139143/43916/23271)
+    ValAUC: long_26bar:0.693 | long_4bar:0.666 | long_78bar:0.622 | short_26bar:0.676 | short_4bar:0.668 | short_78bar:0.565  long_thr=0.70  short_thr=0.55  Signale: 126L / 147S / 22998N
+  [LGBM-Intraday] Fold 17/114  Tr:2017-05-2017-11  Val:2017-12  Tst:2018-02  (143413/44782/21687)
+    ValAUC: long_26bar:0.685 | long_4bar:0.658 | long_78bar:0.601 | short_26bar:0.705 | short_4bar:0.677 | short_78bar:0.638  long_thr=0.68  short_thr=0.58  Signale: 92L / 489S / 21106N
+  [LGBM-Intraday] Fold 18/114  Tr:2017-06-2017-12  Val:2018-01  Tst:2018-03  (144812/44958/23091)
+    ValAUC: long_26bar:0.689 | long_4bar:0.609 | long_78bar:0.611 | short_26bar:0.717 | short_4bar:0.666 | short_78bar:0.639  long_thr=0.55  short_thr=0.55  Signale: 0L / 0S / 23091N
+  [LGBM-Intraday] Fold 19/114  Tr:2017-07-2018-01  Val:2018-02  Tst:2018-04  (148542/44778/23303)
+    ValAUC: long_26bar:0.692 | long_4bar:0.620 | long_78bar:0.632 | short_26bar:0.694 | short_4bar:0.641 | short_78bar:0.619  long_thr=0.55  short_thr=0.56  Signale: 0L / 396S / 22907N
+  [LGBM-Intraday] Fold 20/114  Tr:2017-08-2018-02  Val:2018-03  Tst:2018-05  (150914/46394/22841)
+    ValAUC: long_26bar:0.677 | long_4bar:0.632 | long_78bar:0.596 | short_26bar:0.662 | short_4bar:0.646 | short_78bar:0.576  long_thr=0.66  short_thr=0.60  Signale: 6L / 12S / 22823N
+  [LGBM-Intraday] Fold 21/114  Tr:2017-09-2018-03  Val:2018-04  Tst:2018-06  (153117/46144/22319)
+    ValAUC: long_26bar:0.667 | long_4bar:0.646 | long_78bar:0.601 | short_26bar:0.659 | short_4bar:0.649 | short_78bar:0.594  long_thr=0.68  short_thr=0.66  Signale: 1L / 89S / 22229N
+  [LGBM-Intraday] Fold 22/114  Tr:2017-10-2018-04  Val:2018-05  Tst:2018-07  (158384/45160/23200)
+    ValAUC: long_26bar:0.672 | long_4bar:0.650 | long_78bar:0.574 | short_26bar:0.669 | short_4bar:0.652 | short_78bar:0.620  long_thr=0.64  short_thr=0.60  Signale: 13L / 42S / 23145N
+  [LGBM-Intraday] Fold 23/114  Tr:2017-11-2018-05  Val:2018-06  Tst:2018-08  (158109/45519/24343)
+    ValAUC: long_26bar:0.668 | long_4bar:0.641 | long_78bar:0.574 | short_26bar:0.680 | short_4bar:0.649 | short_78bar:0.606  long_thr=0.64  short_thr=0.66  Signale: 30L / 0S / 24313N
+  [LGBM-Intraday] Fold 24/114  Tr:2017-12-2018-06  Val:2018-07  Tst:2018-09  (158023/47543/21195)
+    ValAUC: long_26bar:0.688 | long_4bar:0.657 | long_78bar:0.588 | short_26bar:0.694 | short_4bar:0.660 | short_78bar:0.639  long_thr=0.66  short_thr=0.66  Signale: 13L / 0S / 21182N
+  [LGBM-Intraday] Fold 25/114  Tr:2018-01-2018-07  Val:2018-08  Tst:2018-10  (159712/45538/24912)
+    ValAUC: long_26bar:0.680 | long_4bar:0.671 | long_78bar:0.594 | short_26bar:0.708 | short_4bar:0.663 | short_78bar:0.610  long_thr=0.70  short_thr=0.68  Signale: 697L / 7S / 24208N
+  [LGBM-Intraday] Fold 26/114  Tr:2018-02-2018-08  Val:2018-09  Tst:2018-11  (160784/46107/23071)
+    ValAUC: long_26bar:0.690 | long_4bar:0.656 | long_78bar:0.595 | short_26bar:0.690 | short_4bar:0.650 | short_78bar:0.579  long_thr=0.70  short_thr=0.68  Signale: 40L / 5S / 23026N
+  [LGBM-Intraday] Fold 27/114  Tr:2018-03-2018-09  Val:2018-10  Tst:2018-12  (160292/47983/21823)
+    ValAUC: long_26bar:0.707 | long_4bar:0.646 | long_78bar:0.635 | short_26bar:0.696 | short_4bar:0.644 | short_78bar:0.570  long_thr=0.66  short_thr=0.64  Signale: 29L / 88S / 21706N
+  [LGBM-Intraday] Fold 28/114  Tr:2018-04-2018-10  Val:2018-11  Tst:2019-01  (162113/44894/23688)
+    ValAUC: long_26bar:0.675 | long_4bar:0.637 | long_78bar:0.644 | short_26bar:0.685 | short_4bar:0.643 | short_78bar:0.623  long_thr=0.55  short_thr=0.55  Signale: 0L / 0S / 23688N
+  [LGBM-Intraday] Fold 29/114  Tr:2018-05-2018-11  Val:2018-12  Tst:2019-02  (161881/45511/21042)
+    ValAUC: long_26bar:0.688 | long_4bar:0.635 | long_78bar:0.597 | short_26bar:0.681 | short_4bar:0.637 | short_78bar:0.614  long_thr=0.68  short_thr=0.60  Signale: 2L / 20S / 21020N
+  [LGBM-Intraday] Fold 30/114  Tr:2018-06-2018-12  Val:2019-01  Tst:2019-03  (160863/44730/22793)
+    ValAUC: long_26bar:0.690 | long_4bar:0.649 | long_78bar:0.602 | short_26bar:0.696 | short_4bar:0.638 | short_78bar:0.626  long_thr=0.64  short_thr=0.70  Signale: 26L / 0S / 22767N
+  [LGBM-Intraday] Fold 31/114  Tr:2018-07-2019-01  Val:2019-02  Tst:2019-04  (162232/43835/23068)
+    ValAUC: long_26bar:0.697 | long_4bar:0.663 | long_78bar:0.606 | short_26bar:0.719 | short_4bar:0.656 | short_78bar:0.611  long_thr=0.55  short_thr=0.68  Signale: 0L / 4S / 23064N
+  [LGBM-Intraday] Fold 32/114  Tr:2018-08-2019-02  Val:2019-03  Tst:2019-05  (160074/45861/24327)
+    ValAUC: long_26bar:0.688 | long_4bar:0.662 | long_78bar:0.576 | short_26bar:0.701 | short_4bar:0.660 | short_78bar:0.606  long_thr=0.62  short_thr=0.58  Signale: 51L / 144S / 24132N
+  [LGBM-Intraday] Fold 33/114  Tr:2018-09-2019-03  Val:2019-04  Tst:2019-06  (158524/47395/22005)
+    ValAUC: long_26bar:0.649 | long_4bar:0.646 | long_78bar:0.510 | short_26bar:0.673 | short_4bar:0.631 | short_78bar:0.561  long_thr=0.62  short_thr=0.60  Signale: 46L / 184S / 21775N
+  [LGBM-Intraday] Fold 34/114  Tr:2018-10-2019-04  Val:2019-05  Tst:2019-07  (160397/46332/23707)
+    ValAUC: long_26bar:0.662 | long_4bar:0.633 | long_78bar:0.556 | short_26bar:0.651 | short_4bar:0.613 | short_78bar:0.562  long_thr=0.70  short_thr=0.55  Signale: 267L / 0S / 23440N
+  [LGBM-Intraday] Fold 35/114  Tr:2018-11-2019-05  Val:2019-06  Tst:2019-08  (159812/45712/24164)
+    ValAUC: long_26bar:0.678 | long_4bar:0.629 | long_78bar:0.577 | short_26bar:0.681 | short_4bar:0.654 | short_78bar:0.597  long_thr=0.58  short_thr=0.56  Signale: 0L / 401S / 23763N
+  [LGBM-Intraday] Fold 36/114  Tr:2018-12-2019-06  Val:2019-07  Tst:2019-09  (158746/47871/21624)
+    ValAUC: long_26bar:0.690 | long_4bar:0.654 | long_78bar:0.555 | short_26bar:0.685 | short_4bar:0.649 | short_78bar:0.583  long_thr=0.64  short_thr=0.55  Signale: 17L / 52S / 21555N
+  [LGBM-Intraday] Fold 37/114  Tr:2019-01-2019-07  Val:2019-08  Tst:2019-10  (160630/45788/24376)
+    ValAUC: long_26bar:0.690 | long_4bar:0.647 | long_78bar:0.583 | short_26bar:0.697 | short_4bar:0.648 | short_78bar:0.545  long_thr=0.64  short_thr=0.62  Signale: 27L / 26S / 24323N
+  [LGBM-Intraday] Fold 38/114  Tr:2019-02-2019-08  Val:2019-09  Tst:2019-11  (161106/46000/22296)
+    ValAUC: long_26bar:0.678 | long_4bar:0.652 | long_78bar:0.575 | short_26bar:0.693 | short_4bar:0.662 | short_78bar:0.611  long_thr=0.66  short_thr=0.56  Signale: 1L / 40S / 22255N
+  [LGBM-Intraday] Fold 39/114  Tr:2019-03-2019-09  Val:2019-10  Tst:2019-12  (161688/46672/22490)
+    ValAUC: long_26bar:0.703 | long_4bar:0.654 | long_78bar:0.600 | short_26bar:0.717 | short_4bar:0.671 | short_78bar:0.626  long_thr=0.66  short_thr=0.66  Signale: 1L / 0S / 22489N
+  [LGBM-Intraday] Fold 40/114  Tr:2019-04-2019-10  Val:2019-11  Tst:2020-01  (163271/44786/24055)
+    ValAUC: long_26bar:0.706 | long_4bar:0.653 | long_78bar:0.596 | short_26bar:0.729 | short_4bar:0.670 | short_78bar:0.643  long_thr=0.58  short_thr=0.62  Signale: 164L / 0S / 23891N
+  [LGBM-Intraday] Fold 41/114  Tr:2019-05-2019-11  Val:2019-12  Tst:2020-02  (162499/46545/22460)
+    ValAUC: long_26bar:0.699 | long_4bar:0.655 | long_78bar:0.571 | short_26bar:0.699 | short_4bar:0.657 | short_78bar:0.605  long_thr=0.62  short_thr=0.56  Signale: 233L / 533S / 21694N
+  [LGBM-Intraday] Fold 42/114  Tr:2019-06-2019-12  Val:2020-01  Tst:2020-03  (160662/46515/25129)
+    ValAUC: long_26bar:0.671 | long_4bar:0.644 | long_78bar:0.563 | short_26bar:0.690 | short_4bar:0.644 | short_78bar:0.596  long_thr=0.55  short_thr=0.66  Signale: 0L / 716S / 24413N
+  [LGBM-Intraday] Fold 43/114  Tr:2019-07-2020-01  Val:2020-02  Tst:2020-04  (162712/47589/26448)
+    ValAUC: long_26bar:0.655 | long_4bar:0.611 | long_78bar:0.526 | short_26bar:0.655 | short_4bar:0.606 | short_78bar:0.535  long_thr=0.55  short_thr=0.60  Signale: 0L / 211S / 26237N
+  [LGBM-Intraday] Fold 44/114  Tr:2019-08-2020-02  Val:2020-03  Tst:2020-05  (161465/51577/26604)
+    ValAUC: long_26bar:0.637 | long_4bar:0.594 | long_78bar:0.553 | short_26bar:0.652 | short_4bar:0.593 | short_78bar:0.570  long_thr=0.56  short_thr=0.55  Signale: 0L / 0S / 26604N
+  [LGBM-Intraday] Fold 45/114  Tr:2019-09-2020-03  Val:2020-04  Tst:2020-06  (162430/53052/26800)
+    ValAUC: long_26bar:0.678 | long_4bar:0.595 | long_78bar:0.609 | short_26bar:0.686 | short_4bar:0.606 | short_78bar:0.569  long_thr=0.62  short_thr=0.66  Signale: 0L / 2S / 26798N
+  [LGBM-Intraday] Fold 46/114  Tr:2019-10-2020-04  Val:2020-05  Tst:2020-07  (167254/53404/27892)
+    ValAUC: long_26bar:0.703 | long_4bar:0.614 | long_78bar:0.650 | short_26bar:0.699 | short_4bar:0.628 | short_78bar:0.642  long_thr=0.70  short_thr=0.64  Signale: 629L / 19S / 27244N
+  [LGBM-Intraday] Fold 47/114  Tr:2019-11-2020-05  Val:2020-06  Tst:2020-08  (169482/54692/26989)
+    ValAUC: long_26bar:0.699 | long_4bar:0.627 | long_78bar:0.621 | short_26bar:0.692 | short_4bar:0.633 | short_78bar:0.612  long_thr=0.66  short_thr=0.68  Signale: 2L / 0S / 26987N
+  [LGBM-Intraday] Fold 48/114  Tr:2019-12-2020-06  Val:2020-07  Tst:2020-09  (173986/54881/26459)
+    ValAUC: long_26bar:0.673 | long_4bar:0.633 | long_78bar:0.588 | short_26bar:0.683 | short_4bar:0.636 | short_78bar:0.566  long_thr=0.56  short_thr=0.64  Signale: 157L / 76S / 26226N
+  [LGBM-Intraday] Fold 49/114  Tr:2020-01-2020-07  Val:2020-08  Tst:2020-10  (179388/53448/27857)
+    ValAUC: long_26bar:0.668 | long_4bar:0.609 | long_78bar:0.603 | short_26bar:0.693 | short_4bar:0.635 | short_78bar:0.607  long_thr=0.55  short_thr=0.66  Signale: 62L / 1S / 27794N
+  [LGBM-Intraday] Fold 50/114  Tr:2020-02-2020-08  Val:2020-09  Tst:2020-11  (182322/54316/26322)
+    ValAUC: long_26bar:0.688 | long_4bar:0.620 | long_78bar:0.599 | short_26bar:0.677 | short_4bar:0.628 | short_78bar:0.584  long_thr=0.70  short_thr=0.66  Signale: 3L / 0S / 26319N
+  [LGBM-Intraday] Fold 51/114  Tr:2020-03-2020-09  Val:2020-10  Tst:2020-12  (186321/54179/27036)
+    ValAUC: long_26bar:0.686 | long_4bar:0.624 | long_78bar:0.588 | short_26bar:0.680 | short_4bar:0.621 | short_78bar:0.576  long_thr=0.64  short_thr=0.66  Signale: 40L / 4S / 26992N
+  [LGBM-Intraday] Fold 52/114  Tr:2020-04-2020-10  Val:2020-11  Tst:2021-01  (189049/53358/26255)
+    ValAUC: long_26bar:0.677 | long_4bar:0.626 | long_78bar:0.576 | short_26bar:0.685 | short_4bar:0.629 | short_78bar:0.574  long_thr=0.70  short_thr=0.64  Signale: 103L / 148S / 26004N
+  [LGBM-Intraday] Fold 53/114  Tr:2020-05-2020-11  Val:2020-12  Tst:2021-02  (188923/53291/24666)
+    ValAUC: long_26bar:0.674 | long_4bar:0.624 | long_78bar:0.604 | short_26bar:0.666 | short_4bar:0.632 | short_78bar:0.586  long_thr=0.66  short_thr=0.55  Signale: 42L / 0S / 24624N
+  [LGBM-Intraday] Fold 54/114  Tr:2020-06-2020-12  Val:2021-01  Tst:2021-03  (189355/50921/27749)
+    ValAUC: long_26bar:0.665 | long_4bar:0.625 | long_78bar:0.618 | short_26bar:0.666 | short_4bar:0.624 | short_78bar:0.594  long_thr=0.70  short_thr=0.55  Signale: 221L / 0S / 27528N
+  [LGBM-Intraday] Fold 55/114  Tr:2020-07-2021-01  Val:2021-02  Tst:2021-04  (188810/52415/26340)
+    ValAUC: long_26bar:0.660 | long_4bar:0.633 | long_78bar:0.588 | short_26bar:0.667 | short_4bar:0.628 | short_78bar:0.589  long_thr=0.55  short_thr=0.55  Signale: 0L / 0S / 26340N
+  [LGBM-Intraday] Fold 56/114  Tr:2020-08-2021-02  Val:2021-03  Tst:2021-05  (185584/54089/26395)
+    ValAUC: long_26bar:0.673 | long_4bar:0.640 | long_78bar:0.578 | short_26bar:0.676 | short_4bar:0.642 | short_78bar:0.580  long_thr=0.68  short_thr=0.64  Signale: 0L / 17S / 26378N
+  [LGBM-Intraday] Fold 57/114  Tr:2020-09-2021-03  Val:2021-04  Tst:2021-06  (186344/52735/26151)
+    ValAUC: long_26bar:0.661 | long_4bar:0.649 | long_78bar:0.601 | short_26bar:0.674 | short_4bar:0.647 | short_78bar:0.606  long_thr=0.62  short_thr=0.55  Signale: 17L / 0S / 26134N
+  [LGBM-Intraday] Fold 58/114  Tr:2020-10-2021-04  Val:2021-05  Tst:2021-07  (186225/52546/27004)
+    ValAUC: long_26bar:0.689 | long_4bar:0.655 | long_78bar:0.571 | short_26bar:0.698 | short_4bar:0.653 | short_78bar:0.621  long_thr=0.64  short_thr=0.58  Signale: 17L / 52S / 26935N
+  [LGBM-Intraday] Fold 59/114  Tr:2020-11-2021-05  Val:2021-06  Tst:2021-08  (184763/53155/27355)
+    ValAUC: long_26bar:0.684 | long_4bar:0.647 | long_78bar:0.589 | short_26bar:0.692 | short_4bar:0.655 | short_78bar:0.637  long_thr=0.66  short_thr=0.55  Signale: 1L / 0S / 27354N
+  [LGBM-Intraday] Fold 60/114  Tr:2020-12-2021-06  Val:2021-07  Tst:2021-09  (184592/54359/25660)
+    ValAUC: long_26bar:0.683 | long_4bar:0.656 | long_78bar:0.627 | short_26bar:0.674 | short_4bar:0.652 | short_78bar:0.619  long_thr=0.70  short_thr=0.55  Signale: 176L / 0S / 25484N
+  [LGBM-Intraday] Fold 61/114  Tr:2021-01-2021-07  Val:2021-08  Tst:2021-10  (184560/53015/27011)
+    ValAUC: long_26bar:0.681 | long_4bar:0.669 | long_78bar:0.619 | short_26bar:0.672 | short_4bar:0.651 | short_78bar:0.582  long_thr=0.62  short_thr=0.64  Signale: 31L / 0S / 26980N
+  [LGBM-Intraday] Fold 62/114  Tr:2021-02-2021-08  Val:2021-09  Tst:2021-11  (185660/52671/26700)
+    ValAUC: long_26bar:0.666 | long_4bar:0.640 | long_78bar:0.587 | short_26bar:0.671 | short_4bar:0.644 | short_78bar:0.592  long_thr=0.68  short_thr=0.60  Signale: 4L / 167S / 26529N
+  [LGBM-Intraday] Fold 63/114  Tr:2021-03-2021-09  Val:2021-10  Tst:2021-12  (186654/53711/27052)
+    ValAUC: long_26bar:0.675 | long_4bar:0.623 | long_78bar:0.566 | short_26bar:0.695 | short_4bar:0.643 | short_78bar:0.623  long_thr=0.66  short_thr=0.64  Signale: 86L / 119S / 26847N
+  [LGBM-Intraday] Fold 64/114  Tr:2021-04-2021-10  Val:2021-11  Tst:2022-01  (185916/53752/26570)
+    ValAUC: long_26bar:0.692 | long_4bar:0.620 | long_78bar:0.617 | short_26bar:0.697 | short_4bar:0.635 | short_78bar:0.622  long_thr=0.66  short_thr=0.64  Signale: 57L / 245S / 26268N
+  [LGBM-Intraday] Fold 65/114  Tr:2021-05-2021-11  Val:2021-12  Tst:2022-02  (186276/53622/24813)
+    ValAUC: long_26bar:0.688 | long_4bar:0.596 | long_78bar:0.651 | short_26bar:0.680 | short_4bar:0.619 | short_78bar:0.651  long_thr=0.60  short_thr=0.55  Signale: 1638L / 0S / 23175N
+  [LGBM-Intraday] Fold 66/114  Tr:2021-06-2021-12  Val:2022-01  Tst:2022-03  (186933/51383/27773)
+    ValAUC: long_26bar:0.663 | long_4bar:0.603 | long_78bar:0.628 | short_26bar:0.669 | short_4bar:0.606 | short_78bar:0.614  long_thr=0.55  short_thr=0.55  Signale: 86L / 0S / 27687N
+  [LGBM-Intraday] Fold 67/114  Tr:2021-07-2022-01  Val:2022-02  Tst:2022-04  (187352/52586/26158)
+    ValAUC: long_26bar:0.664 | long_4bar:0.610 | long_78bar:0.587 | short_26bar:0.674 | short_4bar:0.617 | short_78bar:0.594  long_thr=0.55  short_thr=0.58  Signale: 0L / 404S / 25754N
+  [LGBM-Intraday] Fold 68/114  Tr:2021-08-2022-02  Val:2022-03  Tst:2022-05  (185161/53931/27410)
+    ValAUC: long_26bar:0.674 | long_4bar:0.616 | long_78bar:0.579 | short_26bar:0.671 | short_4bar:0.620 | short_78bar:0.584  long_thr=0.70  short_thr=0.56  Signale: 2L / 656S / 26752N
+  [LGBM-Intraday] Fold 69/114  Tr:2021-09-2022-03  Val:2022-04  Tst:2022-06  (185579/53568/26479)
+    ValAUC: long_26bar:0.664 | long_4bar:0.614 | long_78bar:0.590 | short_26bar:0.652 | short_4bar:0.616 | short_78bar:0.565  long_thr=0.70  short_thr=0.55  Signale: 0L / 0S / 26479N
+  [LGBM-Intraday] Fold 70/114  Tr:2021-10-2022-04  Val:2022-05  Tst:2022-07  (186077/53889/27056)
+    ValAUC: long_26bar:0.646 | long_4bar:0.616 | long_78bar:0.612 | short_26bar:0.644 | short_4bar:0.616 | short_78bar:0.603  long_thr=0.55  short_thr=0.55  Signale: 0L / 90S / 26966N
+  [LGBM-Intraday] Fold 71/114  Tr:2021-11-2022-05  Val:2022-06  Tst:2022-08  (186476/53535/29246)
+    ValAUC: long_26bar:0.677 | long_4bar:0.613 | long_78bar:0.593 | short_26bar:0.677 | short_4bar:0.621 | short_78bar:0.597  long_thr=0.58  short_thr=0.70  Signale: 0L / 220S / 29026N
+  [LGBM-Intraday] Fold 72/114  Tr:2021-12-2022-06  Val:2022-07  Tst:2022-09  (186255/56302/26681)
+    ValAUC: long_26bar:0.688 | long_4bar:0.631 | long_78bar:0.612 | short_26bar:0.683 | short_4bar:0.630 | short_78bar:0.592  long_thr=0.64  short_thr=0.66  Signale: 1L / 113S / 26567N
+  [LGBM-Intraday] Fold 73/114  Tr:2022-01-2022-07  Val:2022-08  Tst:2022-10  (186259/55927/27984)
+    ValAUC: long_26bar:0.684 | long_4bar:0.628 | long_78bar:0.630 | short_26bar:0.680 | short_4bar:0.630 | short_78bar:0.608  long_thr=0.62  short_thr=0.68  Signale: 124L / 11S / 27849N
+  [LGBM-Intraday] Fold 74/114  Tr:2022-02-2022-08  Val:2022-09  Tst:2022-11  (188935/54665/27447)
+    ValAUC: long_26bar:0.665 | long_4bar:0.625 | long_78bar:0.613 | short_26bar:0.671 | short_4bar:0.627 | short_78bar:0.614  long_thr=0.56  short_thr=0.68  Signale: 382L / 35S / 27030N
+  [LGBM-Intraday] Fold 75/114  Tr:2022-03-2022-09  Val:2022-10  Tst:2022-12  (190803/55431/27104)
+    ValAUC: long_26bar:0.682 | long_4bar:0.629 | long_78bar:0.615 | short_26bar:0.672 | short_4bar:0.630 | short_78bar:0.617  long_thr=0.64  short_thr=0.64  Signale: 88L / 25S / 26991N
+  [LGBM-Intraday] Fold 76/114  Tr:2022-04-2022-10  Val:2022-11  Tst:2023-01  (191014/54551/27325)
+    ValAUC: long_26bar:0.697 | long_4bar:0.634 | long_78bar:0.595 | short_26bar:0.679 | short_4bar:0.634 | short_78bar:0.587  long_thr=0.62  short_thr=0.68  Signale: 510L / 4S / 26811N
+  [LGBM-Intraday] Fold 77/114  Tr:2022-05-2022-11  Val:2022-12  Tst:2023-02  (192303/54429/25316)
+    ValAUC: long_26bar:0.702 | long_4bar:0.638 | long_78bar:0.577 | short_26bar:0.684 | short_4bar:0.624 | short_78bar:0.589  long_thr=0.62  short_thr=0.55  Signale: 130L / 0S / 25186N
+  [LGBM-Intraday] Fold 78/114  Tr:2022-06-2022-12  Val:2023-01  Tst:2023-03  (191997/52641/28479)
+    ValAUC: long_26bar:0.703 | long_4bar:0.645 | long_78bar:0.627 | short_26bar:0.691 | short_4bar:0.620 | short_78bar:0.626  long_thr=0.64  short_thr=0.55  Signale: 335L / 0S / 28144N
+  [LGBM-Intraday] Fold 79/114  Tr:2022-07-2023-01  Val:2023-02  Tst:2023-04  (192843/53795/26123)
+    ValAUC: long_26bar:0.691 | long_4bar:0.640 | long_78bar:0.633 | short_26bar:0.677 | short_4bar:0.638 | short_78bar:0.615  long_thr=0.70  short_thr=0.55  Signale: 493L / 0S / 25630N
+  [LGBM-Intraday] Fold 80/114  Tr:2022-08-2023-02  Val:2023-03  Tst:2023-05  (191103/54602/28409)
+    ValAUC: long_26bar:0.689 | long_4bar:0.639 | long_78bar:0.615 | short_26bar:0.685 | short_4bar:0.638 | short_78bar:0.612  long_thr=0.66  short_thr=0.70  Signale: 41L / 9S / 28359N
+  [LGBM-Intraday] Fold 81/114  Tr:2022-09-2023-03  Val:2023-04  Tst:2023-06  (190336/54532/26939)
+    ValAUC: long_26bar:0.696 | long_4bar:0.641 | long_78bar:0.609 | short_26bar:0.680 | short_4bar:0.640 | short_78bar:0.591  long_thr=0.70  short_thr=0.68  Signale: 642L / 0S / 26297N
+  [LGBM-Intraday] Fold 82/114  Tr:2022-10-2023-04  Val:2023-05  Tst:2023-07  (189778/55348/27484)
+    ValAUC: long_26bar:0.697 | long_4bar:0.633 | long_78bar:0.618 | short_26bar:0.690 | short_4bar:0.644 | short_78bar:0.614  long_thr=0.62  short_thr=0.68  Signale: 46L / 2S / 27436N
+  [LGBM-Intraday] Fold 83/114  Tr:2022-11-2023-05  Val:2023-06  Tst:2023-08  (190203/54423/29272)
+    ValAUC: long_26bar:0.693 | long_4bar:0.643 | long_78bar:0.615 | short_26bar:0.697 | short_4bar:0.653 | short_78bar:0.617  long_thr=0.66  short_thr=0.70  Signale: 24L / 0S / 29248N
+  [LGBM-Intraday] Fold 84/114  Tr:2022-12-2023-06  Val:2023-07  Tst:2023-09  (189695/56756/26057)
+    ValAUC: long_26bar:0.712 | long_4bar:0.657 | long_78bar:0.654 | short_26bar:0.713 | short_4bar:0.664 | short_78bar:0.647  long_thr=0.64  short_thr=0.64  Signale: 35L / 31S / 25991N
+  [LGBM-Intraday] Fold 85/114  Tr:2023-01-2023-07  Val:2023-08  Tst:2023-10  (190075/55329/28696)
+    ValAUC: long_26bar:0.718 | long_4bar:0.656 | long_78bar:0.629 | short_26bar:0.709 | short_4bar:0.661 | short_78bar:0.604  long_thr=0.66  short_thr=0.60  Signale: 47L / 203S / 28446N
+  [LGBM-Intraday] Fold 86/114  Tr:2023-02-2023-08  Val:2023-09  Tst:2023-11  (192022/54753/27439)
+    ValAUC: long_26bar:0.699 | long_4bar:0.655 | long_78bar:0.604 | short_26bar:0.700 | short_4bar:0.659 | short_78bar:0.585  long_thr=0.62  short_thr=0.64  Signale: 48L / 10S / 27381N
+  [LGBM-Intraday] Fold 87/114  Tr:2023-03-2023-09  Val:2023-10  Tst:2023-12  (192763/56135/26943)
+    ValAUC: long_26bar:0.699 | long_4bar:0.657 | long_78bar:0.586 | short_26bar:0.709 | short_4bar:0.655 | short_78bar:0.606  long_thr=0.62  short_thr=0.64  Signale: 83L / 28S / 26832N
+  [LGBM-Intraday] Fold 88/114  Tr:2023-04-2023-10  Val:2023-11  Tst:2024-01  (192980/54382/28268)
+    ValAUC: long_26bar:0.696 | long_4bar:0.658 | long_78bar:0.586 | short_26bar:0.701 | short_4bar:0.635 | short_78bar:0.603  long_thr=0.70  short_thr=0.62  Signale: 4L / 281S / 27983N
+  [LGBM-Intraday] Fold 89/114  Tr:2023-05-2023-11  Val:2023-12  Tst:2024-02  (194296/55211/26774)
+    ValAUC: long_26bar:0.691 | long_4bar:0.622 | long_78bar:0.616 | short_26bar:0.688 | short_4bar:0.644 | short_78bar:0.597  long_thr=0.55  short_thr=0.58  Signale: 0L / 160S / 26614N
+  [LGBM-Intraday] Fold 90/114  Tr:2023-06-2023-12  Val:2024-01  Tst:2024-03  (192830/55042/27064)
+    ValAUC: long_26bar:0.698 | long_4bar:0.617 | long_78bar:0.610 | short_26bar:0.688 | short_4bar:0.643 | short_78bar:0.618  long_thr=0.55  short_thr=0.56  Signale: 0L / 298S / 26766N
+  [LGBM-Intraday] Fold 91/114  Tr:2023-07-2024-01  Val:2024-02  Tst:2024-04  (194159/53838/28483)
+    ValAUC: long_26bar:0.690 | long_4bar:0.648 | long_78bar:0.580 | short_26bar:0.692 | short_4bar:0.646 | short_78bar:0.611  long_thr=0.66  short_thr=0.70  Signale: 43L / 342S / 28098N
+  [LGBM-Intraday] Fold 92/114  Tr:2023-08-2024-02  Val:2024-03  Tst:2024-05  (193449/55547/28721)
+    ValAUC: long_26bar:0.686 | long_4bar:0.644 | long_78bar:0.589 | short_26bar:0.696 | short_4bar:0.640 | short_78bar:0.578  long_thr=0.64  short_thr=0.64  Signale: 66L / 54S / 28601N
+  [LGBM-Intraday] Fold 93/114  Tr:2023-09-2024-03  Val:2024-04  Tst:2024-06  (191241/57204/25776)
+    ValAUC: long_26bar:0.692 | long_4bar:0.640 | long_78bar:0.624 | short_26bar:0.707 | short_4bar:0.648 | short_78bar:0.614  long_thr=0.68  short_thr=0.60  Signale: 5L / 49S / 25722N
+  [LGBM-Intraday] Fold 94/114  Tr:2023-10-2024-04  Val:2024-05  Tst:2024-07  (193667/54497/28702)
+    ValAUC: long_26bar:0.689 | long_4bar:0.641 | long_78bar:0.603 | short_26bar:0.697 | short_4bar:0.649 | short_78bar:0.617  long_thr=0.68  short_thr=0.64  Signale: 163L / 35S / 28504N
+  [LGBM-Intraday] Fold 95/114  Tr:2023-11-2024-05  Val:2024-06  Tst:2024-08  (193692/54478/28956)
+    ValAUC: long_26bar:0.681 | long_4bar:0.636 | long_78bar:0.595 | short_26bar:0.687 | short_4bar:0.645 | short_78bar:0.597  long_thr=0.66  short_thr=0.66  Signale: 31L / 0S / 28925N
+  [LGBM-Intraday] Fold 96/114  Tr:2023-12-2024-06  Val:2024-07  Tst:2024-09  (192029/57658/26548)
+    ValAUC: long_26bar:0.672 | long_4bar:0.630 | long_78bar:0.603 | short_26bar:0.703 | short_4bar:0.644 | short_78bar:0.607  long_thr=0.56  short_thr=0.62  Signale: 163L / 47S / 26338N
+  [LGBM-Intraday] Fold 97/114  Tr:2024-01-2024-07  Val:2024-08  Tst:2024-10  (193788/55504/29701)
+    ValAUC: long_26bar:0.686 | long_4bar:0.634 | long_78bar:0.613 | short_26bar:0.706 | short_4bar:0.643 | short_78bar:0.611  long_thr=0.66  short_thr=0.62  Signale: 3L / 56S / 29642N
+  [LGBM-Intraday] Fold 98/114  Tr:2024-02-2024-08  Val:2024-09  Tst:2024-11  (194476/56249/27251)
+    ValAUC: long_26bar:0.670 | long_4bar:0.645 | long_78bar:0.605 | short_26bar:0.698 | short_4bar:0.648 | short_78bar:0.590  long_thr=0.55  short_thr=0.64  Signale: 0L / 17S / 27234N
+  [LGBM-Intraday] Fold 99/114  Tr:2024-03-2024-09  Val:2024-10  Tst:2024-12  (194250/56952/27876)
+    ValAUC: long_26bar:0.698 | long_4bar:0.655 | long_78bar:0.594 | short_26bar:0.702 | short_4bar:0.653 | short_78bar:0.583  long_thr=0.68  short_thr=0.60  Signale: 11L / 153S / 27712N
+  [LGBM-Intraday] Fold 100/114  Tr:2024-04-2024-10  Val:2024-11  Tst:2025-01  (196887/55127/28062)
+    ValAUC: long_26bar:0.695 | long_4bar:0.629 | long_78bar:0.623 | short_26bar:0.718 | short_4bar:0.652 | short_78bar:0.619  long_thr=0.60  short_thr=0.70  Signale: 20L / 8S / 28034N
+  [LGBM-Intraday] Fold 101/114  Tr:2024-05-2024-11  Val:2024-12  Tst:2025-02  (195655/55938/25992)
+    ValAUC: long_26bar:0.693 | long_4bar:0.632 | long_78bar:0.637 | short_26bar:0.701 | short_4bar:0.650 | short_78bar:0.632  long_thr=0.70  short_thr=0.62  Signale: 11L / 176S / 25805N
+  [LGBM-Intraday] Fold 102/114  Tr:2024-06-2024-12  Val:2025-01  Tst:2025-03  (194810/54054/28024)
+    ValAUC: long_26bar:0.690 | long_4bar:0.629 | long_78bar:0.623 | short_26bar:0.698 | short_4bar:0.640 | short_78bar:0.611  long_thr=0.70  short_thr=0.62  Signale: 18L / 84S / 27922N
+  [LGBM-Intraday] Fold 103/114  Tr:2024-07-2025-01  Val:2025-02  Tst:2025-04  (197096/54016/28460)
+    ValAUC: long_26bar:0.681 | long_4bar:0.634 | long_78bar:0.621 | short_26bar:0.690 | short_4bar:0.630 | short_78bar:0.614  long_thr=0.70  short_thr=0.62  Signale: 1191L / 149S / 27120N
+  [LGBM-Intraday] Fold 104/114  Tr:2024-08-2025-02  Val:2025-03  Tst:2025-05  (194386/56484/29143)
+    ValAUC: long_26bar:0.678 | long_4bar:0.625 | long_78bar:0.602 | short_26bar:0.675 | short_4bar:0.611 | short_78bar:0.608  long_thr=0.70  short_thr=0.68  Signale: 10L / 0S / 29133N
+  [LGBM-Intraday] Fold 105/114  Tr:2024-09-2025-03  Val:2025-04  Tst:2025-06  (193454/57603/27976)
+    ValAUC: long_26bar:0.653 | long_4bar:0.616 | long_78bar:0.631 | short_26bar:0.650 | short_4bar:0.601 | short_78bar:0.592  long_thr=0.55  short_thr=0.55  Signale: 0L / 125S / 27851N
+  [LGBM-Intraday] Fold 106/114  Tr:2024-10-2025-04  Val:2025-05  Tst:2025-07  (195366/57119/29382)
+    ValAUC: long_26bar:0.683 | long_4bar:0.616 | long_78bar:0.628 | short_26bar:0.679 | short_4bar:0.617 | short_78bar:0.641  long_thr=0.70  short_thr=0.64  Signale: 0L / 0S / 29382N
+  [LGBM-Intraday] Fold 107/114  Tr:2024-11-2025-05  Val:2025-06  Tst:2025-08  (194808/57358/28982)
+    ValAUC: long_26bar:0.699 | long_4bar:0.638 | long_78bar:0.596 | short_26bar:0.706 | short_4bar:0.645 | short_78bar:0.621  long_thr=0.70  short_thr=0.62  Signale: 0L / 4S / 28978N
+  [LGBM-Intraday] Fold 108/114  Tr:2024-12-2025-06  Val:2025-07  Tst:2025-09  (195533/58364/27702)
+    ValAUC: long_26bar:0.697 | long_4bar:0.654 | long_78bar:0.588 | short_26bar:0.711 | short_4bar:0.654 | short_78bar:0.606  long_thr=0.66  short_thr=0.58  Signale: 251L / 4S / 27447N
+  [LGBM-Intraday] Fold 109/114  Tr:2025-01-2025-07  Val:2025-08  Tst:2025-10  (197039/56684/30357)
+    ValAUC: long_26bar:0.688 | long_4bar:0.649 | long_78bar:0.597 | short_26bar:0.701 | short_4bar:0.640 | short_78bar:0.615  long_thr=0.70  short_thr=0.58  Signale: 383L / 71S / 29903N
+  [LGBM-Intraday] Fold 110/114  Tr:2025-02-2025-08  Val:2025-09  Tst:2025-11  (197959/58059/27172)
+    ValAUC: long_26bar:0.676 | long_4bar:0.644 | long_78bar:0.598 | short_26bar:0.699 | short_4bar:0.640 | short_78bar:0.611  long_thr=0.60  short_thr=0.68  Signale: 82L / 35S / 27055N
+  [LGBM-Intraday] Fold 111/114  Tr:2025-03-2025-09  Val:2025-10  Tst:2025-12  (199669/57529/28811)
+    ValAUC: long_26bar:0.672 | long_4bar:0.628 | long_78bar:0.613 | short_26bar:0.698 | short_4bar:0.640 | short_78bar:0.621  long_thr=0.60  short_thr=0.66  Signale: 26L / 8S / 28777N
+  [LGBM-Intraday] Fold 112/114  Tr:2025-04-2025-10  Val:2025-11  Tst:2026-01  (202002/55983/28657)
+    ValAUC: long_26bar:0.690 | long_4bar:0.628 | long_78bar:0.632 | short_26bar:0.706 | short_4bar:0.645 | short_78bar:0.641  long_thr=0.66  short_thr=0.68  Signale: 512L / 391S / 27754N
+  [LGBM-Intraday] Fold 113/114  Tr:2025-05-2025-11  Val:2025-12  Tst:2026-02  (200714/57468/26539)
+    ValAUC: long_26bar:0.685 | long_4bar:0.616 | long_78bar:0.627 | short_26bar:0.692 | short_4bar:0.633 | short_78bar:0.609  long_thr=0.56  short_thr=0.55  Signale: 0L / 0S / 26539N
+  [LGBM-Intraday] Fold 114/114  Tr:2025-06-2025-12  Val:2026-01  Tst:2026-03  (200382/55196/26505)
+    ValAUC: long_26bar:0.690 | long_4bar:0.614 | long_78bar:0.647 | short_26bar:0.680 | short_4bar:0.624 | short_78bar:0.620  long_thr=0.58  short_thr=0.56  Signale: 0L / 0S / 26505N
+
+  [LGBM-Intraday] Top-10 Feature Importance:
+        1. time_in_session                15.0%  ######
+        2. ret_1d                         13.8%  #####
+        3. vwap_dev                       10.3%  ####
+        4. session_return                  7.5%  ###
+        5. ret_26bar                       5.2%  ##
+        6. rsi_14_intraday                 4.4%  #
+        7. vwap_dev_intraday               4.4%  #
+        8. vol_spike                       4.3%  #
+        9. ret_4bar                        3.2%  #
+       10. gap_pct                         3.0%  #
+
+
+  [LGBM-Intraday] Thresholds (114 Folds):  Long: 0.55-0.70 (Avg 0.64)  |  Short: 0.55-0.70 (Avg 0.61)
+  Training abgeschlossen (6083s)
+
+[LGBM-Intraday] Starte Backtest  Kapital=10000
+
+============================================================
+  [LGBM-Intraday] Backtest-Ergebnis
+============================================================
+  Sharpe Ratio:        +0.241
+  Total Return:        +1394.42%
+  Max Drawdown:        -70.04%
+  Win Rate:            35.3%
+  Profit Factor:       12.080
+  Anzahl Trades:       5446
+  Avg Haltedauer:      600.1 Bars
+  Endkapital:          149442.29
+  Bar-Auflosung:       15min
+
+  Performance pro Ticker:
+    ETH-USD   Trades:   4  WinRate: 75.0%  PnL:73227.90
+    TSLA      Trades:1035  WinRate: 41.3%  PnL:19310.31
+    AMD       Trades:1160  WinRate: 37.3%  PnL:15935.24
+    NVDA      Trades: 913  WinRate: 39.6%  PnL:12268.15
+    META      Trades: 495  WinRate: 31.1%  PnL: 3876.98
+    AMZN      Trades: 391  WinRate: 27.9%  PnL: 3607.07
+    UNH       Trades: 184  WinRate: 33.2%  PnL: 2742.95
+    XOM       Trades: 244  WinRate: 34.8%  PnL: 2047.12
+    GOOGL     Trades: 258  WinRate: 24.0%  PnL: 1932.03
+    AAPL      Trades: 352  WinRate: 28.1%  PnL: 1858.21
+    MSFT      Trades: 249  WinRate: 28.5%  PnL: 1618.28
+    WMT       Trades: 117  WinRate: 33.3%  PnL: 1207.55
+    XRP-USD   Trades:  21  WinRate: 47.6%  PnL:  -25.04
+    ADA-USD   Trades:  11  WinRate: 27.3%  PnL:  -73.34
+    BTC-USD   Trades:  12  WinRate: 41.7%  PnL:  -91.01
+
+  Performance pro Asset-Klasse:
+    Aktien      Trades:5398  WinRate: 35.2%  PnL:66403.89  Symbole: AAPL, AMD, AMZN, GOOGL, META, MSFT, NVDA, TSLA, UNH, WMT, XOM
+    Crypto      Trades:  48  WinRate: 43.8%  PnL:73038.51  Symbole: ADA-USD, BTC-USD, ETH-USD, XRP-USD
+
+  Vergleich mit 11-Aktien-Baseline:
+    Metrik                    11 Aktien (Baseline)       Aktuell
+    ------------------------------------------------------------
+    Sharpe Ratio                             2.197       +0.241
+    Total Return                            +74.7%    +1394.42%
+    Max Drawdown                               n/a      -70.04%
+    Win Rate                                   n/a       35.3%
+    Profit Factor                              n/a        12.080
+    Trades                                     n/a          5446
+============================================================
+
+
+[LGBM-Intraday] Starte Backtest  Kapital=10000
+
+============================================================
+  [LGBM-Intraday] Backtest-Ergebnis
+============================================================
+  Sharpe Ratio:        +0.241
+  Total Return:        +1394.42%
+  Max Drawdown:        -70.04%
+  Win Rate:            35.3%
+  Profit Factor:       12.080
+  Anzahl Trades:       5446
+  Avg Haltedauer:      600.1 Bars
+  Endkapital:          149442.29
+  Bar-Auflosung:       15min
+
+  Performance pro Ticker:
+    ETH-USD   Trades:   4  WinRate: 75.0%  PnL:73227.90
+    TSLA      Trades:1035  WinRate: 41.3%  PnL:19310.31
+    AMD       Trades:1160  WinRate: 37.3%  PnL:15935.24
+    NVDA      Trades: 913  WinRate: 39.6%  PnL:12268.15
+    META      Trades: 495  WinRate: 31.1%  PnL: 3876.98
+    AMZN      Trades: 391  WinRate: 27.9%  PnL: 3607.07
+    UNH       Trades: 184  WinRate: 33.2%  PnL: 2742.95
+    XOM       Trades: 244  WinRate: 34.8%  PnL: 2047.12
+    GOOGL     Trades: 258  WinRate: 24.0%  PnL: 1932.03
+    AAPL      Trades: 352  WinRate: 28.1%  PnL: 1858.21
+    MSFT      Trades: 249  WinRate: 28.5%  PnL: 1618.28
+    WMT       Trades: 117  WinRate: 33.3%  PnL: 1207.55
+    XRP-USD   Trades:  21  WinRate: 47.6%  PnL:  -25.04
+    ADA-USD   Trades:  11  WinRate: 27.3%  PnL:  -73.34
+    BTC-USD   Trades:  12  WinRate: 41.7%  PnL:  -91.01
+
+  Performance pro Asset-Klasse:
+    Aktien      Trades:5398  WinRate: 35.2%  PnL:66403.89  Symbole: AAPL, AMD, AMZN, GOOGL, META, MSFT, NVDA, TSLA, UNH, WMT, XOM
+    Crypto      Trades:  48  WinRate: 43.8%  PnL:73038.51  Symbole: ADA-USD, BTC-USD, ETH-USD, XRP-USD
+
+  Vergleich mit 11-Aktien-Baseline:
+    Metrik                    11 Aktien (Baseline)       Aktuell
+    ------------------------------------------------------------
+    Sharpe Ratio                             2.197       +0.241
+    Total Return                            +74.7%    +1394.42%
+    Max Drawdown                               n/a      -70.04%
+    Win Rate                                   n/a       35.3%
+    Profit Factor                              n/a        12.080
+    Trades                                     n/a          5446
+============================================================
+
+  Ergebnisse gespeichert: backtest_results\intraday_lgbm_report.json
+
+====================================================================
+  LANGZEIT-BACKTEST ERGEBNIS  (2016-01-01 - 2026-03-29)
+====================================================================
+
+  Gesamtergebnis:
+    Sharpe Ratio:        +0.241
+    Total Return:      +1394.42%
+    Max Drawdown:        -70.04%
+    Win Rate:              35.3%
+    Profit Factor:       12.079
+    Trades:                5446
+    Endkapital:        149442.29
+
+  Performance pro Jahr:
+  Jahr      Return   Sharpe   Drawdown   WinRate      PF   Trades       PnL
+  ----------------------------------------------------------------
+  2023      +8.49%   +0.575     -7.18%     34.4%   8.235      628   8004.05
+  2024     +41.45%   +0.282    -31.00%     46.3%   8.674      518  14420.31
+  2025      +0.24%   +0.064    -40.88%     53.8%   7.041      351  14829.22
+  2026     -17.67%   -0.579    -28.05%     72.7%   8.276       66   4185.00
+
+  Performance pro Asset-Klasse:
+    Aktien      Trades: 5398  WinRate: 35.2%  PnL:  66403.89
+    Crypto      Trades:   48  WinRate: 43.8%  PnL:  73038.51
+
+  Performance pro Ticker (sortiert nach PnL):
+    ETH-USD     Trades:    4  WinRate: 75.0%  PnL: 73227.90
+    TSLA        Trades: 1035  WinRate: 41.3%  PnL: 19310.31
+    AMD         Trades: 1160  WinRate: 37.3%  PnL: 15935.24
+    NVDA        Trades:  913  WinRate: 39.6%  PnL: 12268.15
+    META        Trades:  495  WinRate: 31.1%  PnL:  3876.98
+    AMZN        Trades:  391  WinRate: 27.9%  PnL:  3607.07
+    UNH         Trades:  184  WinRate: 33.2%  PnL:  2742.95
+    XOM         Trades:  244  WinRate: 34.8%  PnL:  2047.12
+    GOOGL       Trades:  258  WinRate: 24.0%  PnL:  1932.03
+    AAPL        Trades:  352  WinRate: 28.1%  PnL:  1858.21
+    MSFT        Trades:  249  WinRate: 28.5%  PnL:  1618.28
+    WMT         Trades:  117  WinRate: 33.3%  PnL:  1207.55
+    XRP-USD     Trades:   21  WinRate: 47.6%  PnL:   -25.04
+    ADA-USD     Trades:   11  WinRate: 27.3%  PnL:   -73.34
+    BTC-USD     Trades:   12  WinRate: 41.7%  PnL:   -91.01
+
+  Vergleich mit 15-Monate (Run 4, 20/40 Cap):
+    Metrik                       Referenz      Langzeit       Delta
+    ----------------------------------------------------------
+    Sharpe                        +3.218       +0.241     -2.977
+    Total Return                 +58.21%    +1394.42%   +1336.21pp
+====================================================================
+
+  Ergebnisse gespeichert: backtest_results\long_term_report.json
+  Gesamtlaufzeit: 134.4 Minuten
+

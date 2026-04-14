@@ -1,0 +1,10 @@
+{
+  "mode": "rl",
+  "consecutive_losses": 0,
+  "peak_equity": 10000.0,
+  "current_dd_pct": 0.0,
+  "total_trades": 0,
+  "winning_trades": 0,
+  "last_cycle": "2026-04-02T00:18:27.219805",
+  "fallback_reason": ""
+}

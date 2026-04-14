@@ -1,0 +1,70 @@
+{
+  "generated": "2026-03-29T01:04:41.548110",
+  "start_date": "2016-01-01",
+  "end_date": "2026-03-26",
+  "tickers": [
+    "AAPL",
+    "TSLA",
+    "NVDA",
+    "AMD",
+    "GME",
+    "AMC",
+    "SAVA",
+    "SH",
+    "SQQQ",
+    "SPY"
+  ],
+  "hybrid_metrics": {
+    "total_return_pct": -0.05,
+    "cagr_pct": -0.0,
+    "sharpe": 0.007,
+    "sortino": 0.002,
+    "calmar": -0.001,
+    "max_drawdown_pct": -7.63,
+    "win_rate_pct": 37.5,
+    "profit_factor": 1.027,
+    "n_trades": 24,
+    "avg_win_usd": 83.01,
+    "avg_loss_usd": -48.51,
+    "avg_hold_days": 14.8,
+    "final_equity": 9995.49
+  },
+  "rl_metrics": {
+    "total_return_pct": 202.32,
+    "cagr_pct": 12.86,
+    "sharpe": 0.891,
+    "sortino": 1.239,
+    "calmar": 0.693,
+    "max_drawdown_pct": -18.55,
+    "win_rate_pct": 0.0,
+    "profit_factor": Infinity,
+    "n_trades": 0,
+    "avg_win_usd": 0.0,
+    "avg_loss_usd": 0.0,
+    "avg_hold_days": 0.0,
+    "final_equity": 30232.27
+  },
+  "ml_v4_metrics": {
+    "total_return_pct": 15.94,
+    "cagr_pct": 1.63,
+    "sharpe": 0.617,
+    "sortino": 0.227,
+    "calmar": 0.359,
+    "max_drawdown_pct": -4.55,
+    "win_rate_pct": 54.55,
+    "profit_factor": 5.259,
+    "n_trades": 11,
+    "avg_win_usd": 330.36,
+    "avg_loss_usd": -75.38,
+    "avg_hold_days": 16.8,
+    "final_equity": 11594.26
+  },
+  "bah_spy": {
+    "total_return_pct": 279.67,
+    "cagr_pct": 13.94,
+    "sharpe": 0.82,
+    "max_drawdown_pct": -33.72,
+    "final_equity": 37966.98,
+    "n_trades": 1
+  }
+}
