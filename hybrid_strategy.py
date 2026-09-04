@@ -62,7 +62,7 @@ from backtest_ml import (
 )
 from trading_env import MultiTickerTradingEnv, N_ACTIONS, HOLD, BUY_25, BUY_50
 from trading_env import BUY_100, SELL_50, SELL_100, SHORT_25, SHORT_50
-from rl_agent import get_wf_folds, WalkForwardRL, MODELS_DIR, LOGS_DIR
+from rl_agent import get_wf_folds, WalkForwardRL, MODELS_DIR, LOGS_DIR, RLPolicy
 
 # ── Konfiguration ─────────────────────────────────────────────────────────────
 
@@ -142,19 +142,23 @@ class RLPredictor:
         self._folds:   List[Dict] = []
 
     def load_all(self, start_year=2016, end_year=2026) -> int:
-        """Laedt alle verfuegbaren Fold-Modelle. Returns: Anzahl geladener Modelle."""
-        from stable_baselines3 import PPO
+        """
+        Laedt alle verfuegbaren Fold-Modelle als RLPolicy (Modell + VecNormalize-
+        Stats, Observations werden wie im Training normalisiert).
+        Returns: Anzahl geladener Modelle.
+        """
         self._folds = get_wf_folds(start_year, end_year)
         count = 0
         for fold in self._folds:
             fn = fold["fold"]
-            p  = MODELS_DIR / f"rl_agent_fold_{fn}.zip"
-            if p.exists():
-                try:
-                    self._models[fn] = PPO.load(str(p))
-                    count += 1
-                except Exception as e:
-                    _safe_print(f"  [RL] WARN: Modell Fold {fn} nicht ladbar: {e}")
+            try:
+                pol = RLPolicy.load(fn)
+            except Exception as e:
+                _safe_print(f"  [RL] WARN: Modell Fold {fn} nicht ladbar: {e}")
+                continue
+            if pol is not None:
+                self._models[fn] = pol
+                count += 1
         return count
 
     def get_action(

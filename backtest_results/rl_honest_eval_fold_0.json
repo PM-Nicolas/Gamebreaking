@@ -1,0 +1,263 @@
+{
+  "fold": 0,
+  "generated": "2026-09-03",
+  "test_start": "2018-01-02",
+  "test_end": "2018-12-31",
+  "tickers": [
+    "AAPL",
+    "AMD",
+    "NVDA",
+    "QQQ",
+    "SH",
+    "SPY",
+    "SQQQ",
+    "TSLA"
+  ],
+  "vecnorm": true,
+  "n_days": 251,
+  "n_action_days": 140,
+  "turnover_x": 33.12,
+  "costs_usd": 387.8,
+  "universe": [
+    "AAPL",
+    "AMD",
+    "NVDA",
+    "QQQ",
+    "SPY",
+    "TSLA"
+  ],
+  "results": {
+    "RL Env-Sim (Close-Fill, ohne Lag)": {
+      "start": "2018-01-02",
+      "end": "2018-12-31",
+      "years": 0.99,
+      "final_equity": 11736.74,
+      "total_return_pct": 17.4,
+      "cagr_pct": 17.48,
+      "vol_pct": 22.0,
+      "sharpe": 0.76,
+      "sortino": 1.11,
+      "max_dd_pct": -13.2,
+      "calmar": 1.33,
+      "worst_year_pct": 17.4,
+      "per_year": {
+        "2018": 17.4
+      },
+      "beta_spy": 0.65,
+      "cagr_vs_spy_pct": 22.67
+    },
+    "RL Harness (Lag 0, Kosten)": {
+      "start": "2018-01-02",
+      "end": "2018-12-31",
+      "years": 0.99,
+      "final_equity": 11793.0,
+      "total_return_pct": 17.9,
+      "cagr_pct": 18.05,
+      "vol_pct": 22.0,
+      "sharpe": 0.78,
+      "sortino": 1.13,
+      "max_dd_pct": -13.1,
+      "calmar": 1.37,
+      "worst_year_pct": 17.9,
+      "per_year": {
+        "2018": 17.9
+      },
+      "beta_spy": 0.65,
+      "cagr_vs_spy_pct": 23.24
+    },
+    "RL Harness (Lag 1, Kosten)": {
+      "start": "2018-01-02",
+      "end": "2018-12-31",
+      "years": 0.99,
+      "final_equity": 10237.54,
+      "total_return_pct": 2.4,
+      "cagr_pct": 2.39,
+      "vol_pct": 22.9,
+      "sharpe": 0.13,
+      "sortino": 0.17,
+      "max_dd_pct": -18.3,
+      "calmar": 0.13,
+      "worst_year_pct": 2.4,
+      "per_year": {
+        "2018": 2.4
+      },
+      "beta_spy": 0.71,
+      "cagr_vs_spy_pct": 7.57
+    },
+    "RL Harness (Lag 2, Kosten)": {
+      "start": "2018-01-02",
+      "end": "2018-12-31",
+      "years": 0.99,
+      "final_equity": 9743.62,
+      "total_return_pct": -2.6,
+      "cagr_pct": -2.58,
+      "vol_pct": 23.0,
+      "sharpe": -0.08,
+      "sortino": -0.1,
+      "max_dd_pct": -25.2,
+      "calmar": -0.1,
+      "worst_year_pct": -2.6,
+      "per_year": {
+        "2018": -2.6
+      },
+      "beta_spy": 0.65,
+      "cagr_vs_spy_pct": 2.61
+    },
+    "SPY Buy&Hold": {
+      "start": "2018-01-02",
+      "end": "2018-12-31",
+      "years": 0.99,
+      "final_equity": 9484.66,
+      "total_return_pct": -5.2,
+      "cagr_pct": -5.18,
+      "vol_pct": 16.8,
+      "sharpe": -0.35,
+      "sortino": -0.42,
+      "max_dd_pct": -19.1,
+      "calmar": -0.27,
+      "worst_year_pct": -5.2,
+      "per_year": {
+        "2018": -5.2
+      },
+      "beta_spy": 1.0,
+      "cagr_vs_spy_pct": 0.0
+    },
+    "Universum EW Buy&Hold (6 Namen)": {
+      "start": "2018-01-02",
+      "end": "2018-12-31",
+      "years": 0.99,
+      "final_equity": 10005.2,
+      "total_return_pct": 0.1,
+      "cagr_pct": 0.05,
+      "vol_pct": 29.5,
+      "sharpe": 0.08,
+      "sortino": 0.12,
+      "max_dd_pct": -32.4,
+      "calmar": 0.0,
+      "worst_year_pct": 0.1,
+      "per_year": {
+        "2018": 0.1
+      },
+      "beta_spy": 1.42,
+      "cagr_vs_spy_pct": 5.24
+    },
+    "QQQ SMA200 band2% (Core)": {
+      "start": "2018-01-02",
+      "end": "2018-12-31",
+      "years": 0.99,
+      "final_equity": 10383.66,
+      "total_return_pct": 3.8,
+      "cagr_pct": 3.86,
+      "vol_pct": 18.5,
+      "sharpe": 0.19,
+      "sortino": 0.22,
+      "max_dd_pct": -12.4,
+      "calmar": 0.31,
+      "worst_year_pct": 3.8,
+      "per_year": {
+        "2018": 3.8
+      },
+      "beta_spy": 0.83,
+      "cagr_vs_spy_pct": 9.05
+    },
+    "QQQ Buy&Hold": {
+      "start": "2018-01-02",
+      "end": "2018-12-31",
+      "years": 0.99,
+      "final_equity": 9817.98,
+      "total_return_pct": -1.8,
+      "cagr_pct": -1.83,
+      "vol_pct": 22.7,
+      "sharpe": -0.05,
+      "sortino": -0.07,
+      "max_dd_pct": -22.7,
+      "calmar": -0.08,
+      "worst_year_pct": -1.8,
+      "per_year": {
+        "2018": -1.8
+      },
+      "beta_spy": 1.28,
+      "cagr_vs_spy_pct": 3.35
+    }
+  },
+  "cost_shocks": {
+    "base 4bps lag1": {
+      "total_return_pct": 2.4,
+      "sharpe": 0.13,
+      "max_dd_pct": -18.3,
+      "sharpe_vs_spy": 0.48,
+      "sharpe_vs_uni": 0.05
+    },
+    "slip 10bps": {
+      "total_return_pct": 0.5,
+      "sharpe": 0.05,
+      "max_dd_pct": -18.8,
+      "sharpe_vs_spy": 0.4,
+      "sharpe_vs_uni": -0.03
+    },
+    "slip 25bps": {
+      "total_return_pct": -4.2,
+      "sharpe": -0.16,
+      "max_dd_pct": -20.3,
+      "sharpe_vs_spy": 0.19,
+      "sharpe_vs_uni": -0.24
+    },
+    "slip 50bps": {
+      "total_return_pct": -12.3,
+      "sharpe": -0.54,
+      "max_dd_pct": -23.5,
+      "sharpe_vs_spy": -0.19,
+      "sharpe_vs_uni": -0.62
+    },
+    "lag 2": {
+      "total_return_pct": -2.6,
+      "sharpe": -0.08,
+      "max_dd_pct": -25.2,
+      "sharpe_vs_spy": 0.27,
+      "sharpe_vs_uni": -0.16
+    },
+    "lag 3": {
+      "total_return_pct": -15.1,
+      "sharpe": -0.68,
+      "max_dd_pct": -29.6,
+      "sharpe_vs_spy": -0.33,
+      "sharpe_vs_uni": -0.76
+    },
+    "slip 25bps + lag 2": {
+      "total_return_pct": -9.1,
+      "sharpe": -0.38,
+      "max_dd_pct": -27.2,
+      "sharpe_vs_spy": -0.03,
+      "sharpe_vs_uni": -0.46
+    }
+  },
+  "bootstrap_vs_spy": {
+    "n": 2000,
+    "days": 250,
+    "sharpe_diff_obs": 0.482,
+    "sharpe_diff_p5": -0.66,
+    "sharpe_diff_p50": 0.493,
+    "sharpe_diff_p95": 1.494,
+    "p_sharpe_gt_spy": 0.773,
+    "p_sharpe_rl_positive": 0.588
+  },
+  "bootstrap_vs_universe": {
+    "n": 2000,
+    "days": 250,
+    "sharpe_diff_obs": 0.05,
+    "sharpe_diff_p5": -1.228,
+    "sharpe_diff_p50": 0.094,
+    "sharpe_diff_p95": 1.116,
+    "p_sharpe_gt_spy": 0.552,
+    "p_sharpe_rl_positive": 0.552
+  },
+  "checks": {
+    "sharpe_gt_benchmarks_lag0": true,
+    "sharpe_gt_benchmarks_lag1": true,
+    "sharpe_gt_benchmarks_lag2": false,
+    "robust_slip25_vs_universe": false,
+    "bootstrap_p_gt_spy_80": false,
+    "bootstrap_p_gt_uni_80": false
+  },
+  "passed": false
+}

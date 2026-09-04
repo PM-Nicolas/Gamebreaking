@@ -1,0 +1,711 @@
+{
+ "generated": "2026-09-02T20:35:00.483273",
+ "start": "2010-01-01",
+ "end": "2026-09-02",
+ "n": 1000,
+ "block_mean": 63,
+ "year_block": 252,
+ "strategies": [
+  "SPY Buy&Hold",
+  "QQQ Buy&Hold",
+  "QQQ SMA200",
+  "QQQ SMA200 band2%",
+  "QQQ VolTarget20 max2x",
+  "SPY SMA200 band2%",
+  "SPY SMA200 monthly band2%"
+ ],
+ "actual": {
+  "SPY Buy&Hold": {
+   "cagr": 14.1,
+   "sharpe": 0.77,
+   "mdd": -33.7,
+   "cagr_vs_spy": 0.0,
+   "sharpe_vs_spy": 0.0,
+   "worst_year": -18.2
+  },
+  "QQQ Buy&Hold": {
+   "cagr": 18.78,
+   "sharpe": 0.87,
+   "mdd": -35.1,
+   "cagr_vs_spy": 4.68,
+   "sharpe_vs_spy": 0.1,
+   "worst_year": -32.6
+  },
+  "QQQ SMA200": {
+   "cagr": 12.67,
+   "sharpe": 0.73,
+   "mdd": -25.6,
+   "cagr_vs_spy": -1.43,
+   "sharpe_vs_spy": -0.04,
+   "worst_year": -18.3
+  },
+  "QQQ SMA200 band2%": {
+   "cagr": 12.84,
+   "sharpe": 0.74,
+   "mdd": -25.2,
+   "cagr_vs_spy": -1.26,
+   "sharpe_vs_spy": -0.03,
+   "worst_year": -10.3
+  },
+  "QQQ VolTarget20 max2x": {
+   "cagr": 14.13,
+   "sharpe": 0.69,
+   "mdd": -37.3,
+   "cagr_vs_spy": 0.03,
+   "sharpe_vs_spy": -0.08,
+   "worst_year": -15.4
+  },
+  "SPY SMA200 band2%": {
+   "cagr": 10.18,
+   "sharpe": 0.74,
+   "mdd": -18.4,
+   "cagr_vs_spy": -3.92,
+   "sharpe_vs_spy": -0.03,
+   "worst_year": -14.9
+  },
+  "SPY SMA200 monthly band2%": {
+   "cagr": 11.05,
+   "sharpe": 0.76,
+   "mdd": -19.2,
+   "cagr_vs_spy": -3.05,
+   "sharpe_vs_spy": -0.01,
+   "worst_year": -10.9
+  }
+ },
+ "bootstrap": {
+  "SPY Buy&Hold": {
+   "n": 1000,
+   "cagr_p5": 8.99,
+   "cagr_med": 14.77,
+   "cagr_p95": 20.47,
+   "sharpe_p5": 0.48,
+   "sharpe_med": 0.77,
+   "sharpe_p95": 1.11,
+   "mdd_p5": -43.8,
+   "mdd_med": -33.7,
+   "p_beat_spy_cagr": 0.0,
+   "p_beat_spy_sharpe": 0.0,
+   "p_mdd_worse_30": 0.679,
+   "p_mdd_worse_50": 0.014,
+   "p_cagr_negative": 0.0
+  },
+  "QQQ Buy&Hold": {
+   "n": 1000,
+   "cagr_p5": 13.1,
+   "cagr_med": 20.82,
+   "cagr_p95": 28.12,
+   "sharpe_p5": 0.61,
+   "sharpe_med": 0.93,
+   "sharpe_p95": 1.25,
+   "mdd_p5": -44.8,
+   "mdd_med": -31.5,
+   "p_beat_spy_cagr": 0.994,
+   "p_beat_spy_sharpe": 0.925,
+   "p_mdd_worse_30": 0.569,
+   "p_mdd_worse_50": 0.018,
+   "p_cagr_negative": 0.0
+  },
+  "QQQ SMA200": {
+   "n": 1000,
+   "cagr_p5": 6.43,
+   "cagr_med": 14.02,
+   "cagr_p95": 22.65,
+   "sharpe_p5": 0.37,
+   "sharpe_med": 0.77,
+   "sharpe_p95": 1.16,
+   "mdd_p5": -43.6,
+   "mdd_med": -30.2,
+   "p_beat_spy_cagr": 0.423,
+   "p_beat_spy_sharpe": 0.447,
+   "p_mdd_worse_30": 0.514,
+   "p_mdd_worse_50": 0.007,
+   "p_cagr_negative": 0.0
+  },
+  "QQQ SMA200 band2%": {
+   "n": 1000,
+   "cagr_p5": 6.42,
+   "cagr_med": 14.16,
+   "cagr_p95": 22.82,
+   "sharpe_p5": 0.37,
+   "sharpe_med": 0.77,
+   "sharpe_p95": 1.17,
+   "mdd_p5": -44.01,
+   "mdd_med": -30.0,
+   "p_beat_spy_cagr": 0.437,
+   "p_beat_spy_sharpe": 0.462,
+   "p_mdd_worse_30": 0.497,
+   "p_mdd_worse_50": 0.01,
+   "p_cagr_negative": 0.0
+  },
+  "QQQ VolTarget20 max2x": {
+   "n": 1000,
+   "cagr_p5": 6.02,
+   "cagr_med": 15.04,
+   "cagr_p95": 25.06,
+   "sharpe_p5": 0.33,
+   "sharpe_med": 0.72,
+   "sharpe_p95": 1.12,
+   "mdd_p5": -49.3,
+   "mdd_med": -34.2,
+   "p_beat_spy_cagr": 0.545,
+   "p_beat_spy_sharpe": 0.367,
+   "p_mdd_worse_30": 0.738,
+   "p_mdd_worse_50": 0.046,
+   "p_cagr_negative": 0.004
+  },
+  "SPY SMA200 band2%": {
+   "n": 1000,
+   "cagr_p5": 4.29,
+   "cagr_med": 9.97,
+   "cagr_p95": 16.39,
+   "sharpe_p5": 0.27,
+   "sharpe_med": 0.65,
+   "sharpe_p95": 1.04,
+   "mdd_p5": -38.81,
+   "mdd_med": -25.8,
+   "p_beat_spy_cagr": 0.007,
+   "p_beat_spy_sharpe": 0.142,
+   "p_mdd_worse_30": 0.277,
+   "p_mdd_worse_50": 0.006,
+   "p_cagr_negative": 0.003
+  },
+  "SPY SMA200 monthly band2%": {
+   "n": 1000,
+   "cagr_p5": 3.87,
+   "cagr_med": 10.21,
+   "cagr_p95": 16.89,
+   "sharpe_p5": 0.23,
+   "sharpe_med": 0.63,
+   "sharpe_p95": 1.05,
+   "mdd_p5": -45.2,
+   "mdd_med": -31.2,
+   "p_beat_spy_cagr": 0.004,
+   "p_beat_spy_sharpe": 0.075,
+   "p_mdd_worse_30": 0.538,
+   "p_mdd_worse_50": 0.025,
+   "p_cagr_negative": 0.006
+  }
+ },
+ "shuffle": {
+  "SPY Buy&Hold": {
+   "n": 1000,
+   "cagr_p5": 13.74,
+   "cagr_med": 14.73,
+   "cagr_p95": 16.29,
+   "sharpe_p5": 0.72,
+   "sharpe_med": 0.78,
+   "sharpe_p95": 0.86,
+   "mdd_p5": -37.2,
+   "mdd_med": -33.7,
+   "p_beat_spy_cagr": 0.0,
+   "p_beat_spy_sharpe": 0.0,
+   "p_mdd_worse_30": 0.949,
+   "p_mdd_worse_50": 0.0,
+   "p_cagr_negative": 0.0
+  },
+  "QQQ Buy&Hold": {
+   "n": 1000,
+   "cagr_p5": 18.95,
+   "cagr_med": 20.49,
+   "cagr_p95": 23.9,
+   "sharpe_p5": 0.87,
+   "sharpe_med": 0.92,
+   "sharpe_p95": 1.09,
+   "mdd_p5": -41.7,
+   "mdd_med": -35.1,
+   "p_beat_spy_cagr": 1.0,
+   "p_beat_spy_sharpe": 1.0,
+   "p_mdd_worse_30": 0.936,
+   "p_mdd_worse_50": 0.0,
+   "p_cagr_negative": 0.0
+  },
+  "QQQ SMA200": {
+   "n": 1000,
+   "cagr_p5": 13.05,
+   "cagr_med": 15.31,
+   "cagr_p95": 18.0,
+   "sharpe_p5": 0.73,
+   "sharpe_med": 0.85,
+   "sharpe_p95": 0.97,
+   "mdd_p5": -32.91,
+   "mdd_med": -26.1,
+   "p_beat_spy_cagr": 0.702,
+   "p_beat_spy_sharpe": 0.866,
+   "p_mdd_worse_30": 0.167,
+   "p_mdd_worse_50": 0.0,
+   "p_cagr_negative": 0.0
+  },
+  "QQQ SMA200 band2%": {
+   "n": 1000,
+   "cagr_p5": 12.3,
+   "cagr_med": 14.74,
+   "cagr_p95": 17.52,
+   "sharpe_p5": 0.69,
+   "sharpe_med": 0.82,
+   "sharpe_p95": 0.95,
+   "mdd_p5": -37.11,
+   "mdd_med": -25.6,
+   "p_beat_spy_cagr": 0.493,
+   "p_beat_spy_sharpe": 0.67,
+   "p_mdd_worse_30": 0.245,
+   "p_mdd_worse_50": 0.001,
+   "p_cagr_negative": 0.0
+  },
+  "QQQ VolTarget20 max2x": {
+   "n": 1000,
+   "cagr_p5": 13.45,
+   "cagr_med": 16.39,
+   "cagr_p95": 19.51,
+   "sharpe_p5": 0.65,
+   "sharpe_med": 0.79,
+   "sharpe_p95": 0.92,
+   "mdd_p5": -42.2,
+   "mdd_med": -29.25,
+   "p_beat_spy_cagr": 0.864,
+   "p_beat_spy_sharpe": 0.522,
+   "p_mdd_worse_30": 0.464,
+   "p_mdd_worse_50": 0.01,
+   "p_cagr_negative": 0.0
+  },
+  "SPY SMA200 band2%": {
+   "n": 1000,
+   "cagr_p5": 8.13,
+   "cagr_med": 10.09,
+   "cagr_p95": 11.86,
+   "sharpe_p5": 0.55,
+   "sharpe_med": 0.69,
+   "sharpe_p95": 0.82,
+   "mdd_p5": -32.3,
+   "mdd_med": -22.8,
+   "p_beat_spy_cagr": 0.0,
+   "p_beat_spy_sharpe": 0.079,
+   "p_mdd_worse_30": 0.081,
+   "p_mdd_worse_50": 0.0,
+   "p_cagr_negative": 0.0
+  },
+  "SPY SMA200 monthly band2%": {
+   "n": 1000,
+   "cagr_p5": 8.0,
+   "cagr_med": 10.11,
+   "cagr_p95": 12.42,
+   "sharpe_p5": 0.49,
+   "sharpe_med": 0.63,
+   "sharpe_p95": 0.82,
+   "mdd_p5": -36.2,
+   "mdd_med": -33.6,
+   "p_beat_spy_cagr": 0.0,
+   "p_beat_spy_sharpe": 0.062,
+   "p_mdd_worse_30": 0.677,
+   "p_mdd_worse_50": 0.0,
+   "p_cagr_negative": 0.0
+  }
+ },
+ "costs": {
+  "base 4bps lag1": {
+   "SPY Buy&Hold": {
+    "cagr": 14.1,
+    "sharpe": 0.77,
+    "mdd": -33.7,
+    "cagr_vs_spy": 0.0,
+    "sharpe_vs_spy": 0.0,
+    "worst_year": -18.2
+   },
+   "QQQ Buy&Hold": {
+    "cagr": 18.78,
+    "sharpe": 0.87,
+    "mdd": -35.1,
+    "cagr_vs_spy": 4.68,
+    "sharpe_vs_spy": 0.1,
+    "worst_year": -32.6
+   },
+   "QQQ SMA200": {
+    "cagr": 12.67,
+    "sharpe": 0.73,
+    "mdd": -25.6,
+    "cagr_vs_spy": -1.43,
+    "sharpe_vs_spy": -0.04,
+    "worst_year": -18.3
+   },
+   "QQQ SMA200 band2%": {
+    "cagr": 12.84,
+    "sharpe": 0.74,
+    "mdd": -25.2,
+    "cagr_vs_spy": -1.26,
+    "sharpe_vs_spy": -0.03,
+    "worst_year": -10.3
+   },
+   "QQQ VolTarget20 max2x": {
+    "cagr": 14.13,
+    "sharpe": 0.69,
+    "mdd": -37.3,
+    "cagr_vs_spy": 0.03,
+    "sharpe_vs_spy": -0.08,
+    "worst_year": -15.4
+   },
+   "SPY SMA200 band2%": {
+    "cagr": 10.18,
+    "sharpe": 0.74,
+    "mdd": -18.4,
+    "cagr_vs_spy": -3.92,
+    "sharpe_vs_spy": -0.03,
+    "worst_year": -14.9
+   },
+   "SPY SMA200 monthly band2%": {
+    "cagr": 11.05,
+    "sharpe": 0.76,
+    "mdd": -19.2,
+    "cagr_vs_spy": -3.05,
+    "sharpe_vs_spy": -0.01,
+    "worst_year": -10.9
+   }
+  },
+  "slip 10bps": {
+   "SPY Buy&Hold": {
+    "cagr": 14.1,
+    "sharpe": 0.77,
+    "mdd": -33.7,
+    "cagr_vs_spy": 0.0,
+    "sharpe_vs_spy": 0.0,
+    "worst_year": -18.2
+   },
+   "QQQ Buy&Hold": {
+    "cagr": 18.77,
+    "sharpe": 0.87,
+    "mdd": -35.1,
+    "cagr_vs_spy": 4.67,
+    "sharpe_vs_spy": 0.1,
+    "worst_year": -32.6
+   },
+   "QQQ SMA200": {
+    "cagr": 12.25,
+    "sharpe": 0.71,
+    "mdd": -26.5,
+    "cagr_vs_spy": -1.85,
+    "sharpe_vs_spy": -0.06,
+    "worst_year": -18.8
+   },
+   "QQQ SMA200 band2%": {
+    "cagr": 12.68,
+    "sharpe": 0.73,
+    "mdd": -25.6,
+    "cagr_vs_spy": -1.42,
+    "sharpe_vs_spy": -0.04,
+    "worst_year": -10.6
+   },
+   "QQQ VolTarget20 max2x": {
+    "cagr": 13.03,
+    "sharpe": 0.64,
+    "mdd": -38.4,
+    "cagr_vs_spy": -1.07,
+    "sharpe_vs_spy": -0.13,
+    "worst_year": -16.8
+   },
+   "SPY SMA200 band2%": {
+    "cagr": 10.08,
+    "sharpe": 0.73,
+    "mdd": -18.6,
+    "cagr_vs_spy": -4.02,
+    "sharpe_vs_spy": -0.04,
+    "worst_year": -15.1
+   },
+   "SPY SMA200 monthly band2%": {
+    "cagr": 10.97,
+    "sharpe": 0.76,
+    "mdd": -19.3,
+    "cagr_vs_spy": -3.13,
+    "sharpe_vs_spy": -0.01,
+    "worst_year": -10.9
+   }
+  },
+  "slip 25bps": {
+   "SPY Buy&Hold": {
+    "cagr": 14.11,
+    "sharpe": 0.77,
+    "mdd": -33.7,
+    "cagr_vs_spy": 0.0,
+    "sharpe_vs_spy": 0.0,
+    "worst_year": -18.2
+   },
+   "QQQ Buy&Hold": {
+    "cagr": 18.78,
+    "sharpe": 0.87,
+    "mdd": -35.1,
+    "cagr_vs_spy": 4.67,
+    "sharpe_vs_spy": 0.1,
+    "worst_year": -32.6
+   },
+   "QQQ SMA200": {
+    "cagr": 11.22,
+    "sharpe": 0.65,
+    "mdd": -28.4,
+    "cagr_vs_spy": -2.89,
+    "sharpe_vs_spy": -0.12,
+    "worst_year": -19.9
+   },
+   "QQQ SMA200 band2%": {
+    "cagr": 12.31,
+    "sharpe": 0.71,
+    "mdd": -26.5,
+    "cagr_vs_spy": -1.8,
+    "sharpe_vs_spy": -0.06,
+    "worst_year": -11.4
+   },
+   "QQQ VolTarget20 max2x": {
+    "cagr": 10.3,
+    "sharpe": 0.52,
+    "mdd": -41.4,
+    "cagr_vs_spy": -3.81,
+    "sharpe_vs_spy": -0.25,
+    "worst_year": -20.2
+   },
+   "SPY SMA200 band2%": {
+    "cagr": 9.81,
+    "sharpe": 0.71,
+    "mdd": -19.0,
+    "cagr_vs_spy": -4.3,
+    "sharpe_vs_spy": -0.06,
+    "worst_year": -15.4
+   },
+   "SPY SMA200 monthly band2%": {
+    "cagr": 10.85,
+    "sharpe": 0.75,
+    "mdd": -19.3,
+    "cagr_vs_spy": -3.26,
+    "sharpe_vs_spy": -0.02,
+    "worst_year": -11.0
+   }
+  },
+  "slip 50bps": {
+   "SPY Buy&Hold": {
+    "cagr": 14.09,
+    "sharpe": 0.77,
+    "mdd": -33.7,
+    "cagr_vs_spy": 0.0,
+    "sharpe_vs_spy": 0.0,
+    "worst_year": -18.2
+   },
+   "QQQ Buy&Hold": {
+    "cagr": 18.78,
+    "sharpe": 0.87,
+    "mdd": -35.1,
+    "cagr_vs_spy": 4.69,
+    "sharpe_vs_spy": 0.1,
+    "worst_year": -32.6
+   },
+   "QQQ SMA200": {
+    "cagr": 9.51,
+    "sharpe": 0.55,
+    "mdd": -31.6,
+    "cagr_vs_spy": -4.58,
+    "sharpe_vs_spy": -0.22,
+    "worst_year": -21.6
+   },
+   "QQQ SMA200 band2%": {
+    "cagr": 11.7,
+    "sharpe": 0.68,
+    "mdd": -27.9,
+    "cagr_vs_spy": -2.39,
+    "sharpe_vs_spy": -0.09,
+    "worst_year": -12.8
+   },
+   "QQQ VolTarget20 max2x": {
+    "cagr": 5.84,
+    "sharpe": 0.31,
+    "mdd": -46.7,
+    "cagr_vs_spy": -8.25,
+    "sharpe_vs_spy": -0.46,
+    "worst_year": -25.4
+   },
+   "SPY SMA200 band2%": {
+    "cagr": 9.41,
+    "sharpe": 0.68,
+    "mdd": -19.8,
+    "cagr_vs_spy": -4.68,
+    "sharpe_vs_spy": -0.09,
+    "worst_year": -16.1
+   },
+   "SPY SMA200 monthly band2%": {
+    "cagr": 10.59,
+    "sharpe": 0.73,
+    "mdd": -19.3,
+    "cagr_vs_spy": -3.5,
+    "sharpe_vs_spy": -0.04,
+    "worst_year": -11.2
+   }
+  },
+  "lag 2": {
+   "SPY Buy&Hold": {
+    "cagr": 14.11,
+    "sharpe": 0.77,
+    "mdd": -33.7,
+    "cagr_vs_spy": 0.0,
+    "sharpe_vs_spy": 0.0,
+    "worst_year": -18.2
+   },
+   "QQQ Buy&Hold": {
+    "cagr": 18.78,
+    "sharpe": 0.87,
+    "mdd": -35.1,
+    "cagr_vs_spy": 4.67,
+    "sharpe_vs_spy": 0.1,
+    "worst_year": -32.6
+   },
+   "QQQ SMA200": {
+    "cagr": 13.05,
+    "sharpe": 0.75,
+    "mdd": -26.8,
+    "cagr_vs_spy": -1.06,
+    "sharpe_vs_spy": -0.02,
+    "worst_year": -19.4
+   },
+   "QQQ SMA200 band2%": {
+    "cagr": 11.47,
+    "sharpe": 0.66,
+    "mdd": -25.5,
+    "cagr_vs_spy": -2.64,
+    "sharpe_vs_spy": -0.11,
+    "worst_year": -14.4
+   },
+   "QQQ VolTarget20 max2x": {
+    "cagr": 14.31,
+    "sharpe": 0.69,
+    "mdd": -35.2,
+    "cagr_vs_spy": 0.2,
+    "sharpe_vs_spy": -0.08,
+    "worst_year": -16.8
+   },
+   "SPY SMA200 band2%": {
+    "cagr": 8.6,
+    "sharpe": 0.61,
+    "mdd": -23.2,
+    "cagr_vs_spy": -5.51,
+    "sharpe_vs_spy": -0.16,
+    "worst_year": -17.1
+   },
+   "SPY SMA200 monthly band2%": {
+    "cagr": 10.59,
+    "sharpe": 0.73,
+    "mdd": -19.3,
+    "cagr_vs_spy": -3.52,
+    "sharpe_vs_spy": -0.04,
+    "worst_year": -10.4
+   }
+  },
+  "lag 3": {
+   "SPY Buy&Hold": {
+    "cagr": 14.1,
+    "sharpe": 0.77,
+    "mdd": -33.7,
+    "cagr_vs_spy": 0.0,
+    "sharpe_vs_spy": 0.0,
+    "worst_year": -18.2
+   },
+   "QQQ Buy&Hold": {
+    "cagr": 18.78,
+    "sharpe": 0.87,
+    "mdd": -35.1,
+    "cagr_vs_spy": 4.68,
+    "sharpe_vs_spy": 0.1,
+    "worst_year": -32.6
+   },
+   "QQQ SMA200": {
+    "cagr": 12.42,
+    "sharpe": 0.7,
+    "mdd": -36.3,
+    "cagr_vs_spy": -1.68,
+    "sharpe_vs_spy": -0.07,
+    "worst_year": -15.3
+   },
+   "QQQ SMA200 band2%": {
+    "cagr": 11.61,
+    "sharpe": 0.66,
+    "mdd": -34.0,
+    "cagr_vs_spy": -2.49,
+    "sharpe_vs_spy": -0.11,
+    "worst_year": -11.6
+   },
+   "QQQ VolTarget20 max2x": {
+    "cagr": 14.48,
+    "sharpe": 0.69,
+    "mdd": -32.6,
+    "cagr_vs_spy": 0.38,
+    "sharpe_vs_spy": -0.08,
+    "worst_year": -11.3
+   },
+   "SPY SMA200 band2%": {
+    "cagr": 9.45,
+    "sharpe": 0.66,
+    "mdd": -25.3,
+    "cagr_vs_spy": -4.65,
+    "sharpe_vs_spy": -0.11,
+    "worst_year": -14.6
+   },
+   "SPY SMA200 monthly band2%": {
+    "cagr": 10.77,
+    "sharpe": 0.74,
+    "mdd": -19.3,
+    "cagr_vs_spy": -3.33,
+    "sharpe_vs_spy": -0.03,
+    "worst_year": -7.7
+   }
+  },
+  "slip 25bps + lag 2": {
+   "SPY Buy&Hold": {
+    "cagr": 14.09,
+    "sharpe": 0.77,
+    "mdd": -33.7,
+    "cagr_vs_spy": 0.0,
+    "sharpe_vs_spy": 0.0,
+    "worst_year": -18.2
+   },
+   "QQQ Buy&Hold": {
+    "cagr": 18.78,
+    "sharpe": 0.87,
+    "mdd": -35.1,
+    "cagr_vs_spy": 4.69,
+    "sharpe_vs_spy": 0.1,
+    "worst_year": -32.6
+   },
+   "QQQ SMA200": {
+    "cagr": 11.6,
+    "sharpe": 0.67,
+    "mdd": -30.3,
+    "cagr_vs_spy": -2.49,
+    "sharpe_vs_spy": -0.1,
+    "worst_year": -22.2
+   },
+   "QQQ SMA200 band2%": {
+    "cagr": 10.94,
+    "sharpe": 0.63,
+    "mdd": -26.4,
+    "cagr_vs_spy": -3.15,
+    "sharpe_vs_spy": -0.14,
+    "worst_year": -15.0
+   },
+   "QQQ VolTarget20 max2x": {
+    "cagr": 10.49,
+    "sharpe": 0.52,
+    "mdd": -38.9,
+    "cagr_vs_spy": -3.6,
+    "sharpe_vs_spy": -0.25,
+    "worst_year": -20.6
+   },
+   "SPY SMA200 band2%": {
+    "cagr": 8.25,
+    "sharpe": 0.58,
+    "mdd": -23.8,
+    "cagr_vs_spy": -5.84,
+    "sharpe_vs_spy": -0.19,
+    "worst_year": -17.7
+   },
+   "SPY SMA200 monthly band2%": {
+    "cagr": 10.36,
+    "sharpe": 0.71,
+    "mdd": -19.3,
+    "cagr_vs_spy": -3.73,
+    "sharpe_vs_spy": -0.06,
+    "worst_year": -10.6
+   }
+  }
+ }
+}

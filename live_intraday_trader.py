@@ -1052,6 +1052,20 @@ class IBKRIntradayTrader:
                 # NaN durch 0.0 ersetzen (Imputer im Modell macht den Rest)
                 vec[col] = float(raw) if raw == raw else 0.0
 
+        # ── WORKAROUND: Training-/Inference-Mismatch ──────────────────────────
+        # Das gespeicherte Modell wurde mit same-day-Close-Daten trainiert
+        # (ret_1d, vwap_dev = heutiger Close, Lookahead-Bias).
+        # Morning-Cache enthaelt nur Vortagsdaten -> Scores 0.17-0.36 statt >0.55.
+        # Loesung: ret_1d und vwap_dev durch heutige Intraday-Approximationen ersetzen.
+        # ENTFERNEN nach Neutraining mit: python intraday_signal_model.py --tickers ... --backtest
+        session_ret = float(last_bar.get("session_return", 0.0))
+        intra_vwap  = float(last_bar.get("vwap_dev_intraday", 0.0))
+        if session_ret != 0.0:
+            vec["ret_1d"] = session_ret      # heutiger Session-Return ≈ ret_1d aus Training
+        if intra_vwap != 0.0:
+            vec["vwap_dev"] = intra_vwap     # Session-VWAP-Abweichung ≈ daily vwap_dev
+        # ── ENDE WORKAROUND ───────────────────────────────────────────────────
+
         return pd.Series(vec)
 
     # =========================================================================

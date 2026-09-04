@@ -97,7 +97,25 @@ THINKING_BUDGET      = 8_000
 #  Regime-Datei:   models/regime_detector.pkl
 #  Fallback:       models/signal_model_wf.pkl
 #
-ML_VERSION = "rl"   # Aktive Produktionsversion — Fallback: "v4"
+# 2026-09-02: RL-Daily-Agent im OOS-Test 2026 durchgefallen (Sharpe -2.96,
+#  -25 % Q1 2026, siehe backtest_results/honest_eval_report.md). Daily-Layer
+#  laeuft jetzt regelbasiert ("core", live_core_trader.py). "rl" bleibt als
+#  Schalter fuer den alten Pfad erhalten.
+ML_VERSION = "core"   # "core" = regelbasierter Daily-Core | "rl" = RL-Agent (alt)
+
+# ── Daily-Core (ML_VERSION = "core") ──────────────────────────────────────────
+#  Strategie-Katalog in live_core_trader.STRATEGIES; Kennzahlen aus
+#  honest_eval.py (2016-01..2026-08, mit Kosten, CAGR / Sharpe / MaxDD):
+#    qqq_sma200_band2  15.9 % / 0.83 / -21.7 %   <- Standard
+#    qqq_sma200        16.1 % / 0.84 / -23.0 %
+#    qqq_vt20_max2     17.6 % / 0.81 / -21.8 %   (2010+: MaxDD -37 %, braucht Margin)
+#    qqq_buy_hold      20.0 % / 0.83 / -35.1 %
+#    spy_sma200_band2  11.4 % / 0.76 / -18.2 %
+#    spy_buy_hold      15.1 % / 0.76 / -33.7 %   (Benchmark)
+CORE_STRATEGY      = "qqq_sma200_band2"
+CORE_CAPITAL_USD   = 5_000.0   # Budget des Core im (gemeinsamen) Paper-Portfolio
+CORE_MAX_LEVERAGE  = 1.0       # Zielgewicht wird hierauf gekappt (kein Margin)
+CORE_MIN_TRADE_USD = 25.0      # kleinere Rebalance-Orders werden uebersprungen
 
 # ── Trading-Regeln (gelten für BEIDE Modi) ────────────────────────────────────
 PENNYSTOCK_THRESHOLD    = 300_000_000   # 300 Mio. $ Market Cap → Alarm

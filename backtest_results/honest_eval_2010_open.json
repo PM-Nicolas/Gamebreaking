@@ -1,0 +1,1413 @@
+{
+ "generated": "2026-09-02T18:56:44.126613",
+ "start": "2010-01-01",
+ "end": "2026-09-02",
+ "capital": 10000.0,
+ "cost_model": {
+  "slippage_bps": 4.0,
+  "commission_per_share": 0.005,
+  "min_commission": 1.0,
+  "margin_spread": 0.015,
+  "execution_lag_days": 1,
+  "execution_price": "open",
+  "cash_rate": "^IRX"
+ },
+ "results": {
+  "SPY Buy&Hold": {
+   "start": "2010-01-04",
+   "end": "2026-09-01",
+   "years": 16.66,
+   "final_equity": 89788.99,
+   "total_return_pct": 797.9,
+   "cagr_pct": 14.08,
+   "vol_pct": 17.0,
+   "sharpe": 0.77,
+   "sortino": 0.96,
+   "max_dd_pct": -33.7,
+   "calmar": 0.42,
+   "worst_year_pct": -18.2,
+   "per_year": {
+    "2010": 13.1,
+    "2011": 1.9,
+    "2012": 15.9,
+    "2013": 32.2,
+    "2014": 13.4,
+    "2015": 1.2,
+    "2016": 12.0,
+    "2017": 21.7,
+    "2018": -4.6,
+    "2019": 31.2,
+    "2020": 18.3,
+    "2021": 28.7,
+    "2022": -18.2,
+    "2023": 26.2,
+    "2024": 24.9,
+    "2025": 17.7,
+    "2026": 12.3
+   },
+   "beta_spy": 1.0,
+   "cagr_vs_spy_pct": 0.0,
+   "sub_2022": {
+    "total_return_pct": -18.6,
+    "sharpe": -0.82,
+    "max_dd_pct": -24.5
+   },
+   "sub_2025": {
+    "total_return_pct": 18.0,
+    "sharpe": 0.75,
+    "max_dd_pct": -18.7
+   },
+   "sub_2026ytd": {
+    "total_return_pct": 12.1,
+    "sharpe": 1.08,
+    "max_dd_pct": -8.9
+   },
+   "sub_apr26_now": {
+    "total_return_pct": 7.5,
+    "sharpe": 1.32,
+    "max_dd_pct": -4.5
+   },
+   "avg_turnover_month_pct": 0.0
+  },
+  "QQQ Buy&Hold": {
+   "start": "2010-01-04",
+   "end": "2026-09-01",
+   "years": 16.66,
+   "final_equity": 175757.14,
+   "total_return_pct": 1657.6,
+   "cagr_pct": 18.78,
+   "vol_pct": 20.7,
+   "sharpe": 0.87,
+   "sortino": 1.12,
+   "max_dd_pct": -35.1,
+   "calmar": 0.53,
+   "worst_year_pct": -32.6,
+   "per_year": {
+    "2010": 18.4,
+    "2011": 3.5,
+    "2012": 18.1,
+    "2013": 36.6,
+    "2014": 19.2,
+    "2015": 9.4,
+    "2016": 7.1,
+    "2017": 32.7,
+    "2018": -0.1,
+    "2019": 39.0,
+    "2020": 48.4,
+    "2021": 27.4,
+    "2022": -32.6,
+    "2023": 54.9,
+    "2024": 25.6,
+    "2025": 20.8,
+    "2026": 15.5
+   },
+   "beta_spy": 1.13,
+   "cagr_vs_spy_pct": 4.69,
+   "sub_2022": {
+    "total_return_pct": -33.2,
+    "sharpe": -1.17,
+    "max_dd_pct": -34.8
+   },
+   "sub_2025": {
+    "total_return_pct": 21.0,
+    "sharpe": 0.76,
+    "max_dd_pct": -22.8
+   },
+   "sub_2026ytd": {
+    "total_return_pct": 15.7,
+    "sharpe": 0.98,
+    "max_dd_pct": -11.7
+   },
+   "sub_apr26_now": {
+    "total_return_pct": 9.2,
+    "sharpe": 0.98,
+    "max_dd_pct": -11.2
+   },
+   "avg_turnover_month_pct": 0.0
+  },
+  "SPY SMA200": {
+   "start": "2010-01-04",
+   "end": "2026-09-01",
+   "years": 16.66,
+   "final_equity": 40824.93,
+   "total_return_pct": 308.2,
+   "cagr_pct": 8.81,
+   "vol_pct": 11.9,
+   "sharpe": 0.65,
+   "sortino": 0.76,
+   "max_dd_pct": -24.3,
+   "calmar": 0.36,
+   "worst_year_pct": -11.7,
+   "per_year": {
+    "2010": -8.0,
+    "2011": -6.7,
+    "2012": 13.4,
+    "2013": 32.0,
+    "2014": 11.3,
+    "2015": -7.4,
+    "2016": 9.1,
+    "2017": 21.7,
+    "2018": -2.7,
+    "2019": 14.7,
+    "2020": 6.7,
+    "2021": 28.7,
+    "2022": -11.7,
+    "2023": 12.8,
+    "2024": 24.6,
+    "2025": 11.5,
+    "2026": 9.5
+   },
+   "beta_spy": 0.48,
+   "cagr_vs_spy_pct": -5.27,
+   "sub_2022": {
+    "total_return_pct": -12.3,
+    "sharpe": -1.8,
+    "max_dd_pct": -12.4
+   },
+   "sub_2025": {
+    "total_return_pct": 11.8,
+    "sharpe": 0.71,
+    "max_dd_pct": -10.1
+   },
+   "sub_2026ytd": {
+    "total_return_pct": 9.3,
+    "sharpe": 0.87,
+    "max_dd_pct": -6.5
+   },
+   "sub_apr26_now": {
+    "total_return_pct": 7.5,
+    "sharpe": 1.32,
+    "max_dd_pct": -4.4
+   },
+   "avg_turnover_month_pct": 44.8
+  },
+  "QQQ SMA200": {
+   "start": "2010-01-04",
+   "end": "2026-09-01",
+   "years": 16.66,
+   "final_equity": 67444.78,
+   "total_return_pct": 574.4,
+   "cagr_pct": 12.14,
+   "vol_pct": 16.1,
+   "sharpe": 0.7,
+   "sortino": 0.83,
+   "max_dd_pct": -26.3,
+   "calmar": 0.46,
+   "worst_year_pct": -15.7,
+   "per_year": {
+    "2010": 0.3,
+    "2011": -11.4,
+    "2012": 10.5,
+    "2013": 33.2,
+    "2014": 19.2,
+    "2015": -6.2,
+    "2016": -3.4,
+    "2017": 32.5,
+    "2018": -0.8,
+    "2019": 15.7,
+    "2020": 34.2,
+    "2021": 27.4,
+    "2022": -15.7,
+    "2023": 35.8,
+    "2024": 25.5,
+    "2025": 13.7,
+    "2026": 12.5
+   },
+   "beta_spy": 0.65,
+   "cagr_vs_spy_pct": -1.94,
+   "sub_2022": {
+    "total_return_pct": -16.5,
+    "sharpe": -2.74,
+    "max_dd_pct": -18.1
+   },
+   "sub_2025": {
+    "total_return_pct": 13.9,
+    "sharpe": 0.7,
+    "max_dd_pct": -11.4
+   },
+   "sub_2026ytd": {
+    "total_return_pct": 12.8,
+    "sharpe": 0.83,
+    "max_dd_pct": -11.1
+   },
+   "sub_apr26_now": {
+    "total_return_pct": 9.1,
+    "sharpe": 0.98,
+    "max_dd_pct": -11.1
+   },
+   "avg_turnover_month_pct": 50.0
+  },
+  "SPY SMA200 band2%": {
+   "start": "2010-01-04",
+   "end": "2026-09-01",
+   "years": 16.66,
+   "final_equity": 48188.08,
+   "total_return_pct": 381.9,
+   "cagr_pct": 9.9,
+   "vol_pct": 12.2,
+   "sharpe": 0.72,
+   "sortino": 0.83,
+   "max_dd_pct": -21.8,
+   "calmar": 0.45,
+   "worst_year_pct": -13.0,
+   "per_year": {
+    "2010": 3.8,
+    "2011": -2.3,
+    "2012": 14.3,
+    "2013": 32.1,
+    "2014": 13.4,
+    "2015": -9.4,
+    "2016": 6.6,
+    "2017": 21.7,
+    "2018": -3.4,
+    "2019": 18.2,
+    "2020": 5.7,
+    "2021": 28.5,
+    "2022": -13.0,
+    "2023": 15.7,
+    "2024": 24.7,
+    "2025": 13.8,
+    "2026": 6.5
+   },
+   "beta_spy": 0.51,
+   "cagr_vs_spy_pct": -4.18,
+   "sub_2022": {
+    "total_return_pct": -13.5,
+    "sharpe": -1.81,
+    "max_dd_pct": -15.1
+   },
+   "sub_2025": {
+    "total_return_pct": 14.1,
+    "sharpe": 0.89,
+    "max_dd_pct": -9.2
+   },
+   "sub_2026ytd": {
+    "total_return_pct": 6.3,
+    "sharpe": 0.51,
+    "max_dd_pct": -8.6
+   },
+   "sub_apr26_now": {
+    "total_return_pct": 7.5,
+    "sharpe": 1.32,
+    "max_dd_pct": -4.5
+   },
+   "avg_turnover_month_pct": 13.0
+  },
+  "QQQ SMA200 band2%": {
+   "start": "2010-01-04",
+   "end": "2026-09-01",
+   "years": 16.66,
+   "final_equity": 70618.08,
+   "total_return_pct": 606.2,
+   "cagr_pct": 12.45,
+   "vol_pct": 16.1,
+   "sharpe": 0.72,
+   "sortino": 0.84,
+   "max_dd_pct": -26.2,
+   "calmar": 0.48,
+   "worst_year_pct": -11.3,
+   "per_year": {
+    "2010": -2.9,
+    "2011": -5.7,
+    "2012": 11.5,
+    "2013": 32.3,
+    "2014": 19.2,
+    "2015": -5.3,
+    "2016": -7.0,
+    "2017": 32.6,
+    "2018": 3.9,
+    "2019": 17.4,
+    "2020": 33.5,
+    "2021": 27.3,
+    "2022": -11.3,
+    "2023": 34.4,
+    "2024": 25.5,
+    "2025": 12.5,
+    "2026": 7.7
+   },
+   "beta_spy": 0.65,
+   "cagr_vs_spy_pct": -1.63,
+   "sub_2022": {
+    "total_return_pct": -12.1,
+    "sharpe": -2.34,
+    "max_dd_pct": -13.9
+   },
+   "sub_2025": {
+    "total_return_pct": 12.7,
+    "sharpe": 0.62,
+    "max_dd_pct": -12.5
+   },
+   "sub_2026ytd": {
+    "total_return_pct": 7.9,
+    "sharpe": 0.49,
+    "max_dd_pct": -11.2
+   },
+   "sub_apr26_now": {
+    "total_return_pct": 9.1,
+    "sharpe": 0.98,
+    "max_dd_pct": -11.2
+   },
+   "avg_turnover_month_pct": 18.0
+  },
+  "SPY SMA200 monthly band2%": {
+   "start": "2010-01-04",
+   "end": "2026-09-01",
+   "years": 16.66,
+   "final_equity": 56768.79,
+   "total_return_pct": 467.7,
+   "cagr_pct": 10.99,
+   "vol_pct": 12.8,
+   "sharpe": 0.76,
+   "sortino": 0.9,
+   "max_dd_pct": -19.2,
+   "calmar": 0.57,
+   "worst_year_pct": -11.3,
+   "per_year": {
+    "2010": 0.9,
+    "2011": -1.9,
+    "2012": 9.9,
+    "2013": 32.2,
+    "2014": 13.4,
+    "2015": -5.2,
+    "2016": 11.1,
+    "2017": 21.5,
+    "2018": -4.5,
+    "2019": 15.3,
+    "2020": 15.4,
+    "2021": 28.5,
+    "2022": -11.3,
+    "2023": 19.4,
+    "2024": 24.8,
+    "2025": 12.3,
+    "2026": 12.2
+   },
+   "beta_spy": 0.57,
+   "cagr_vs_spy_pct": -3.1,
+   "sub_2022": {
+    "total_return_pct": -11.8,
+    "sharpe": -1.09,
+    "max_dd_pct": -13.4
+   },
+   "sub_2025": {
+    "total_return_pct": 12.6,
+    "sharpe": 0.75,
+    "max_dd_pct": -10.0
+   },
+   "sub_2026ytd": {
+    "total_return_pct": 12.0,
+    "sharpe": 1.08,
+    "max_dd_pct": -8.8
+   },
+   "sub_apr26_now": {
+    "total_return_pct": 7.5,
+    "sharpe": 1.32,
+    "max_dd_pct": -4.5
+   },
+   "avg_turnover_month_pct": 7.0
+  },
+  "QQQ VolTarget20 band2%": {
+   "start": "2010-01-04",
+   "end": "2026-09-01",
+   "years": 16.66,
+   "final_equity": 94035.75,
+   "total_return_pct": 840.4,
+   "cagr_pct": 14.4,
+   "vol_pct": 19.9,
+   "sharpe": 0.71,
+   "sortino": 0.83,
+   "max_dd_pct": -37.7,
+   "calmar": 0.38,
+   "worst_year_pct": -14.7,
+   "per_year": {
+    "2010": 2.9,
+    "2011": -4.2,
+    "2012": 17.1,
+    "2013": 42.2,
+    "2014": 18.9,
+    "2015": -14.7,
+    "2016": -14.6,
+    "2017": 58.2,
+    "2018": 2.9,
+    "2019": 17.3,
+    "2020": 35.9,
+    "2021": 28.3,
+    "2022": -9.9,
+    "2023": 40.6,
+    "2024": 27.2,
+    "2025": 15.0,
+    "2026": 7.0
+   },
+   "beta_spy": 0.74,
+   "cagr_vs_spy_pct": 0.32,
+   "sub_2022": {
+    "total_return_pct": -10.7,
+    "sharpe": -2.34,
+    "max_dd_pct": -12.4
+   },
+   "sub_2025": {
+    "total_return_pct": 15.2,
+    "sharpe": 0.63,
+    "max_dd_pct": -14.2
+   },
+   "sub_2026ytd": {
+    "total_return_pct": 7.3,
+    "sharpe": 0.44,
+    "max_dd_pct": -12.9
+   },
+   "sub_apr26_now": {
+    "total_return_pct": 11.7,
+    "sharpe": 1.3,
+    "max_dd_pct": -10.8
+   },
+   "avg_turnover_month_pct": 96.8
+  },
+  "SSO if SPY>SMA200": {
+   "start": "2010-01-04",
+   "end": "2026-09-01",
+   "years": 16.66,
+   "final_equity": 83046.32,
+   "total_return_pct": 730.5,
+   "cagr_pct": 13.55,
+   "vol_pct": 23.8,
+   "sharpe": 0.59,
+   "sortino": 0.7,
+   "max_dd_pct": -44.8,
+   "calmar": 0.3,
+   "worst_year_pct": -24.2,
+   "per_year": {
+    "2010": -19.3,
+    "2011": -16.3,
+    "2012": 25.2,
+    "2013": 70.5,
+    "2014": 21.1,
+    "2015": -16.1,
+    "2016": 16.1,
+    "2017": 44.3,
+    "2018": -9.9,
+    "2019": 25.6,
+    "2020": 8.5,
+    "2021": 60.6,
+    "2022": -24.2,
+    "2023": 18.2,
+    "2024": 43.5,
+    "2025": 16.3,
+    "2026": 14.8
+   },
+   "beta_spy": 0.97,
+   "cagr_vs_spy_pct": -0.53,
+   "sub_2022": {
+    "total_return_pct": -25.1,
+    "sharpe": -1.79,
+    "max_dd_pct": -25.3
+   },
+   "sub_2025": {
+    "total_return_pct": 17.0,
+    "sharpe": 0.64,
+    "max_dd_pct": -20.6
+   },
+   "sub_2026ytd": {
+    "total_return_pct": 14.4,
+    "sharpe": 0.81,
+    "max_dd_pct": -13.7
+   },
+   "sub_apr26_now": {
+    "total_return_pct": 12.7,
+    "sharpe": 1.27,
+    "max_dd_pct": -9.0
+   },
+   "avg_turnover_month_pct": 45.1
+  },
+  "TQQQ if QQQ>SMA200": {
+   "start": "2010-01-04",
+   "end": "2026-09-01",
+   "years": 16.66,
+   "final_equity": 242826.4,
+   "total_return_pct": 2328.3,
+   "cagr_pct": 21.11,
+   "vol_pct": 47.6,
+   "sharpe": 0.61,
+   "sortino": 0.73,
+   "max_dd_pct": -75.0,
+   "calmar": 0.28,
+   "worst_year_pct": -51.1,
+   "per_year": {
+    "2010": -18.6,
+    "2011": -51.1,
+    "2012": 10.8,
+    "2013": 113.1,
+    "2014": 57.1,
+    "2015": -20.2,
+    "2016": -16.3,
+    "2017": 118.1,
+    "2018": -16.8,
+    "2019": 37.9,
+    "2020": 91.2,
+    "2021": 83.0,
+    "2022": -43.4,
+    "2023": 104.7,
+    "2024": 58.3,
+    "2025": 24.4,
+    "2026": 23.6
+   },
+   "beta_spy": 1.91,
+   "cagr_vs_spy_pct": 7.02,
+   "sub_2022": {
+    "total_return_pct": -45.0,
+    "sharpe": -2.77,
+    "max_dd_pct": -46.0
+   },
+   "sub_2025": {
+    "total_return_pct": 25.2,
+    "sharpe": 0.65,
+    "max_dd_pct": -31.9
+   },
+   "sub_2026ytd": {
+    "total_return_pct": 24.5,
+    "sharpe": 0.79,
+    "max_dd_pct": -33.6
+   },
+   "sub_apr26_now": {
+    "total_return_pct": 18.3,
+    "sharpe": 0.95,
+    "max_dd_pct": -33.6
+   },
+   "avg_turnover_month_pct": 50.9
+  },
+  "SPY VolTarget15 max2x": {
+   "start": "2010-01-04",
+   "end": "2026-09-01",
+   "years": 16.66,
+   "final_equity": 42429.43,
+   "total_return_pct": 324.3,
+   "cagr_pct": 9.06,
+   "vol_pct": 15.0,
+   "sharpe": 0.56,
+   "sortino": 0.66,
+   "max_dd_pct": -21.9,
+   "calmar": 0.41,
+   "worst_year_pct": -12.3,
+   "per_year": {
+    "2010": 1.7,
+    "2011": -2.8,
+    "2012": 12.9,
+    "2013": 31.6,
+    "2014": 3.9,
+    "2015": -12.3,
+    "2016": 4.4,
+    "2017": 38.9,
+    "2018": -2.2,
+    "2019": 9.8,
+    "2020": 10.0,
+    "2021": 25.4,
+    "2022": -9.9,
+    "2023": 12.0,
+    "2024": 23.5,
+    "2025": 11.4,
+    "2026": 6.4
+   },
+   "beta_spy": 0.57,
+   "cagr_vs_spy_pct": -5.02,
+   "sub_2022": {
+    "total_return_pct": -10.4,
+    "sharpe": -1.92,
+    "max_dd_pct": -10.6
+   },
+   "sub_2025": {
+    "total_return_pct": 11.7,
+    "sharpe": 0.57,
+    "max_dd_pct": -11.8
+   },
+   "sub_2026ytd": {
+    "total_return_pct": 6.0,
+    "sharpe": 0.42,
+    "max_dd_pct": -9.0
+   },
+   "sub_apr26_now": {
+    "total_return_pct": 7.1,
+    "sharpe": 1.03,
+    "max_dd_pct": -6.6
+   },
+   "avg_turnover_month_pct": 118.0
+  },
+  "QQQ VolTarget20 max2x": {
+   "start": "2010-01-04",
+   "end": "2026-09-01",
+   "years": 16.66,
+   "final_equity": 90200.98,
+   "total_return_pct": 802.0,
+   "cagr_pct": 14.12,
+   "vol_pct": 19.9,
+   "sharpe": 0.69,
+   "sortino": 0.82,
+   "max_dd_pct": -37.1,
+   "calmar": 0.38,
+   "worst_year_pct": -15.1,
+   "per_year": {
+    "2010": 7.0,
+    "2011": -9.9,
+    "2012": 14.1,
+    "2013": 43.5,
+    "2014": 18.9,
+    "2015": -15.1,
+    "2016": -11.4,
+    "2017": 58.1,
+    "2018": -0.3,
+    "2019": 12.9,
+    "2020": 35.6,
+    "2021": 28.2,
+    "2022": -12.1,
+    "2023": 41.3,
+    "2024": 27.1,
+    "2025": 16.6,
+    "2026": 12.3
+   },
+   "beta_spy": 0.74,
+   "cagr_vs_spy_pct": 0.03,
+   "sub_2022": {
+    "total_return_pct": -12.8,
+    "sharpe": -2.68,
+    "max_dd_pct": -14.4
+   },
+   "sub_2025": {
+    "total_return_pct": 16.8,
+    "sharpe": 0.71,
+    "max_dd_pct": -12.8
+   },
+   "sub_2026ytd": {
+    "total_return_pct": 12.7,
+    "sharpe": 0.8,
+    "max_dd_pct": -10.9
+   },
+   "sub_apr26_now": {
+    "total_return_pct": 11.6,
+    "sharpe": 1.3,
+    "max_dd_pct": -10.8
+   },
+   "avg_turnover_month_pct": 127.6
+  },
+  "Dual Momentum GEM": {
+   "start": "2010-01-04",
+   "end": "2026-09-01",
+   "years": 16.66,
+   "final_equity": 34572.33,
+   "total_return_pct": 245.7,
+   "cagr_pct": 7.73,
+   "vol_pct": 16.2,
+   "sharpe": 0.45,
+   "sortino": 0.54,
+   "max_dd_pct": -33.5,
+   "calmar": 0.23,
+   "worst_year_pct": -16.6,
+   "per_year": {
+    "2010": 2.6,
+    "2011": 0.0,
+    "2012": 15.9,
+    "2013": 15.9,
+    "2014": 13.4,
+    "2015": -7.0,
+    "2016": 6.5,
+    "2017": 19.4,
+    "2018": -7.4,
+    "2019": 15.6,
+    "2020": -1.4,
+    "2021": 28.7,
+    "2022": -16.6,
+    "2023": 4.5,
+    "2024": 24.8,
+    "2025": 13.3,
+    "2026": 11.5
+   },
+   "beta_spy": 0.86,
+   "cagr_vs_spy_pct": -6.35,
+   "sub_2022": {
+    "total_return_pct": -17.0,
+    "sharpe": -1.15,
+    "max_dd_pct": -20.5
+   },
+   "sub_2025": {
+    "total_return_pct": 13.6,
+    "sharpe": 0.55,
+    "max_dd_pct": -18.7
+   },
+   "sub_2026ytd": {
+    "total_return_pct": 10.4,
+    "sharpe": 0.78,
+    "max_dd_pct": -11.4
+   },
+   "sub_apr26_now": {
+    "total_return_pct": 2.7,
+    "sharpe": 0.32,
+    "max_dd_pct": -4.4
+   },
+   "avg_turnover_month_pct": 29.9
+  },
+  "Sector Mom Top3 gated": {
+   "start": "2010-01-04",
+   "end": "2026-09-01",
+   "years": 16.66,
+   "final_equity": 16761.72,
+   "total_return_pct": 67.6,
+   "cagr_pct": 3.15,
+   "vol_pct": 13.1,
+   "sharpe": 0.19,
+   "sortino": 0.24,
+   "max_dd_pct": -37.0,
+   "calmar": 0.09,
+   "worst_year_pct": -19.3,
+   "per_year": {
+    "2010": -19.3,
+    "2011": -6.5,
+    "2012": -4.1,
+    "2013": 32.6,
+    "2014": 5.6,
+    "2015": -7.6,
+    "2016": 10.4,
+    "2017": 14.7,
+    "2018": -3.5,
+    "2019": 15.9,
+    "2020": 7.1,
+    "2021": 21.8,
+    "2022": -7.9,
+    "2023": 0.4,
+    "2024": 12.8,
+    "2025": -0.1,
+    "2026": -6.9
+   },
+   "beta_spy": 0.46,
+   "cagr_vs_spy_pct": -10.93,
+   "sub_2022": {
+    "total_return_pct": -8.5,
+    "sharpe": -1.22,
+    "max_dd_pct": -13.1
+   },
+   "sub_2025": {
+    "total_return_pct": 0.4,
+    "sharpe": -0.24,
+    "max_dd_pct": -12.9
+   },
+   "sub_2026ytd": {
+    "total_return_pct": -7.5,
+    "sharpe": -1.21,
+    "max_dd_pct": -9.0
+   },
+   "sub_apr26_now": {
+    "total_return_pct": -2.7,
+    "sharpe": -0.77,
+    "max_dd_pct": -6.0
+   },
+   "avg_turnover_month_pct": 109.7
+  },
+  "Asset Mom Top3 gated": {
+   "start": "2010-01-04",
+   "end": "2026-09-01",
+   "years": 16.66,
+   "final_equity": 21927.58,
+   "total_return_pct": 119.3,
+   "cagr_pct": 4.83,
+   "vol_pct": 13.2,
+   "sharpe": 0.31,
+   "sortino": 0.38,
+   "max_dd_pct": -22.7,
+   "calmar": 0.21,
+   "worst_year_pct": -9.1,
+   "per_year": {
+    "2010": -9.1,
+    "2011": 3.3,
+    "2012": 0.2,
+    "2013": 26.0,
+    "2014": 3.7,
+    "2015": -4.8,
+    "2016": 3.6,
+    "2017": 13.7,
+    "2018": 2.2,
+    "2019": 8.8,
+    "2020": -3.8,
+    "2021": 20.5,
+    "2022": -7.6,
+    "2023": 6.9,
+    "2024": 16.6,
+    "2025": 10.5,
+    "2026": -3.1
+   },
+   "beta_spy": 0.41,
+   "cagr_vs_spy_pct": -9.26,
+   "sub_2022": {
+    "total_return_pct": -9.1,
+    "sharpe": -1.19,
+    "max_dd_pct": -14.6
+   },
+   "sub_2025": {
+    "total_return_pct": 10.8,
+    "sharpe": 0.57,
+    "max_dd_pct": -10.5
+   },
+   "sub_2026ytd": {
+    "total_return_pct": -3.9,
+    "sharpe": -0.51,
+    "max_dd_pct": -17.0
+   },
+   "sub_apr26_now": {
+    "total_return_pct": -3.7,
+    "sharpe": -0.77,
+    "max_dd_pct": -9.2
+   },
+   "avg_turnover_month_pct": 123.3
+  },
+  "Sector Mom Top3 VT15": {
+   "start": "2010-01-04",
+   "end": "2026-09-01",
+   "years": 16.66,
+   "final_equity": 10419.29,
+   "total_return_pct": 4.2,
+   "cagr_pct": 0.25,
+   "vol_pct": 14.7,
+   "sharpe": -0.01,
+   "sortino": -0.01,
+   "max_dd_pct": -39.1,
+   "calmar": 0.01,
+   "worst_year_pct": -14.8,
+   "per_year": {
+    "2010": -14.8,
+    "2011": -11.5,
+    "2012": -8.2,
+    "2013": 27.8,
+    "2014": -2.1,
+    "2015": -14.0,
+    "2016": 10.9,
+    "2017": 18.7,
+    "2018": -9.9,
+    "2019": 15.5,
+    "2020": 7.7,
+    "2021": 13.4,
+    "2022": -5.1,
+    "2023": -4.1,
+    "2024": 7.6,
+    "2025": -6.1,
+    "2026": -9.2
+   },
+   "beta_spy": 0.5,
+   "cagr_vs_spy_pct": -13.84,
+   "sub_2022": {
+    "total_return_pct": -5.6,
+    "sharpe": -0.86,
+    "max_dd_pct": -10.6
+   },
+   "sub_2025": {
+    "total_return_pct": -5.7,
+    "sharpe": -0.62,
+    "max_dd_pct": -16.5
+   },
+   "sub_2026ytd": {
+    "total_return_pct": -10.1,
+    "sharpe": -1.21,
+    "max_dd_pct": -12.3
+   },
+   "sub_apr26_now": {
+    "total_return_pct": -3.0,
+    "sharpe": -0.66,
+    "max_dd_pct": -7.7
+   },
+   "avg_turnover_month_pct": 175.6
+  },
+  "Combo: QQQ-VT + SectorMom": {
+   "start": "2010-01-04",
+   "end": "2026-09-01",
+   "years": 16.66,
+   "final_equity": 33342.39,
+   "total_return_pct": 233.4,
+   "cagr_pct": 7.5,
+   "vol_pct": 15.2,
+   "sharpe": 0.46,
+   "sortino": 0.55,
+   "max_dd_pct": -26.5,
+   "calmar": 0.28,
+   "worst_year_pct": -12.0,
+   "per_year": {
+    "2010": -8.7,
+    "2011": -9.6,
+    "2012": 2.2,
+    "2013": 35.8,
+    "2014": 10.8,
+    "2015": -12.0,
+    "2016": -2.4,
+    "2017": 33.3,
+    "2018": -2.7,
+    "2019": 13.5,
+    "2020": 19.6,
+    "2021": 24.1,
+    "2022": -9.9,
+    "2023": 18.6,
+    "2024": 19.2,
+    "2025": 7.6,
+    "2026": 2.1
+   },
+   "beta_spy": 0.6,
+   "cagr_vs_spy_pct": -6.59,
+   "sub_2022": {
+    "total_return_pct": -10.6,
+    "sharpe": -2.06,
+    "max_dd_pct": -11.6
+   },
+   "sub_2025": {
+    "total_return_pct": 8.0,
+    "sharpe": 0.33,
+    "max_dd_pct": -11.8
+   },
+   "sub_2026ytd": {
+    "total_return_pct": 1.9,
+    "sharpe": 0.03,
+    "max_dd_pct": -8.1
+   },
+   "sub_apr26_now": {
+    "total_return_pct": 4.1,
+    "sharpe": 0.53,
+    "max_dd_pct": -7.7
+   },
+   "avg_turnover_month_pct": 118.7
+  },
+  "Combo: SPY-VT + GEM": {
+   "start": "2010-01-04",
+   "end": "2026-09-01",
+   "years": 16.66,
+   "final_equity": 36139.53,
+   "total_return_pct": 261.4,
+   "cagr_pct": 8.02,
+   "vol_pct": 14.2,
+   "sharpe": 0.51,
+   "sortino": 0.64,
+   "max_dd_pct": -24.3,
+   "calmar": 0.33,
+   "worst_year_pct": -13.2,
+   "per_year": {
+    "2010": 1.2,
+    "2011": -2.0,
+    "2012": 13.6,
+    "2013": 22.5,
+    "2014": 8.1,
+    "2015": -10.1,
+    "2016": 5.1,
+    "2017": 28.5,
+    "2018": -5.1,
+    "2019": 12.3,
+    "2020": 4.5,
+    "2021": 26.4,
+    "2022": -13.2,
+    "2023": 7.8,
+    "2024": 23.7,
+    "2025": 12.5,
+    "2026": 8.9
+   },
+   "beta_spy": 0.72,
+   "cagr_vs_spy_pct": -6.07,
+   "sub_2022": {
+    "total_return_pct": -13.6,
+    "sharpe": -1.6,
+    "max_dd_pct": -14.5
+   },
+   "sub_2025": {
+    "total_return_pct": 12.7,
+    "sharpe": 0.62,
+    "max_dd_pct": -14.8
+   },
+   "sub_2026ytd": {
+    "total_return_pct": 8.1,
+    "sharpe": 0.63,
+    "max_dd_pct": -9.4
+   },
+   "sub_apr26_now": {
+    "total_return_pct": 4.8,
+    "sharpe": 0.71,
+    "max_dd_pct": -5.3
+   },
+   "avg_turnover_month_pct": 75.0
+  },
+  "RL Daily Agent (Referenz)": {
+   "start": "2017-02-01",
+   "end": "2026-03-26",
+   "years": 9.14,
+   "final_equity": 30232.27,
+   "total_return_pct": 202.3,
+   "cagr_pct": 12.86,
+   "vol_pct": 14.8,
+   "sharpe": 0.73,
+   "sortino": 1.15,
+   "max_dd_pct": -18.5,
+   "calmar": 0.69,
+   "worst_year_pct": -6.8,
+   "per_year": {
+    "2017": 0.0,
+    "2018": 0.0,
+    "2019": 17.2,
+    "2020": 61.5,
+    "2021": 38.9,
+    "2022": -6.8,
+    "2023": 0.7,
+    "2024": 39.7,
+    "2025": -6.7,
+    "2026": -6.0
+   },
+   "beta_spy": 0.34,
+   "cagr_vs_spy_pct": -1.01,
+   "sub_2022": {
+    "total_return_pct": -7.2,
+    "sharpe": -0.76,
+    "max_dd_pct": -9.7
+   },
+   "sub_2025": {
+    "total_return_pct": -6.5,
+    "sharpe": -1.84,
+    "max_dd_pct": -11.0
+   },
+   "sub_2026ytd": {
+    "total_return_pct": -6.3,
+    "sharpe": -4.21,
+    "max_dd_pct": -7.5
+   },
+   "note": "Referenz: Env-Sim (rl_equity.csv), nicht dieses Harness; endet 2026-03-26"
+  }
+ },
+ "sensitivity": [
+  {
+   "strategy": "SPY SMA100",
+   "cagr_pct": 9.51,
+   "sharpe": 0.75,
+   "max_dd_pct": -18.1
+  },
+  {
+   "strategy": "QQQ SMA100",
+   "cagr_pct": 8.51,
+   "sharpe": 0.53,
+   "max_dd_pct": -26.5
+  },
+  {
+   "strategy": "SPY SMA150",
+   "cagr_pct": 8.73,
+   "sharpe": 0.65,
+   "max_dd_pct": -20.1
+  },
+  {
+   "strategy": "QQQ SMA150",
+   "cagr_pct": 13.55,
+   "sharpe": 0.8,
+   "max_dd_pct": -24.0
+  },
+  {
+   "strategy": "SPY SMA200",
+   "cagr_pct": 8.81,
+   "sharpe": 0.65,
+   "max_dd_pct": -24.3
+  },
+  {
+   "strategy": "QQQ SMA200",
+   "cagr_pct": 12.14,
+   "sharpe": 0.7,
+   "max_dd_pct": -26.3
+  },
+  {
+   "strategy": "SPY SMA250",
+   "cagr_pct": 8.09,
+   "sharpe": 0.56,
+   "max_dd_pct": -25.4
+  },
+  {
+   "strategy": "QQQ SMA250",
+   "cagr_pct": 12.35,
+   "sharpe": 0.7,
+   "max_dd_pct": -28.4
+  },
+  {
+   "strategy": "SPY SMA200 band1%",
+   "cagr_pct": 8.46,
+   "sharpe": 0.61,
+   "max_dd_pct": -25.1
+  },
+  {
+   "strategy": "SPY SMA200 mon band1%",
+   "cagr_pct": 9.81,
+   "sharpe": 0.69,
+   "max_dd_pct": -24.2
+  },
+  {
+   "strategy": "QQQ SMA200 band1%",
+   "cagr_pct": 12.95,
+   "sharpe": 0.75,
+   "max_dd_pct": -25.2
+  },
+  {
+   "strategy": "QQQ SMA200 mon band1%",
+   "cagr_pct": 13.89,
+   "sharpe": 0.75,
+   "max_dd_pct": -28.5
+  },
+  {
+   "strategy": "SPY SMA200 band2%",
+   "cagr_pct": 9.9,
+   "sharpe": 0.72,
+   "max_dd_pct": -21.8
+  },
+  {
+   "strategy": "SPY SMA200 mon band2%",
+   "cagr_pct": 10.99,
+   "sharpe": 0.76,
+   "max_dd_pct": -19.2
+  },
+  {
+   "strategy": "QQQ SMA200 band2%",
+   "cagr_pct": 12.45,
+   "sharpe": 0.72,
+   "max_dd_pct": -26.2
+  },
+  {
+   "strategy": "QQQ SMA200 mon band2%",
+   "cagr_pct": 12.69,
+   "sharpe": 0.68,
+   "max_dd_pct": -28.6
+  },
+  {
+   "strategy": "SPY SMA200 band3%",
+   "cagr_pct": 9.61,
+   "sharpe": 0.69,
+   "max_dd_pct": -22.8
+  },
+  {
+   "strategy": "SPY SMA200 mon band3%",
+   "cagr_pct": 9.53,
+   "sharpe": 0.6,
+   "max_dd_pct": -33.6
+  },
+  {
+   "strategy": "QQQ SMA200 band3%",
+   "cagr_pct": 12.87,
+   "sharpe": 0.74,
+   "max_dd_pct": -27.6
+  },
+  {
+   "strategy": "QQQ SMA200 mon band3%",
+   "cagr_pct": 13.68,
+   "sharpe": 0.73,
+   "max_dd_pct": -28.4
+  },
+  {
+   "strategy": "SPY SMA200 band5%",
+   "cagr_pct": 9.65,
+   "sharpe": 0.69,
+   "max_dd_pct": -21.1
+  },
+  {
+   "strategy": "SPY SMA200 mon band5%",
+   "cagr_pct": 8.35,
+   "sharpe": 0.52,
+   "max_dd_pct": -34.1
+  },
+  {
+   "strategy": "QQQ SMA200 band5%",
+   "cagr_pct": 12.81,
+   "sharpe": 0.74,
+   "max_dd_pct": -25.2
+  },
+  {
+   "strategy": "QQQ SMA200 mon band5%",
+   "cagr_pct": 15.7,
+   "sharpe": 0.8,
+   "max_dd_pct": -28.6
+  },
+  {
+   "strategy": "SPY VT10 max1.5x",
+   "cagr_pct": 6.62,
+   "sharpe": 0.54,
+   "max_dd_pct": -16.3
+  },
+  {
+   "strategy": "QQQ VT10 max1.5x",
+   "cagr_pct": 7.78,
+   "sharpe": 0.64,
+   "max_dd_pct": -21.1
+  },
+  {
+   "strategy": "SPY VT10 max2.0x",
+   "cagr_pct": 6.51,
+   "sharpe": 0.52,
+   "max_dd_pct": -19.0
+  },
+  {
+   "strategy": "QQQ VT10 max2.0x",
+   "cagr_pct": 7.77,
+   "sharpe": 0.63,
+   "max_dd_pct": -22.1
+  },
+  {
+   "strategy": "SPY VT10 max3.0x",
+   "cagr_pct": 6.44,
+   "sharpe": 0.51,
+   "max_dd_pct": -19.2
+  },
+  {
+   "strategy": "QQQ VT10 max3.0x",
+   "cagr_pct": 7.78,
+   "sharpe": 0.63,
+   "max_dd_pct": -22.0
+  },
+  {
+   "strategy": "SPY VT15 max1.5x",
+   "cagr_pct": 9.36,
+   "sharpe": 0.61,
+   "max_dd_pct": -18.5
+  },
+  {
+   "strategy": "QQQ VT15 max1.5x",
+   "cagr_pct": 11.21,
+   "sharpe": 0.69,
+   "max_dd_pct": -29.0
+  },
+  {
+   "strategy": "SPY VT15 max2.0x",
+   "cagr_pct": 9.06,
+   "sharpe": 0.56,
+   "max_dd_pct": -21.9
+  },
+  {
+   "strategy": "QQQ VT15 max2.0x",
+   "cagr_pct": 11.18,
+   "sharpe": 0.67,
+   "max_dd_pct": -29.7
+  },
+  {
+   "strategy": "SPY VT15 max3.0x",
+   "cagr_pct": 8.88,
+   "sharpe": 0.53,
+   "max_dd_pct": -27.6
+  },
+  {
+   "strategy": "QQQ VT15 max3.0x",
+   "cagr_pct": 11.15,
+   "sharpe": 0.66,
+   "max_dd_pct": -31.4
+  },
+  {
+   "strategy": "SPY VT20 max1.5x",
+   "cagr_pct": 10.85,
+   "sharpe": 0.64,
+   "max_dd_pct": -22.9
+  },
+  {
+   "strategy": "QQQ VT20 max1.5x",
+   "cagr_pct": 13.26,
+   "sharpe": 0.69,
+   "max_dd_pct": -35.2
+  },
+  {
+   "strategy": "SPY VT20 max2.0x",
+   "cagr_pct": 11.49,
+   "sharpe": 0.61,
+   "max_dd_pct": -23.8
+  },
+  {
+   "strategy": "QQQ VT20 max2.0x",
+   "cagr_pct": 14.12,
+   "sharpe": 0.69,
+   "max_dd_pct": -37.1
+  },
+  {
+   "strategy": "SPY VT20 max3.0x",
+   "cagr_pct": 11.08,
+   "sharpe": 0.55,
+   "max_dd_pct": -31.5
+  },
+  {
+   "strategy": "QQQ VT20 max3.0x",
+   "cagr_pct": 14.06,
+   "sharpe": 0.67,
+   "max_dd_pct": -38.6
+  },
+  {
+   "strategy": "SPY VT25 max1.5x",
+   "cagr_pct": 11.31,
+   "sharpe": 0.63,
+   "max_dd_pct": -27.1
+  },
+  {
+   "strategy": "QQQ VT25 max1.5x",
+   "cagr_pct": 14.78,
+   "sharpe": 0.7,
+   "max_dd_pct": -36.9
+  },
+  {
+   "strategy": "SPY VT25 max2.0x",
+   "cagr_pct": 12.8,
+   "sharpe": 0.62,
+   "max_dd_pct": -28.0
+  },
+  {
+   "strategy": "QQQ VT25 max2.0x",
+   "cagr_pct": 15.94,
+   "sharpe": 0.69,
+   "max_dd_pct": -43.0
+  },
+  {
+   "strategy": "SPY VT25 max3.0x",
+   "cagr_pct": 13.27,
+   "sharpe": 0.57,
+   "max_dd_pct": -34.2
+  },
+  {
+   "strategy": "QQQ VT25 max3.0x",
+   "cagr_pct": 16.71,
+   "sharpe": 0.68,
+   "max_dd_pct": -45.3
+  },
+  {
+   "strategy": "SectorMom top2 lb63",
+   "cagr_pct": 1.97,
+   "sharpe": 0.11,
+   "max_dd_pct": -29.1
+  },
+  {
+   "strategy": "SectorMom top2 lb126",
+   "cagr_pct": 4.39,
+   "sharpe": 0.27,
+   "max_dd_pct": -33.7
+  },
+  {
+   "strategy": "SectorMom top2 lb252",
+   "cagr_pct": 5.46,
+   "sharpe": 0.34,
+   "max_dd_pct": -32.6
+  },
+  {
+   "strategy": "SectorMom top3 lb63",
+   "cagr_pct": 2.14,
+   "sharpe": 0.12,
+   "max_dd_pct": -25.7
+  },
+  {
+   "strategy": "SectorMom top3 lb126",
+   "cagr_pct": 3.15,
+   "sharpe": 0.19,
+   "max_dd_pct": -37.0
+  },
+  {
+   "strategy": "SectorMom top3 lb252",
+   "cagr_pct": 4.51,
+   "sharpe": 0.29,
+   "max_dd_pct": -29.9
+  },
+  {
+   "strategy": "SectorMom top4 lb63",
+   "cagr_pct": 2.6,
+   "sharpe": 0.15,
+   "max_dd_pct": -23.7
+  },
+  {
+   "strategy": "SectorMom top4 lb126",
+   "cagr_pct": 2.74,
+   "sharpe": 0.16,
+   "max_dd_pct": -33.5
+  },
+  {
+   "strategy": "SectorMom top4 lb252",
+   "cagr_pct": 4.84,
+   "sharpe": 0.33,
+   "max_dd_pct": -28.2
+  }
+ ]
+}

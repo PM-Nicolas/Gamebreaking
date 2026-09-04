@@ -1,0 +1,263 @@
+{
+  "fold": 2,
+  "generated": "2026-09-03",
+  "test_start": "2020-01-02",
+  "test_end": "2020-12-31",
+  "tickers": [
+    "AAPL",
+    "AMD",
+    "NVDA",
+    "QQQ",
+    "SH",
+    "SPY",
+    "SQQQ",
+    "TSLA"
+  ],
+  "vecnorm": true,
+  "n_days": 253,
+  "n_action_days": 106,
+  "turnover_x": 21.15,
+  "costs_usd": 320.6,
+  "universe": [
+    "AAPL",
+    "AMD",
+    "NVDA",
+    "QQQ",
+    "SPY",
+    "TSLA"
+  ],
+  "results": {
+    "RL Env-Sim (Close-Fill, ohne Lag)": {
+      "start": "2020-01-02",
+      "end": "2020-12-31",
+      "years": 1.0,
+      "final_equity": 25081.68,
+      "total_return_pct": 150.8,
+      "cagr_pct": 151.61,
+      "vol_pct": 29.3,
+      "sharpe": 3.28,
+      "sortino": 5.14,
+      "max_dd_pct": -14.5,
+      "calmar": 10.48,
+      "worst_year_pct": 150.8,
+      "per_year": {
+        "2020": 150.8
+      },
+      "beta_spy": 0.39,
+      "cagr_vs_spy_pct": 134.32
+    },
+    "RL Harness (Lag 0, Kosten)": {
+      "start": "2020-01-02",
+      "end": "2020-12-31",
+      "years": 1.0,
+      "final_equity": 25131.46,
+      "total_return_pct": 151.3,
+      "cagr_pct": 152.11,
+      "vol_pct": 29.0,
+      "sharpe": 3.32,
+      "sortino": 5.2,
+      "max_dd_pct": -14.4,
+      "calmar": 10.58,
+      "worst_year_pct": 151.3,
+      "per_year": {
+        "2020": 151.3
+      },
+      "beta_spy": 0.39,
+      "cagr_vs_spy_pct": 134.82
+    },
+    "RL Harness (Lag 1, Kosten)": {
+      "start": "2020-01-02",
+      "end": "2020-12-31",
+      "years": 1.0,
+      "final_equity": 25964.39,
+      "total_return_pct": 159.6,
+      "cagr_pct": 160.5,
+      "vol_pct": 29.0,
+      "sharpe": 3.43,
+      "sortino": 5.62,
+      "max_dd_pct": -14.2,
+      "calmar": 11.26,
+      "worst_year_pct": 159.6,
+      "per_year": {
+        "2020": 159.6
+      },
+      "beta_spy": 0.37,
+      "cagr_vs_spy_pct": 143.21
+    },
+    "RL Harness (Lag 2, Kosten)": {
+      "start": "2020-01-02",
+      "end": "2020-12-31",
+      "years": 1.0,
+      "final_equity": 25500.66,
+      "total_return_pct": 155.0,
+      "cagr_pct": 155.83,
+      "vol_pct": 30.4,
+      "sharpe": 3.22,
+      "sortino": 4.67,
+      "max_dd_pct": -15.5,
+      "calmar": 10.03,
+      "worst_year_pct": 155.0,
+      "per_year": {
+        "2020": 155.0
+      },
+      "beta_spy": 0.38,
+      "cagr_vs_spy_pct": 138.54
+    },
+    "SPY Buy&Hold": {
+      "start": "2020-01-02",
+      "end": "2020-12-31",
+      "years": 1.0,
+      "final_equity": 11722.64,
+      "total_return_pct": 17.2,
+      "cagr_pct": 17.29,
+      "vol_pct": 33.4,
+      "sharpe": 0.63,
+      "sortino": 0.72,
+      "max_dd_pct": -33.7,
+      "calmar": 0.51,
+      "worst_year_pct": 17.2,
+      "per_year": {
+        "2020": 17.2
+      },
+      "beta_spy": 1.0,
+      "cagr_vs_spy_pct": 0.0
+    },
+    "Universum EW Buy&Hold (6 Namen)": {
+      "start": "2020-01-02",
+      "end": "2020-12-31",
+      "years": 1.0,
+      "final_equity": 21974.92,
+      "total_return_pct": 119.7,
+      "cagr_pct": 120.34,
+      "vol_pct": 44.5,
+      "sharpe": 1.99,
+      "sortino": 2.28,
+      "max_dd_pct": -35.4,
+      "calmar": 3.4,
+      "worst_year_pct": 119.7,
+      "per_year": {
+        "2020": 119.7
+      },
+      "beta_spy": 1.14,
+      "cagr_vs_spy_pct": 103.05
+    },
+    "QQQ SMA200 band2% (Core)": {
+      "start": "2020-01-02",
+      "end": "2020-12-31",
+      "years": 1.0,
+      "final_equity": 13901.05,
+      "total_return_pct": 39.0,
+      "cagr_pct": 39.17,
+      "vol_pct": 28.2,
+      "sharpe": 1.3,
+      "sortino": 1.43,
+      "max_dd_pct": -21.7,
+      "calmar": 1.8,
+      "worst_year_pct": 39.0,
+      "per_year": {
+        "2020": 39.0
+      },
+      "beta_spy": 0.59,
+      "cagr_vs_spy_pct": 21.88
+    },
+    "QQQ Buy&Hold": {
+      "start": "2020-01-02",
+      "end": "2020-12-31",
+      "years": 1.0,
+      "final_equity": 14571.24,
+      "total_return_pct": 45.7,
+      "cagr_pct": 45.9,
+      "vol_pct": 35.5,
+      "sharpe": 1.23,
+      "sortino": 1.42,
+      "max_dd_pct": -28.4,
+      "calmar": 1.62,
+      "worst_year_pct": 45.7,
+      "per_year": {
+        "2020": 45.7
+      },
+      "beta_spy": 0.99,
+      "cagr_vs_spy_pct": 28.61
+    }
+  },
+  "cost_shocks": {
+    "base 4bps lag1": {
+      "total_return_pct": 159.6,
+      "sharpe": 3.43,
+      "max_dd_pct": -14.2,
+      "sharpe_vs_spy": 2.8,
+      "sharpe_vs_uni": 1.44
+    },
+    "slip 10bps": {
+      "total_return_pct": 155.9,
+      "sharpe": 3.38,
+      "max_dd_pct": -14.3,
+      "sharpe_vs_spy": 2.75,
+      "sharpe_vs_uni": 1.39
+    },
+    "slip 25bps": {
+      "total_return_pct": 145.9,
+      "sharpe": 3.24,
+      "max_dd_pct": -14.9,
+      "sharpe_vs_spy": 2.61,
+      "sharpe_vs_uni": 1.25
+    },
+    "slip 50bps": {
+      "total_return_pct": 137.5,
+      "sharpe": 3.09,
+      "max_dd_pct": -15.8,
+      "sharpe_vs_spy": 2.46,
+      "sharpe_vs_uni": 1.1
+    },
+    "lag 2": {
+      "total_return_pct": 155.0,
+      "sharpe": 3.22,
+      "max_dd_pct": -15.5,
+      "sharpe_vs_spy": 2.59,
+      "sharpe_vs_uni": 1.23
+    },
+    "lag 3": {
+      "total_return_pct": 158.1,
+      "sharpe": 3.26,
+      "max_dd_pct": -15.5,
+      "sharpe_vs_spy": 2.63,
+      "sharpe_vs_uni": 1.27
+    },
+    "slip 25bps + lag 2": {
+      "total_return_pct": 146.0,
+      "sharpe": 3.1,
+      "max_dd_pct": -15.5,
+      "sharpe_vs_spy": 2.47,
+      "sharpe_vs_uni": 1.11
+    }
+  },
+  "bootstrap_vs_spy": {
+    "n": 2000,
+    "days": 252,
+    "sharpe_diff_obs": 2.805,
+    "sharpe_diff_p5": 0.863,
+    "sharpe_diff_p50": 2.706,
+    "sharpe_diff_p95": 4.017,
+    "p_sharpe_gt_spy": 0.993,
+    "p_sharpe_rl_positive": 0.999
+  },
+  "bootstrap_vs_universe": {
+    "n": 2000,
+    "days": 252,
+    "sharpe_diff_obs": 1.448,
+    "sharpe_diff_p5": -0.051,
+    "sharpe_diff_p50": 1.275,
+    "sharpe_diff_p95": 2.391,
+    "p_sharpe_gt_spy": 0.944,
+    "p_sharpe_rl_positive": 1.0
+  },
+  "checks": {
+    "sharpe_gt_benchmarks_lag0": true,
+    "sharpe_gt_benchmarks_lag1": true,
+    "sharpe_gt_benchmarks_lag2": true,
+    "robust_slip25_vs_universe": true,
+    "bootstrap_p_gt_spy_80": true,
+    "bootstrap_p_gt_uni_80": true
+  },
+  "passed": true
+}

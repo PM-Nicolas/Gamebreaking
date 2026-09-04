@@ -83,15 +83,14 @@ def reset() -> None:
 
 def get_equity() -> float:
     """
-    Net Liquidation Value = Cash + unrealisierter P&L aller offenen Positionen.
+    Net Liquidation Value = Cash + Marktwert aller offenen Positionen.
     Nutzt aktuelle Yahoo-Finance-Preise.
     """
     with _lock:
         pf = _load()
 
-    cash      = float(pf.get("cash_usd", PAPER_STARTING_CASH_USD))
-    unrealized = _calc_unrealized(pf)
-    return cash + unrealized
+    cash = float(pf.get("cash_usd", PAPER_STARTING_CASH_USD))
+    return cash + _calc_market_value(pf)
 
 
 def get_realized_pnl() -> float:
@@ -104,6 +103,19 @@ def get_unrealized_pnl() -> float:
     with _lock:
         pf = _load()
     return _calc_unrealized(pf)
+
+
+def _calc_market_value(pf: dict) -> float:
+    """Marktwert aller Positionen (Short = negativ)."""
+    total = 0.0
+    for sym, pos in pf.get("positions", {}).items():
+        qty = float(pos.get("qty", 0))
+        if qty == 0:
+            continue
+        avg_cost = float(pos.get("avg_cost", 0))
+        price = md.get_price(sym, pos.get("sec_type", "STK")) or avg_cost
+        total += price * qty
+    return total
 
 
 def _calc_unrealized(pf: dict) -> float:
@@ -168,7 +180,7 @@ def get_summary() -> dict:
     cash      = float(pf.get("cash_usd", PAPER_STARTING_CASH_USD))
     unrealized = _calc_unrealized(pf)
     realized  = float(pf.get("realized_pnl", 0.0))
-    equity    = cash + unrealized
+    equity    = cash + _calc_market_value(pf)
     total_pnl = equity - PAPER_STARTING_CASH_USD
     return {
         "equity_usd":     round(equity, 2),
@@ -271,8 +283,7 @@ def execute_order(
 
         # ── Equity für Log ────────────────────────────────────────────────────
         cash       = float(pf["cash_usd"])
-        unrealized = _calc_unrealized(pf)
-        equity     = cash + unrealized
+        equity     = cash + _calc_market_value(pf)
         cum_pnl    = equity - PAPER_STARTING_CASH_USD
         now_str    = datetime.now().strftime("%H:%M:%S")
 

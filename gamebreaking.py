@@ -11,7 +11,8 @@ Kommandos:
 
 Architektur:
   gamebreaking.py (Orchestrator)
-    |-- live_rl_trader.py         Daily RL-Agent Trading Loop (30s Takt)
+    |-- live_core_trader.py       Daily Core (regelbasiert, ML_VERSION="core")
+    |-- live_rl_trader.py         Daily RL-Agent Trading Loop (ML_VERSION="rl")
     |-- live_intraday_trader.py   Intraday RL-Agent (5min Takt, 09:30-15:30 EST)
     |-- monitor_dashboard.py      Performance-Monitoring
     |-- auto_retrain.py           Monatliches Re-Training (bei Bedarf)
@@ -120,8 +121,10 @@ def cmd_start(args: List[str]) -> None:
     new_pids = {}
     python = sys.executable
 
-    # 1. Re-Training pruefen
-    if _retrain_due():
+    # 1. Re-Training pruefen (nur fuer den RL-Pfad relevant)
+    if ML_VERSION == "core":
+        _safe_print("[1/3] Re-Training uebersprungen (regelbasierter Core braucht kein Modell).")
+    elif _retrain_due():
         _safe_print("[1/3] Re-Training faellig! Starte im Hintergrund ...")
         proc = subprocess.Popen(
             [python, "auto_retrain.py"],
@@ -134,9 +137,15 @@ def cmd_start(args: List[str]) -> None:
     else:
         _safe_print("[1/3] Re-Training nicht faellig. Letzte Durchfuehrung aktuell.")
 
-    # 2. Daily RL-Trader starten
-    _safe_print("[2/4] Starte Daily RL Live-Trader ...")
-    trader_args = [python, "live_rl_trader.py", "--interval", "30"]
+    # 2. Daily-Trader starten (Core = regelbasiert, sonst RL-Agent)
+    if ML_VERSION == "core":
+        _safe_print("[2/4] Starte Daily Core-Trader (regelbasiert, 15-min Takt) ...")
+        trader_script = "live_core_trader.py"
+        trader_args = [python, trader_script, "--interval", "900"]
+    else:
+        _safe_print("[2/4] Starte Daily RL Live-Trader ...")
+        trader_script = "live_rl_trader.py"
+        trader_args = [python, trader_script, "--interval", "30"]
     # Extra args durchreichen
     if "--once" in args:
         trader_args.append("--once")
@@ -148,7 +157,7 @@ def cmd_start(args: List[str]) -> None:
         cwd=str(Path(__file__).parent),
     )
     new_pids["trader"] = proc_trader.pid
-    _safe_print(f"  live_rl_trader.py gestartet (PID {proc_trader.pid})")
+    _safe_print(f"  {trader_script} gestartet (PID {proc_trader.pid})")
 
     # 3. Intraday RL-Trader starten (Stufe 5.1)
     intraday_model_exists = any(

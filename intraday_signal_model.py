@@ -5,8 +5,8 @@ intraday_signal_model.py  --  LightGBM Intraday Signal-Modell (15min / 5min Bars
 Ersetzt den PPO-RL-Intraday-Agenten durch ein stabiles LightGBM-Ensemble.
 
 Architektur:
-  - 60 Features: 50 Daily-Features (aus analyst_ml.py) + 10 Intraday-Features
-  - 6 Classifier: 3 Long-Horizonte (4bar, 26bar, 78bar) + 3 Short-Horizonte
+  - bis zu 75 Features: 50 Daily-Features (analyst_ml.py, optional) + 25 Intraday-Features
+  - 4 Classifier: 2 Long-Horizonte (4bar, 26bar) + 2 Short-Horizonte
   - Walk-Forward: 9 Monate Train / 2 Monate Val / 1 Monat Test
   - Ensemble-Voting: 2-von-3 Stimmen fuer Signal
   - Regime-basiertes Position Sizing via HMM-Posterior
@@ -120,44 +120,85 @@ SESSION_END_MIN    = 0
 MIN_TRAIN_SAMPLES = 200
 MIN_TEST_SAMPLES  = 30
 
-# LightGBM Parameter (Anti-Overfitting, gleich wie signal_model.py v3)
+# LightGBM Parameter (Anti-Overfitting + Klassen-Balancing fuer ATR-Targets)
+#
+# is_unbalance=True: LightGBM normiert Klassen intern auf 50:50, sodass
+# die Predictions um 0.5 zentriert bleiben, auch wenn die ATR-Targets
+# nur ~25% positive Beispiele haben (base rate).
+# Ohne diese Option klumpen Predictions bei ~0.25 und kein Threshold > 0.55
+# wird je erreicht.
 LGBM_INTRADAY_PARAMS = {
     "objective":         "binary",
     "metric":            "auc",
-    "n_estimators":      500,
-    "max_depth":         4,
-    "num_leaves":        10,
-    "min_child_samples": 50,
+    "n_estimators":      600,
+    "max_depth":         5,
+    "num_leaves":        15,
+    "min_child_samples": 80,
     "learning_rate":     0.01,
-    "reg_alpha":         0.5,
-    "reg_lambda":        2.0,
+    "reg_alpha":         1.0,
+    "reg_lambda":        3.0,
     "subsample":         0.7,
-    "colsample_bytree":  0.7,
-    "min_gain_to_split": 0.01,
+    "colsample_bytree":  0.6,
+    "min_gain_to_split": 0.02,
+    "is_unbalance":      True,   # normiert Klassengewichte intern -> Probs um 0.5
     "random_state":      42,
     "verbose":           -1,
     "n_jobs":            -1,
 }
 
 # Threshold-Grenzen
-THRESHOLD_FLOOR   = 0.55
-THRESHOLD_CEILING = 0.70
+# LightGBM nutzt is_unbalance=True: Predictions zentriert um 0.5 trotz ~25% Basisrate.
+# => 0.60 selektiert ~top 10-15% der Signale (Hochkonfidenz-Filter).
+# Crypto braucht hoeheren Threshold: Session-Features (time_in_session, gap_pct etc.)
+# sind fuer 24/7 Assets bedeutungslos -> schlechtere Signalqualitaet.
+THRESHOLD_FLOOR        = 0.60   # Stocks: top ~10-15% der Signale
+THRESHOLD_CEILING      = 0.78   # Obere Grenze fuer Threshold-Optimizer
+THRESHOLD_FLOOR_CRYPTO = 0.65   # Crypto: noch hoehere Huerde (24/7, keine Session)
 
-# Intraday-Feature-Namen (10 Features)
+# Kein Ticker wird ausgeschlossen. Das Modell lernt WANN es nicht tradet
+# (Confidence-Threshold), nicht WELCHE Ticker es meidet.
+# Ticker-Ausschluesse = Overfitting auf historische Daten — naechstes Jahr
+# koennte XRP der beste Performer sein.
+EXCLUDED_TICKERS: set = set()
+
+# Intraday-Feature-Namen (25 Features) -- alle Lookahead-frei
 INTRADAY_FEATURE_COLS = [
-    "ret_1bar",
-    "ret_4bar",
-    "ret_26bar",
-    "rsi_14_intraday",
-    "bb_pos_intraday",
-    "vwap_dev_intraday",
-    "vol_spike",
-    "time_in_session",
-    "session_return",
-    "momentum_bars",
+    # ── Momentum / Returns ──────────────────────────────────
+    "ret_1bar",           # 1-bar return (t-1 → t)
+    "ret_4bar",           # 4-bar return  (~1h)
+    "ret_12bar",          # 12-bar return (~3h)
+    "ret_26bar",          # 26-bar return (~1 Tag)
+    # ── Oscillatoren ────────────────────────────────────────
+    "rsi_7_intraday",     # RSI(7) schnell
+    "rsi_14_intraday",    # RSI(14) standard
+    # ── Bollinger Bands ─────────────────────────────────────
+    "bb_pos_intraday",    # Position im 20-Bar-BB  (0=untere, 1=obere)
+    "bb_width_intraday",  # BB-Breite normiert durch Mittellinie
+    # ── VWAP ────────────────────────────────────────────────
+    "vwap_dev_intraday",  # Abweichung vom Session-VWAP
+    # ── Volumen ─────────────────────────────────────────────
+    "vol_spike",          # Volumen / 20-Bar-Avg  (wie bisher)
+    "vol_zscore_20",      # Volumen-Z-Score (20-Bar)
+    # ── Session-Kontext ─────────────────────────────────────
+    "time_in_session",    # 0=Open, 1=Close
+    "session_return",     # Kumulativer Return seit Session-Open
+    "gap_pct_intraday",   # Vortagsschluss → heutiger Open-Abstand
+    "price_vs_session_high",  # (close − Session-High) / Session-High
+    "price_vs_session_low",   # (close − Session-Low)  / Session-Low
+    # ── Kerzenstruktur ──────────────────────────────────────
+    "hl_ratio",           # (High−Low) / Close  (Bar-Volatilität)
+    "body_ratio",         # |Open−Close| / (High−Low+ε)
+    "close_vs_open",      # Close / Open − 1  (Bar-Richtung)
+    "upper_shadow",       # Oberer Docht-Anteil
+    "lower_shadow",       # Unterer Docht-Anteil
+    # ── Trend ───────────────────────────────────────────────
+    "ema_9_26_ratio",     # EMA(9)/EMA(26) − 1  (Trend-Richtung)
+    "momentum_bars",      # Anteil positiver Bars (10-Bar)
+    # ── Volatilität ─────────────────────────────────────────
+    "atr_14_norm",        # ATR(14) normiert durch Close
 ]
 
-# Gesamt-Feature-Set: 50 Daily + 10 Intraday = 60
+# Gesamt-Feature-Set: Daily-Features (sofern vorhanden) + 25 Intraday
 ALL_FEATURE_COLS = FEATURE_COLS + INTRADAY_FEATURE_COLS
 
 # Regime-Multiplikatoren fuer Position Sizing
@@ -169,10 +210,27 @@ REGIME_MULTIPLIER = {
 }
 
 # Risk-Management-Parameter
-STOP_LOSS_PCT       = 0.03   # -3% Stop-Loss
-BREAKEVEN_TRIGGER   = 0.015  # +1.5% -> Trailing auf Break-Even
-TRAILING_STEP_1     = 0.015  # Stop auf +1.5% wenn +3%
-TRAILING_STEP_2     = 0.030  # Stop auf +3% wenn +5%
+# Exit-Strategie: Hard-Stop + Zeit-Exit (kein Profit-Target).
+#
+#   Symmetrisches Exit-Design:
+#     STOP_LOSS_PCT         = 2.5%  (Verlust-Cap — etwas weiter als vorher)
+#     PROFIT_TARGET_MULT    = 0     (Deaktiviert — Winners laufen bis MAX_HOLD)
+#     => PF ≈ WR / (1 - WR) weil avg_win ≈ avg_loss (beide = Markt-Drift in 4h)
+#     => Mit WR ~52%: PF ≈ 1.08
+#
+#   Rationale: Profit-Target (2.7%) wird in 240min selten erreicht.
+#     => avg_win = 1.3% << avg_loss = 1.8% (kein Target, aber Stop greift)
+#     => Loesung: Stop weiter setzen, Target entfernen, Zeit-Exit als Hauptexit.
+#
+#   BREAKEVEN_TRIGGER und TRAILING_STEP_X deaktiviert.
+#   MAX_HOLD_MINUTES = 240: Stocks laufen max 4h oder bis Session-Close (is_near_session_close).
+STOP_LOSS_PCT             = 0.025  # -2.5% Hard-Stop (etwas weiter: weniger Noise-Stops)
+PROFIT_TARGET_MULTIPLIER  = 0      # 0 = Profit-Target deaktiviert
+BREAKEVEN_TRIGGER         = 0.990  # Deaktiviert
+TRAILING_STEP_1           = 0.990  # Deaktiviert
+TRAILING_STEP_2           = 0.990  # Deaktiviert
+# 240 min = 16 Bars a 15min — gibt 2.7%-Profit-Target genuegend Zeit zum Greifen
+MAX_HOLD_MINUTES          = 240
 MAX_POS_PCT         = 0.25   # Maximale Position Aktien: 25% des Portfolios
 MAX_POS_PCT_CRYPTO  = 0.20   # Maximale Position Crypto: 20% (hoehere Volatilitaet)
 MAX_TOTAL_EXPOSURE  = 0.80   # Maximale Gesamt-Exposure: 80%
@@ -205,19 +263,52 @@ def _rsi_series_intraday(closes: np.ndarray, period: int = 14) -> np.ndarray:
     return result
 
 
+def _ema_series(values: np.ndarray, period: int) -> np.ndarray:
+    """Exponential Moving Average (Pandas-kompatibel, keine Lookahead)."""
+    result = np.full(len(values), np.nan)
+    if len(values) < period:
+        return result
+    alpha = 2.0 / (period + 1)
+    result[period - 1] = values[:period].mean()
+    for i in range(period, len(values)):
+        result[i] = alpha * values[i] + (1.0 - alpha) * result[i - 1]
+    return result
+
+
+def _atr_series(highs: np.ndarray, lows: np.ndarray,
+                closes: np.ndarray, period: int = 14) -> np.ndarray:
+    """ATR(period) ueber True Range (Wilder Smoothing)."""
+    n = len(closes)
+    tr = np.zeros(n)
+    tr[0] = highs[0] - lows[0]
+    for i in range(1, n):
+        tr[i] = max(
+            highs[i] - lows[i],
+            abs(highs[i] - closes[i - 1]),
+            abs(lows[i]  - closes[i - 1]),
+        )
+    atr = np.full(n, np.nan)
+    if n < period:
+        return atr
+    atr[period - 1] = tr[:period].mean()
+    for i in range(period, n):
+        atr[i] = (atr[i - 1] * (period - 1) + tr[i]) / period
+    return atr
+
+
 def compute_intraday_features(df: pd.DataFrame, bar_minutes: int = 15) -> pd.DataFrame:
     """
-    Berechnet 10 Intraday-Features auf einem OHLCV-DataFrame mit DatetimeIndex.
+    Berechnet 25 Intraday-Features auf einem OHLCV-DataFrame mit DatetimeIndex.
 
     Kein Lookahead: Jede Zeile nutzt nur Daten bis und einschliesslich dieser Zeile.
 
     Args:
         df:          DataFrame mit Spalten open, high, low, close, volume
-                     und DatetimeIndex (tz-naive)
+                     und DatetimeIndex (tz-naive, UTC)
         bar_minutes: Auflosung (5 oder 15)
 
     Returns:
-        DataFrame mit denselben Spalten + 10 neue INTRADAY_FEATURE_COLS
+        DataFrame mit denselben Spalten + 25 neue INTRADAY_FEATURE_COLS
     """
     df = df.copy()
     closes  = df["close"].values.astype(float)
@@ -228,47 +319,53 @@ def compute_intraday_features(df: pd.DataFrame, bar_minutes: int = 15) -> pd.Dat
     n       = len(df)
 
     bars_per_day = BARS_PER_DAY_15MIN if bar_minutes == 15 else BARS_PER_DAY_5MIN
+    bars_3h      = 12 if bar_minutes == 15 else 36
 
-    # ── ret_1bar: Close-to-Close des letzten Bars ─────────────────────────────
+    # ── ret_1bar ──────────────────────────────────────────────────────────────
     ret_1bar = np.full(n, 0.0)
-    ret_1bar[1:] = np.where(
-        closes[:-1] != 0,
-        closes[1:] / closes[:-1] - 1.0,
-        0.0,
-    )
+    ret_1bar[1:] = np.where(closes[:-1] != 0, closes[1:] / closes[:-1] - 1.0, 0.0)
 
-    # ── ret_4bar: Return der letzten 4 Bars ───────────────────────────────────
+    # ── ret_4bar ──────────────────────────────────────────────────────────────
     ret_4bar = np.full(n, 0.0)
     for i in range(4, n):
         if closes[i - 4] != 0:
             ret_4bar[i] = closes[i] / closes[i - 4] - 1.0
 
-    # ── ret_26bar: Return des letzten Handelstages ────────────────────────────
+    # ── ret_12bar (~3h) ───────────────────────────────────────────────────────
+    ret_12bar = np.full(n, 0.0)
+    for i in range(bars_3h, n):
+        if closes[i - bars_3h] != 0:
+            ret_12bar[i] = closes[i] / closes[i - bars_3h] - 1.0
+
+    # ── ret_26bar (~1 Handelstag) ─────────────────────────────────────────────
     ret_26bar = np.full(n, 0.0)
     for i in range(bars_per_day, n):
         if closes[i - bars_per_day] != 0:
             ret_26bar[i] = closes[i] / closes[i - bars_per_day] - 1.0
 
-    # ── rsi_14_intraday: RSI(14) auf 15min-Closes ────────────────────────────
+    # ── RSI(7) und RSI(14) ────────────────────────────────────────────────────
+    rsi_7_intraday  = _rsi_series_intraday(closes, period=7)
     rsi_14_intraday = _rsi_series_intraday(closes, period=14)
 
-    # ── bb_pos_intraday: Bollinger Band Position (20 Bars) ───────────────────
-    bb_pos_intraday = np.full(n, 0.5)
+    # ── Bollinger Bands (20-Bar) ──────────────────────────────────────────────
+    bb_pos_intraday   = np.full(n, 0.5)
+    bb_width_intraday = np.full(n, 0.0)
     window_bb = 20
     for i in range(window_bb - 1, n):
         c_slice = closes[i - window_bb + 1: i + 1]
         mu    = c_slice.mean()
         sigma = c_slice.std()
-        if sigma > 0:
+        if sigma > 0 and mu > 0:
             upper = mu + 2.0 * sigma
             lower = mu - 2.0 * sigma
             span  = upper - lower
-            bb_pos_intraday[i] = np.clip((closes[i] - lower) / span, 0.0, 1.0)
+            bb_pos_intraday[i]   = np.clip((closes[i] - lower) / span, 0.0, 1.0)
+            bb_width_intraday[i] = span / mu  # normiert
         else:
-            bb_pos_intraday[i] = 0.5
+            bb_pos_intraday[i]   = 0.5
+            bb_width_intraday[i] = 0.0
 
-    # ── vwap_dev_intraday: Deviation vom Session-VWAP ────────────────────────
-    # Session: fortlaufend (VWAP seit Session-Open des aktuellen Tages)
+    # ── VWAP-Abweichung (Session-Reset) ──────────────────────────────────────
     vwap_dev_intraday = np.full(n, 0.0)
     if isinstance(df.index, pd.DatetimeIndex):
         idx = df.index
@@ -278,97 +375,152 @@ def compute_intraday_features(df: pd.DataFrame, bar_minutes: int = 15) -> pd.Dat
         for i in range(n):
             curr_day = idx[i].date()
             if curr_day != prev_day:
-                # Neue Session: VWAP zuruecksetzen
                 cum_pv  = 0.0
                 cum_vol = 0.0
                 prev_day = curr_day
-            typical_price = (highs[i] + lows[i] + closes[i]) / 3.0
-            cum_pv  += typical_price * max(volumes[i], 1e-10)
+            tp = (highs[i] + lows[i] + closes[i]) / 3.0
+            cum_pv  += tp * max(volumes[i], 1e-10)
             cum_vol += max(volumes[i], 1e-10)
             vwap = cum_pv / cum_vol
             if vwap != 0:
                 vwap_dev_intraday[i] = (closes[i] - vwap) / vwap
-            else:
-                vwap_dev_intraday[i] = 0.0
-    else:
-        # Fallback: einfache 20-Bar VWAP-Abweichung
-        for i in range(20, n):
-            tp_slice  = (highs[i-20:i] + lows[i-20:i] + closes[i-20:i]) / 3.0
-            vol_slice = np.maximum(volumes[i-20:i], 1e-10)
-            vwap = (tp_slice * vol_slice).sum() / vol_slice.sum()
-            if vwap != 0:
-                vwap_dev_intraday[i] = (closes[i] - vwap) / vwap
 
-    # ── vol_spike: Aktuelles Volumen / Avg-Volumen(20) ────────────────────────
+    # ── Volumen-Spike (20-Bar Avg) ────────────────────────────────────────────
     vol_spike = np.full(n, 1.0)
+    vol_zscore_20 = np.full(n, 0.0)
     window_vs = 20
     for i in range(window_vs, n):
-        avg_vol = volumes[i - window_vs: i].mean()
+        vol_slice = volumes[i - window_vs: i]
+        avg_vol   = vol_slice.mean()
+        std_vol   = vol_slice.std()
         if avg_vol > 0:
-            vol_spike[i] = volumes[i] / avg_vol
-        else:
-            vol_spike[i] = 1.0
-    # Winsorisieren auf [0, 10]
-    vol_spike = np.clip(vol_spike, 0.0, 10.0)
+            vol_spike[i] = np.clip(volumes[i] / avg_vol, 0.0, 10.0)
+        if std_vol > 0:
+            vol_zscore_20[i] = np.clip((volumes[i] - avg_vol) / std_vol, -5.0, 5.0)
 
-    # ── time_in_session: Position im Handelstag (0=Open, 1=Close) ────────────
-    time_in_session = np.full(n, 0.5)
+    # ── Session-Kontext (DatetimeIndex erforderlich) ──────────────────────────
+    time_in_session      = np.full(n, 0.5)
+    session_return       = np.full(n, 0.0)
+    gap_pct_intraday     = np.full(n, 0.0)
+    price_vs_session_high = np.full(n, 0.0)
+    price_vs_session_low  = np.full(n, 0.0)
+
     if isinstance(df.index, pd.DatetimeIndex):
-        idx = df.index
-        # Tagesweise Normierung
-        days = pd.Series(idx.date)
+        idx      = df.index
+        days     = pd.Series(idx.date)
         unique_days = days.unique()
+        prev_close   = np.nan
+
         for d in unique_days:
-            day_mask = (days == d).values
+            day_mask    = (days == d).values
             day_indices = np.where(day_mask)[0]
             nd = len(day_indices)
-            if nd > 0:
-                time_in_session[day_indices] = np.linspace(0.0, 1.0, nd)
+            if nd == 0:
+                continue
 
-    # ── session_return: Kumulativer Return seit Session-Open ─────────────────
-    session_return = np.full(n, 0.0)
-    if isinstance(df.index, pd.DatetimeIndex):
-        idx = df.index
-        prev_day  = None
-        open_price = closes[0]
-        for i in range(n):
-            curr_day = idx[i].date()
-            if curr_day != prev_day:
-                open_price = opens[i]
-                prev_day   = curr_day
-            if open_price != 0:
-                session_return[i] = closes[i] / open_price - 1.0
-            else:
-                session_return[i] = 0.0
+            # time_in_session: 0..1 innerhalb dieses Tages
+            time_in_session[day_indices] = np.linspace(0.0, 1.0, nd)
 
-    # ── momentum_bars: Anteil positiver Bars der letzten 10 Bars ─────────────
+            # session_return: relativ zum Open des ersten Bars dieses Tages
+            open_price = opens[day_indices[0]]
+            for k in day_indices:
+                if open_price != 0:
+                    session_return[k] = closes[k] / open_price - 1.0
+
+            # gap_pct: Vortagsschluss → heutiger Open
+            if not np.isnan(prev_close) and prev_close != 0:
+                gap = opens[day_indices[0]] / prev_close - 1.0
+                gap_pct_intraday[day_indices] = gap
+
+            # Running session High/Low
+            run_high = opens[day_indices[0]]
+            run_low  = opens[day_indices[0]]
+            for k in day_indices:
+                run_high = max(run_high, highs[k])
+                run_low  = min(run_low,  lows[k])
+                if run_high != 0:
+                    price_vs_session_high[k] = (closes[k] - run_high) / run_high
+                if run_low != 0:
+                    price_vs_session_low[k]  = (closes[k] - run_low)  / abs(run_low)
+
+            prev_close = closes[day_indices[-1]]
+
+    # ── Kerzenstruktur ────────────────────────────────────────────────────────
+    hl      = highs - lows
+    eps     = 1e-8
+    hl_safe = np.where(hl < eps, eps, hl)
+
+    hl_ratio    = np.where(closes > 0, hl / closes, 0.0)
+    body_ratio  = np.where(hl_safe > 0, np.abs(opens - closes) / hl_safe, 0.0)
+    close_vs_open = np.where(opens != 0, closes / opens - 1.0, 0.0)
+
+    # Oberer Docht: High − max(Open, Close)
+    upper_shadow = (highs - np.maximum(opens, closes)) / hl_safe
+    upper_shadow = np.clip(upper_shadow, 0.0, 1.0)
+
+    # Unterer Docht: min(Open, Close) − Low
+    lower_shadow = (np.minimum(opens, closes) - lows) / hl_safe
+    lower_shadow = np.clip(lower_shadow, 0.0, 1.0)
+
+    # ── EMA(9) / EMA(26) − 1 (Trend) ─────────────────────────────────────────
+    ema_9   = _ema_series(closes, period=9)
+    ema_26  = _ema_series(closes, period=26)
+    ema_9_26_ratio = np.where(
+        (ema_26 > 0) & ~np.isnan(ema_26) & ~np.isnan(ema_9),
+        ema_9 / ema_26 - 1.0,
+        0.0,
+    )
+
+    # ── momentum_bars: Anteil positiver Bars (10-Bar) ─────────────────────────
     momentum_bars = np.full(n, 0.5)
     window_mb = 10
     for i in range(1, n):
-        start_i = max(0, i - window_mb)
+        start_i  = max(0, i - window_mb)
         up_count = 0
         total    = 0
         for j in range(start_i, i):
-            if closes[j - 1] != 0 if j > 0 else True:
+            if j > 0:
                 total += 1
-                if j > 0 and closes[j] > closes[j - 1]:
+                if closes[j] > closes[j - 1]:
                     up_count += 1
         if total > 0:
             momentum_bars[i] = up_count / total
-        else:
-            momentum_bars[i] = 0.5
+
+    # ── ATR(14) normiert durch Close ──────────────────────────────────────────
+    atr14     = _atr_series(highs, lows, closes, period=14)
+    atr_14_norm = np.where(
+        (closes > 0) & ~np.isnan(atr14),
+        atr14 / closes,
+        0.0,
+    )
+
+
 
     # ── Zusammenfuehren ───────────────────────────────────────────────────────
-    df["ret_1bar"]          = ret_1bar
-    df["ret_4bar"]          = ret_4bar
-    df["ret_26bar"]         = ret_26bar
-    df["rsi_14_intraday"]   = rsi_14_intraday
-    df["bb_pos_intraday"]   = bb_pos_intraday
-    df["vwap_dev_intraday"] = vwap_dev_intraday
-    df["vol_spike"]         = vol_spike
-    df["time_in_session"]   = time_in_session
-    df["session_return"]    = session_return
-    df["momentum_bars"]     = momentum_bars
+    df["ret_1bar"]               = ret_1bar
+    df["ret_4bar"]               = ret_4bar
+    df["ret_12bar"]              = ret_12bar
+    df["ret_26bar"]              = ret_26bar
+    df["rsi_7_intraday"]         = rsi_7_intraday
+    df["rsi_14_intraday"]        = rsi_14_intraday
+    df["bb_pos_intraday"]        = bb_pos_intraday
+    df["bb_width_intraday"]      = bb_width_intraday
+    df["vwap_dev_intraday"]      = vwap_dev_intraday
+    df["vol_spike"]              = vol_spike
+    df["vol_zscore_20"]          = vol_zscore_20
+    df["time_in_session"]        = time_in_session
+    df["session_return"]         = session_return
+    df["gap_pct_intraday"]       = gap_pct_intraday
+    df["price_vs_session_high"]  = price_vs_session_high
+    df["price_vs_session_low"]   = price_vs_session_low
+    df["hl_ratio"]               = hl_ratio
+    df["body_ratio"]             = body_ratio
+    df["close_vs_open"]          = close_vs_open
+    df["upper_shadow"]           = upper_shadow
+    df["lower_shadow"]           = lower_shadow
+    df["ema_9_26_ratio"]         = ema_9_26_ratio
+    df["momentum_bars"]          = momentum_bars
+    df["atr_14_norm"]            = atr_14_norm
 
     return df
 
@@ -378,16 +530,22 @@ def compute_intraday_targets(
     bar_minutes: int = 15,
 ) -> pd.DataFrame:
     """
-    Berechnet Zukunfts-Targets (nur fuer Training, kein Lookahead im Feature-Bereich).
+    ATR-normierte Targets (Basisrate ~25-30%).
+    LightGBM nutzt is_unbalance=True, sodass Predictions trotzdem um 0.5 zentriert
+    bleiben und der Threshold 0.55 die top ~20% Signale selektiert.
 
-    Horizonte bei 15min: 4 Bars=1h, 26 Bars=1d, 78 Bars=3d
-    Horizonte bei 5min:  12 Bars=1h, 78 Bars=1d, 234 Bars=3d
+    Schwellen:
+      4-Bar  (1h):   0.5 * ATR14, begrenzt auf [0.10%, 0.40%] + TC 0.10%
+      26-Bar (1Tag): 1.0 * ATR14, begrenzt auf [0.30%, 1.50%] + TC 0.10%
+
+    Vorteil: Fokus auf "statistisch signifikante" Moves -> hoehere AUC (~0.65)
+    vs. reine Richtungs-Labels (AUC ~0.52).
 
     Args:
-        df: DataFrame mit 'close' Spalte
+        df: DataFrame mit 'close' und optionalem 'atr_14_norm'
 
     Returns:
-        df mit 6 zusaetzlichen Target-Spalten
+        df mit 4 zusaetzlichen Target-Spalten
     """
     df = df.copy()
     closes = df["close"].values.astype(float)
@@ -396,49 +554,55 @@ def compute_intraday_targets(
     if bar_minutes == 15:
         h4  = 4
         h26 = 26
-        h78 = 78
     else:  # 5min
         h4  = 12
         h26 = 78
-        h78 = 234
 
-    cost_4  = 0.0015  # 0.15% fuer kurze Horizonte
-    cost_26 = 0.0030  # 0.30% fuer mittlere Horizonte
-    cost_78 = 0.0050  # 0.50% fuer lange Horizonte
+    # ATR(14) als Volatilitaets-Basis
+    if "atr_14_norm" in df.columns:
+        atr_norm = df["atr_14_norm"].values.astype(float)
+    else:
+        highs = df["high"].values.astype(float) if "high" in df.columns else closes
+        lows  = df["low"].values.astype(float)  if "low"  in df.columns else closes
+        atr14 = _atr_series(highs, lows, closes, period=14)
+        atr_norm = np.where(closes > 0, atr14 / closes, 0.002)
+        atr_norm = np.where(np.isnan(atr_norm), 0.002, atr_norm)
 
-    # Long-Targets: Preis steigt um Schwelle
-    target_4bar  = np.full(n, np.nan)
-    target_26bar = np.full(n, np.nan)
-    target_78bar = np.full(n, np.nan)
+    # Transaktionskosten: 0.10% pro Trade (0.05% * 2 Seiten)
+    tc = 0.0010
 
-    # Short-Targets: Preis faellt um Schwelle
+    # Long-/Short-Targets
+    target_4bar        = np.full(n, np.nan)
+    target_26bar       = np.full(n, np.nan)
     short_target_4bar  = np.full(n, np.nan)
     short_target_26bar = np.full(n, np.nan)
-    short_target_78bar = np.full(n, np.nan)
 
     for i in range(n):
         c0 = closes[i]
         if c0 == 0:
             continue
+
+        atr_i = float(atr_norm[i]) if not np.isnan(atr_norm[i]) else 0.002
+
+        thresh_4  = float(np.clip(0.5 * atr_i, 0.0010, 0.0040)) + tc
+        thresh_26 = float(np.clip(1.0 * atr_i, 0.0030, 0.0150)) + tc
+
         if i + h4 < n:
-            c_fwd = closes[i + h4]
-            target_4bar[i]       = float(c_fwd > c0 * (1.0 + cost_4))
-            short_target_4bar[i] = float(c_fwd < c0 * (1.0 - cost_4))
+            c_fwd   = closes[i + h4]
+            fwd_ret = (c_fwd - c0) / c0
+            target_4bar[i]       = float(fwd_ret >  thresh_4)
+            short_target_4bar[i] = float(fwd_ret < -thresh_4)
+
         if i + h26 < n:
-            c_fwd = closes[i + h26]
-            target_26bar[i]       = float(c_fwd > c0 * (1.0 + cost_26))
-            short_target_26bar[i] = float(c_fwd < c0 * (1.0 - cost_26))
-        if i + h78 < n:
-            c_fwd = closes[i + h78]
-            target_78bar[i]       = float(c_fwd > c0 * (1.0 + cost_78))
-            short_target_78bar[i] = float(c_fwd < c0 * (1.0 - cost_78))
+            c_fwd   = closes[i + h26]
+            fwd_ret = (c_fwd - c0) / c0
+            target_26bar[i]       = float(fwd_ret >  thresh_26)
+            short_target_26bar[i] = float(fwd_ret < -thresh_26)
 
     df["target_4bar"]        = target_4bar
     df["target_26bar"]       = target_26bar
-    df["target_78bar"]       = target_78bar
     df["short_target_4bar"]  = short_target_4bar
     df["short_target_26bar"] = short_target_26bar
-    df["short_target_78bar"] = short_target_78bar
 
     return df
 
@@ -608,10 +772,11 @@ def apply_trailing_stop(
     if side == "long":
         ret = (current_price - entry_price) / entry_price
 
-        # Stop-Anpassung
-        if ret >= 0.05:
+        # Stop-Anpassung: Trigger bei 3.0x und 1.8x dem Stop-Loss-Niveau
+        # (proportional skaliert mit STOP_LOSS_PCT, war fix 5%/3%)
+        if ret >= STOP_LOSS_PCT * 1.7:        # ~3.0% Gewinn -> aggressiv trailern
             new_stop = entry_price * (1.0 + TRAILING_STEP_2)
-        elif ret >= 0.03:
+        elif ret >= STOP_LOSS_PCT * 1.0:      # ~1.8% Gewinn -> Step-1 Trail
             new_stop = entry_price * (1.0 + TRAILING_STEP_1)
         elif ret >= BREAKEVEN_TRIGGER:
             new_stop = entry_price  # Break-Even
@@ -628,9 +793,9 @@ def apply_trailing_stop(
     else:  # short
         ret = (entry_price - current_price) / entry_price
 
-        if ret >= 0.05:
+        if ret >= STOP_LOSS_PCT * 1.7:
             new_stop = entry_price * (1.0 - TRAILING_STEP_2)
-        elif ret >= 0.03:
+        elif ret >= STOP_LOSS_PCT * 1.0:
             new_stop = entry_price * (1.0 - TRAILING_STEP_1)
         elif ret >= BREAKEVEN_TRIGGER:
             new_stop = entry_price  # Break-Even
@@ -644,36 +809,42 @@ def apply_trailing_stop(
         return new_stop, close_now
 
 
+def is_us_trading_session(ts: pd.Timestamp) -> bool:
+    """
+    Gibt True zurueck wenn der Bar innerhalb der US-Hauptboersenzeit liegt.
+    Basiert auf UTC-Zeitstempeln:
+      US-Markt Open:  14:30 UTC (9:30 AM ET)
+      US-Markt Close: 21:00 UTC (4:00 PM ET)
+
+    Exkludiert bewusst die letzten 30 Minuten vor dem Session-Close (20:30-21:00 UTC),
+    weil `is_near_session_close` ab 20:30 UTC alle Positionen schliesst.
+    Signale in diesem Fenster wuerden sofort geschlossen → Zero-Duration-Trade-Bug.
+
+    Erlaubtes Fenster: 14:00-20:30 UTC (Signalerzeugung) = 840-1230 min.
+    Closing-Buffer: 20:30-21:00 UTC wird gefiltert.
+    """
+    total_min = ts.hour * 60 + ts.minute
+    # 14:00 UTC = 840 min, 20:30 UTC = 1230 min (= is_near_session_close Grenze)
+    return 840 <= total_min < 1230
+
+
 def is_near_session_close(
     ts:          pd.Timestamp,
     bar_minutes: int = 15,
 ) -> bool:
     """
-    Prueft ob der aktuelle Bar nahe am Marktschluss liegt.
+    Prueft ob der aktuelle Bar nahe am US-Marktschluss liegt (UTC-basiert).
     Aktien-Positionen werden 30min vor Close geschlossen.
     Crypto: Kein Overnight-Schutz.
 
-    Args:
-        ts: Bar-Zeitstempel (tz-naive, US Eastern Zeit oder UTC-nahe)
+    US Markt-Close: 21:00 UTC (16:00 ET)
+    Buffer: 30min vor Close = ab 20:30 UTC (= 1230 Minuten)
+    Zusaetzlich: Bars komplett ausserhalb der Session (< 14:00 UTC oder >= 21:00 UTC)
+                 werden ebenfalls als "nahe Session-Ende" behandelt.
     """
-    close_buffer = (
-        OVERNIGHT_CLOSE_BUFFER_15MIN if bar_minutes == 15
-        else OVERNIGHT_CLOSE_BUFFER_5MIN
-    )
-    # Session-Ende: 16:00 US Eastern ~ 20:00 UTC
-    # Da Bars tz-naive sind, schauen wir auf Minute der Stunde
-    # Vereinfacht: letzten close_buffer Bars eines Tages identifizieren
-    hour   = ts.hour
-    minute = ts.minute
-
-    # US Eastern Zeit (ungefaehre Heuristik fuer UTC-nahe Bars)
-    # 15:30 Eastern = 19:30 UTC -> letzten 30min sind >= 15:30 Eastern
-    # Wir pruefen: Stunde >= 15 und Minute >= 30 (wenn bar_minutes=15: 15:30-16:00)
-    if hour >= 15 and minute >= 30:
-        return True
-    if hour >= 16:
-        return True
-    return False
+    total_min = ts.hour * 60 + ts.minute
+    # < 14:00 UTC = Pre-Market, >= 20:30 UTC = nahe Schluss oder After-Hours
+    return total_min < 840 or total_min >= 1230
 
 
 # ── Hauptklasse: IntradayWalkForwardModel ─────────────────────────────────────
@@ -682,9 +853,9 @@ class IntradayWalkForwardModel:
     """
     Walk-Forward LightGBM Ensemble fuer Intraday-Signal-Generierung.
 
-    Features: 60 (50 Daily + 10 Intraday)
-    Modelle:  6 Classifier (Long 4bar/26bar/78bar + Short 4bar/26bar/78bar)
-    Signal:   2-von-3 Ensemble-Voting
+    Features: bis zu 75 (50 Daily optional + 25 Intraday)
+    Modelle:  4 Classifier (Long 4bar/26bar + Short 4bar/26bar)
+    Signal:   2-von-2 Ensemble-Voting (beide Horizonte muessen zustimmen)
 
     Verwendung:
         model = IntradayWalkForwardModel()
@@ -707,7 +878,7 @@ class IntradayWalkForwardModel:
         self.verbose         = verbose
 
         # Long-Modelle: {(horizon_key, fold_idx): LGBMClassifier}
-        # horizon_key: "4bar", "26bar", "78bar"
+        # horizon_key: "4bar", "26bar"
         self.long_models:  Dict[Tuple[str, int], object] = {}
         # Short-Modelle: {(horizon_key, fold_idx): LGBMClassifier}
         self.short_models: Dict[Tuple[str, int], object] = {}
@@ -727,18 +898,12 @@ class IntradayWalkForwardModel:
         self._is_fitted = False
 
         # Target-Konfiguration: key -> (target_col, short_target_col)
-        if bar_minutes == 15:
-            self._horizons = [
-                ("4bar",  "target_4bar",  "short_target_4bar"),
-                ("26bar", "target_26bar", "short_target_26bar"),
-                ("78bar", "target_78bar", "short_target_78bar"),
-            ]
-        else:  # 5min
-            self._horizons = [
-                ("4bar",  "target_4bar",  "short_target_4bar"),
-                ("26bar", "target_26bar", "short_target_26bar"),
-                ("78bar", "target_78bar", "short_target_78bar"),
-            ]
+        # Nur 2 Horizonte: 4bar (1h) und 26bar (1 Handelstag)
+        # 78bar (3 Tage) wurde entfernt -- zu lang fuer echten Intraday-Ansatz
+        self._horizons = [
+            ("4bar",  "target_4bar",  "short_target_4bar"),
+            ("26bar", "target_26bar", "short_target_26bar"),
+        ]
 
     # ── Haupt-API ──────────────────────────────────────────────────────────────
 
@@ -793,6 +958,16 @@ class IntradayWalkForwardModel:
 
         all_predictions: List[pd.DataFrame] = []
         fold_fi_raw: Dict[str, float] = {}
+
+        # Cross-Fold Feedback: RL-Prinzip — lerne kumulativ aus allen Test-Folds.
+        # Kumulativ (alle bisherigen Folds gleich gewichtet) statt nur 1 Fold zurueck:
+        # GOOGL zeigt in Fold 1 schlechte WR → wird ab Fold 2 gesperrt.
+        # Kein permanenter Ausschluss — wenn Ticker sich erholen (5 neue Gewinne),
+        # steigt die kumulierte WR wieder ueber den Block-Threshold.
+        recent_test_wr: Dict[str, float] = {}       # {symbol: kum_wr_aller_bisherigen_folds}
+        _cum_wins:  Dict[str, int] = {}             # kumulative Wins
+        _cum_total: Dict[str, int] = {}             # kumulative Trades
+        CROSS_FOLD_BLOCK_WR = 0.45                  # Block wenn kumulative WR < 45%
 
         for fold_idx in range(n_folds):
             train_months = all_months[fold_idx: fold_idx + n_net_train]
@@ -998,36 +1173,71 @@ class IntradayWalkForwardModel:
 
             # ── Threshold-Optimierung auf Val-Set ─────────────────────────────
             # Long-Threshold: Val-Set Ensemble-Score vs. 26bar-Target
-            long_ens_val = np.mean(
-                [long_val_probs.get(h, np.full(n_va, 0.5)) for h, _, _ in self._horizons],
-                axis=0,
+            # Gewichtetes Ensemble auf Val-Set (4bar=70%, 26bar=30%)
+            _w_thr = {"4bar": 0.70, "26bar": 0.30}
+            long_ens_val  = sum(
+                _w_thr.get(h, 0.5) * long_val_probs.get(h, np.full(n_va, 0.5))
+                for h, _, _ in self._horizons
             )
-            y_26bar_val = df.loc[val_mask, "target_26bar"].values if "target_26bar" in df.columns else np.full(n_va, np.nan)
-            valid_y26   = ~np.isnan(y_26bar_val)
-            if valid_y26.sum() >= 20:
+            short_ens_val = sum(
+                _w_thr.get(h, 0.5) * short_val_probs.get(h, np.full(n_va, 0.5))
+                for h, _, _ in self._horizons
+            )
+
+            # Threshold-Optimierung auf 4bar-Target (starkerer Classifier)
+            y_4bar_val  = df.loc[val_mask, "target_4bar"].values  if "target_4bar"  in df.columns else np.full(n_va, np.nan)
+            valid_y4    = ~np.isnan(y_4bar_val)
+            if valid_y4.sum() >= 20:
                 long_thr = self._optimize_threshold(
-                    y_26bar_val[valid_y26].astype(int),
-                    long_ens_val[valid_y26],
+                    y_4bar_val[valid_y4].astype(int),
+                    long_ens_val[valid_y4],
                 )
             else:
                 long_thr = THRESHOLD_FLOOR
 
-            # Short-Threshold analog
-            short_ens_val = np.mean(
-                [short_val_probs.get(h, np.full(n_va, 0.5)) for h, _, _ in self._horizons],
-                axis=0,
-            )
-            y_s26_val = df.loc[val_mask, "short_target_26bar"].values if "short_target_26bar" in df.columns else np.full(n_va, np.nan)
-            valid_ys26 = ~np.isnan(y_s26_val)
-            if valid_ys26.sum() >= 20:
+            y_s4_val  = df.loc[val_mask, "short_target_4bar"].values if "short_target_4bar" in df.columns else np.full(n_va, np.nan)
+            valid_ys4 = ~np.isnan(y_s4_val)
+            if valid_ys4.sum() >= 20:
                 short_thr = self._optimize_threshold(
-                    y_s26_val[valid_ys26].astype(int),
-                    short_ens_val[valid_ys26],
+                    y_s4_val[valid_ys4].astype(int),
+                    short_ens_val[valid_ys4],
                 )
             else:
                 short_thr = THRESHOLD_FLOOR
 
             self.optimal_thresholds[fold_idx] = {"long": long_thr, "short": short_thr}
+
+            # ── Per-Ticker Val-Set Precision Filter ───────────────────────────
+            # Berechnet fuer jeden Ticker die Precision (WR) auf dem Val-Set.
+            # Ticker mit < MIN_TICKER_PRECISION werden im Test-Set komplett
+            # neutralisiert -- verhindert, dass INTC/GOOGL-Typ-Ticker das gesamte
+            # Portfolio mit 30-38% WR destabilisieren.
+            # Val-Precision wird am echten Trading-Threshold (long_thr) gemessen.
+            # 0.55 = deutlich ueber Break-Even — stellt sicher, dass nur Ticker traden,
+            # die auf dem Val-Set klar demonstriert haben dass sie profitabel sind.
+            # Kein permanenter Ausschluss (EXCLUDED_TICKERS = set()), aber per-Fold-Gate:
+            # Cross-Fold-Feedback uebernimmt die Qualitaetskontrolle.
+            # Val-Filter nur als letztes Gate fuer klar ungeeignete Tickers (< 45%).
+            MIN_TICKER_PRECISION = 0.45
+            filter_thr = long_thr
+
+            val_symbols_arr = df.loc[val_mask, "symbol"].values
+            per_ticker_val_prec: Dict[str, float] = {}
+            if valid_y4.sum() >= 10:
+                for t_sym in np.unique(val_symbols_arr):
+                    t_m = val_symbols_arr == t_sym
+                    t_ens = long_ens_val[t_m]
+                    t_y   = y_4bar_val[t_m]
+                    t_valid = ~np.isnan(t_y)
+                    if t_valid.sum() < 5:
+                        per_ticker_val_prec[t_sym] = 0.50   # Nicht genug Val-Daten: neutral
+                        continue
+                    t_sigs = t_ens[t_valid] >= filter_thr
+                    if t_sigs.sum() < 5:
+                        # Zu wenig Signale bei aktuellem Threshold -> neutral
+                        per_ticker_val_prec[t_sym] = 0.50
+                        continue
+                    per_ticker_val_prec[t_sym] = float(t_y[t_valid][t_sigs].mean())
 
             # ── Ensemble-Signal berechnen (2-von-3 Voting) ────────────────────
             long_probs_test  = [
@@ -1039,28 +1249,93 @@ class IntradayWalkForwardModel:
                 for h, _, _ in self._horizons
             ]
 
-            long_votes_arr  = np.sum(
-                [p > long_thr  for p in long_probs_test],  axis=0
-            )
-            short_votes_arr = np.sum(
-                [p > short_thr for p in short_probs_test], axis=0
-            )
+            # ── Gewichtetes Ensemble: 4bar (70%) + 26bar (30%) ────────────────
+            # Begruendung: 4bar hat konsistent hoehere AUC (~0.67) als 26bar (~0.57).
+            # Striktes 2-von-2 Voting wuerde durch den schwachen 26bar-Classifier
+            # fast alle validen 4bar-Signale herausfiltern.
+            # => Wahrscheinlichkeits-Durchschnitt mit AUC-proportionalen Gewichten.
+            _w = {"4bar": 0.70, "26bar": 0.30}
 
-            # Signal: 2-von-3 Mehrheit
+            long_ens  = np.zeros(n_te)
+            short_ens = np.zeros(n_te)
+            for h, _, _ in self._horizons:
+                w = _w.get(h, 0.5)
+                lp = fold_preds.get(f"prob_{h}",       np.full(n_te, 0.5))
+                sp = fold_preds.get(f"short_prob_{h}", np.full(n_te, 0.5))
+                long_ens  += w * lp
+                short_ens += w * sp
+
+            long_votes_arr  = (long_ens  > long_thr ).astype(int)
+            short_votes_arr = (short_ens > short_thr).astype(int)
+
             signals    = np.where(
-                long_votes_arr >= 2, "LONG",
-                np.where(short_votes_arr >= 2, "SHORT", "NEUTRAL"),
+                long_ens > long_thr,
+                np.where(long_ens >= short_ens, "LONG", "SHORT"),
+                np.where(short_ens > short_thr, "SHORT", "NEUTRAL"),
             )
 
-            # Confidence: Durchschnitt der zustimmenden Modelle
-            confidence = np.zeros(n_te)
-            for i in range(n_te):
-                if signals[i] == "LONG":
-                    votes = [p[i] for p in long_probs_test if p[i] > long_thr]
-                    confidence[i] = np.mean(votes) if votes else 0.0
-                elif signals[i] == "SHORT":
-                    votes = [p[i] for p in short_probs_test if p[i] > short_thr]
-                    confidence[i] = np.mean(votes) if votes else 0.0
+            # Crypto-spezifischer Threshold-Filter:
+            # Session-Features (time_in_session, gap_pct_intraday, price_vs_session_high)
+            # sind fuer 24/7-Crypto bedeutungslos -> niedrigere Signalqualitaet.
+            # THRESHOLD_FLOOR_CRYPTO (0.65) filtert die schwachen Crypto-Signale raus.
+            symbols_te = fold_preds["symbol"]   # frühzeitig definieren (wird unten nochmal referenziert)
+            crypto_mask = np.array([
+                any(str(s).endswith(suf) for suf in _CRYPTO_SYMBOLS_SUFFIXES)
+                for s in symbols_te
+            ])
+            if crypto_mask.any():
+                crypto_long_below  = crypto_mask & (signals == "LONG")  & (long_ens  < THRESHOLD_FLOOR_CRYPTO)
+                crypto_short_below = crypto_mask & (signals == "SHORT") & (short_ens < THRESHOLD_FLOOR_CRYPTO)
+                signals = signals.copy()
+                signals[crypto_long_below | crypto_short_below] = "NEUTRAL"
+
+            # Hard-Exclude: strukturelle Verlierer werden nie getraded
+            if EXCLUDED_TICKERS:
+                excl_mask = np.array([str(s) in EXCLUDED_TICKERS for s in symbols_te])
+                if excl_mask.any():
+                    signals = signals.copy()
+                    signals[excl_mask] = "NEUTRAL"
+
+            # Per-Ticker Val-Precision Filter
+            # Ticker mit schlechter Val-Set Precision werden nicht getraded.
+            if per_ticker_val_prec:
+                low_prec_mask = np.array([
+                    per_ticker_val_prec.get(str(s), 0.5) < MIN_TICKER_PRECISION
+                    for s in symbols_te
+                ])
+                if low_prec_mask.any():
+                    signals = signals if isinstance(signals, np.ndarray) else np.array(signals)
+                    signals = signals.copy()
+                    signals[low_prec_mask] = "NEUTRAL"
+                    if self.verbose:
+                        suppressed = {
+                            str(s): round(per_ticker_val_prec.get(str(s), 0), 3)
+                            for s in np.unique(symbols_te[low_prec_mask])
+                        }
+                        _safe_print(f"    Ticker suppressed (low val prec): {suppressed}")
+
+            # Cross-Fold Feedback: Ticker sperren die im letzten Test-Fold < 40% WR hatten.
+            # Setzt RL-Prinzip um: nicht welche Ticker, sondern wann nicht traden.
+            if recent_test_wr:
+                rolling_block = np.array([
+                    recent_test_wr.get(str(s), 1.0) < CROSS_FOLD_BLOCK_WR
+                    for s in symbols_te
+                ])
+                if rolling_block.any():
+                    signals = signals.copy()
+                    signals[rolling_block] = "NEUTRAL"
+                    if self.verbose:
+                        blocked = {
+                            str(s): round(recent_test_wr[s], 3)
+                            for s in np.unique(symbols_te[rolling_block])
+                            if str(s) in recent_test_wr
+                        }
+                        _safe_print(f"    Cross-Fold Block (prev WR < {CROSS_FOLD_BLOCK_WR:.0%}): {blocked}")
+
+            confidence = np.where(
+                signals == "LONG",  long_ens,
+                np.where(signals == "SHORT", short_ens, 0.0),
+            )
 
             # Regime aus Daily-Features (regime_bull_prob etc.)
             regime_labels = _extract_dominant_regime(df.loc[test_mask])
@@ -1089,6 +1364,39 @@ class IntradayWalkForwardModel:
             fold_preds["fold_idx"]        = np.full(n_te, fold_idx, dtype=int)
 
             all_predictions.append(pd.DataFrame(fold_preds))
+
+            # Cross-Fold Feedback aktualisieren: WR aus diesem Test-Fold fuer den naechsten.
+            # LONG-Treffer: target_4bar == 1 (Preis stieg um Ziel in 4 Bars).
+            # SHORT-Treffer: short_target_4bar == 1 (Preis fiel um Ziel in 4 Bars).
+            sigs_arr = np.array(fold_preds["signal"])
+            syms_arr = np.array(fold_preds["symbol"])
+            y4_long  = df.loc[test_mask, "target_4bar"].values        if "target_4bar"        in df.columns else None
+            y4_short = df.loc[test_mask, "short_target_4bar"].values  if "short_target_4bar"  in df.columns else None
+            for sym_u in np.unique(syms_arr):
+                m = syms_arr == sym_u
+                long_m  = m & (sigs_arr == "LONG")
+                short_m = m & (sigs_arr == "SHORT")
+                wins = total = 0
+                if y4_long  is not None and long_m.any():
+                    y_sub = y4_long[long_m];  valid = ~np.isnan(y_sub)
+                    wins  += int(y_sub[valid].sum()); total += int(valid.sum())
+                    if self.verbose and str(sym_u) in ("GOOGL", "META"):
+                        _safe_print(f"    [DBG] {sym_u} LONG signals={long_m.sum()} valid_targets={valid.sum()} wins={int(y_sub[valid].sum())}")
+                if y4_short is not None and short_m.any():
+                    y_sub = y4_short[short_m]; valid = ~np.isnan(y_sub)
+                    wins  += int(y_sub[valid].sum()); total += int(valid.sum())
+                    if self.verbose and str(sym_u) in ("GOOGL", "META"):
+                        _safe_print(f"    [DBG] {sym_u} SHORT signals={short_m.sum()} valid_targets={valid.sum()} wins={int(y_sub[valid].sum())}")
+                if total > 0:
+                    sym_key = str(sym_u)
+                    _cum_wins[sym_key]  = _cum_wins.get(sym_key, 0)  + wins
+                    _cum_total[sym_key] = _cum_total.get(sym_key, 0) + total
+            # Kumulierte WR über alle bisherigen Test-Folds (mindestens 3 Trades)
+            recent_test_wr = {
+                sym: _cum_wins[sym] / _cum_total[sym]
+                for sym in _cum_total
+                if _cum_total[sym] >= 3
+            }
 
             if self.verbose:
                 auc_items = sorted(horizon_val_aucs.items())
@@ -1180,18 +1488,33 @@ class IntradayWalkForwardModel:
                 float(model.predict_proba(X)[0, 1]) if model is not None else 0.5
             )
 
-        # Voting
-        long_votes  = sum(1 for p in long_probs.values()  if p > long_thr)
-        short_votes = sum(1 for p in short_probs.values() if p > short_thr)
+        # Gewichtetes Ensemble (gleiche Logik wie fit_predict)
+        _w = {"4bar": 0.70, "26bar": 0.30}
+        long_ens  = sum(_w.get(h, 0.5) * p for h, p in long_probs.items())
+        short_ens = sum(_w.get(h, 0.5) * p for h, p in short_probs.items())
 
-        if long_votes >= 2:
+        long_votes  = int(long_ens  > long_thr)
+        short_votes = int(short_ens > short_thr)
+
+        # Symbol fuer Asset-Klassen-Erkennung (muss vor Crypto-Check stehen)
+        sym_for_sizing = str(features.get("symbol", "")) if hasattr(features, "get") else ""
+
+        # Hard-Exclude: strukturelle Verlierer nie traden
+        if sym_for_sizing in EXCLUDED_TICKERS:
+            return {"signal": "NEUTRAL", "confidence": 0.0, "long_prob": float(long_ens),
+                    "short_prob": float(short_ens), "excluded": True}
+
+        # Effektiver Threshold: Crypto braucht hoehere Konfidenz
+        is_crypto_sym = any(sym_for_sizing.endswith(s) for s in _CRYPTO_SYMBOLS_SUFFIXES)
+        effective_long_thr  = max(long_thr,  THRESHOLD_FLOOR_CRYPTO) if is_crypto_sym else long_thr
+        effective_short_thr = max(short_thr, THRESHOLD_FLOOR_CRYPTO) if is_crypto_sym else short_thr
+
+        if long_ens > effective_long_thr and long_ens >= short_ens:
             signal     = "LONG"
-            conf_votes = [p for p in long_probs.values() if p > long_thr]
-            confidence = float(np.mean(conf_votes)) if conf_votes else 0.0
-        elif short_votes >= 2:
+            confidence = float(long_ens)
+        elif short_ens > effective_short_thr:
             signal     = "SHORT"
-            conf_votes = [p for p in short_probs.values() if p > short_thr]
-            confidence = float(np.mean(conf_votes)) if conf_votes else 0.0
+            confidence = float(short_ens)
         else:
             signal     = "NEUTRAL"
             confidence = 0.0
@@ -1203,7 +1526,6 @@ class IntradayWalkForwardModel:
             rname = key.replace("regime_", "").replace("_prob", "")
             regime_probs[rname] = float(features.get(key, 0.25))
 
-        sym_for_sizing = str(features.get("symbol", "")) if hasattr(features, "get") else ""
         pos_size = compute_position_size(signal, confidence, regime_probs, symbol=sym_for_sizing)
         regime   = max(regime_probs, key=regime_probs.get)
 
@@ -1227,23 +1549,27 @@ class IntradayWalkForwardModel:
     @staticmethod
     def _optimize_threshold(y_true: np.ndarray, scores: np.ndarray) -> float:
         """
-        Scannt Thresholds 0.52 bis 0.80, waehlt den mit maximalem Profit Factor.
+        Scannt Thresholds 0.54 bis 0.80, waehlt den mit maximaler Precision (Win Rate).
+        Mindestens 8 Signale erforderlich (Robustheit auf kleinen Val-Sets).
+
+        Precision = Wins / Signals ~ Win Rate des Classifiers.
+        Direktes Optimierungsziel: WR > 40%.
+
         Floor: THRESHOLD_FLOOR, Ceiling: THRESHOLD_CEILING.
         """
-        best_thresh = THRESHOLD_FLOOR
-        best_pf     = 0.0
+        best_thresh    = THRESHOLD_FLOOR
+        best_precision = 0.0
 
-        for t in np.arange(0.52, 0.82, 0.02):
+        for t in np.arange(0.54, 0.82, 0.02):
             mask  = scores >= t
             n_sig = int(mask.sum())
-            if n_sig < 10:
+            if n_sig < 12:   # Mindestens 12 Signale: sichert >= 10 Trades/Monat
                 break
-            wins   = int(y_true[mask].sum())
-            losses = n_sig - wins
-            pf     = wins / max(losses, 1)
-            if pf > best_pf:
-                best_pf     = pf
-                best_thresh = t
+            wins      = int(y_true[mask].sum())
+            precision = wins / n_sig
+            if precision > best_precision:
+                best_precision = precision
+                best_thresh    = t
 
         return float(np.clip(best_thresh, THRESHOLD_FLOOR, THRESHOLD_CEILING))
 
@@ -1473,6 +1799,24 @@ def load_and_prepare_data(
         intraday_df = intraday_df.sort_index()
         intraday_df.index.name = "timestamp"
 
+        # Session-Filter: Aktien nur waehrend US-Trading-Hours (14:00-21:30 UTC)
+        # Crypto (endet auf -USD) handelt 24/7, kein Filter
+        is_crypto_ticker = any(ticker.endswith(s) for s in _CRYPTO_SYMBOLS_SUFFIXES)
+        if not is_crypto_ticker:
+            n_before = len(intraday_df)
+            session_mask = intraday_df.index.map(is_us_trading_session)
+            intraday_df  = intraday_df[session_mask]
+            n_after = len(intraday_df)
+            if n_before != n_after:
+                _safe_print(
+                    f"    Session-Filter: {n_before} → {n_after} Bars "
+                    f"(entfernt: {n_before - n_after} After/Pre-Market Bars)"
+                )
+
+        if intraday_df.empty:
+            _safe_print(f"    WARN: Nach Session-Filter keine Bars mehr fuer {ticker}")
+            continue
+
         _safe_print(f"    Intraday: {len(intraday_df)} Bars")
 
         # ── 2. Intraday-Features berechnen ────────────────────────────────
@@ -1495,18 +1839,23 @@ def load_and_prepare_data(
         # ── 5. Daily-Features per Forward-Fill an Intraday-Bars anhaengen ─
         if daily_feats is not None and not daily_feats.empty:
             # Merge ueber normalisiertes Datum: jeder Intraday-Bar bekommt die
-            # Daily-Features des GLEICHEN Tages (kein Lookahead, da Daily-Features
-            # am Ende des Handelstages berechnet werden und Forward-Fill das Vortagsniveau
-            # fuer alle Bars des naechsten Tages nutzt).
-            # Strategie: temporaerer unique-Date-Index fuer reindex, dann per map einfuegen.
+            # Daily-Features des VORTAGES (nicht des gleichen Tages).
+            #
+            # WICHTIG: Historical daily_feats enthaelt den same-day-Close (z.B.
+            # ret_1d = close_Apr14 / close_Apr13 - 1 fuer Apr14-Bars). In Live-Inference
+            # ist nur der Morning-Cache verfuegbar, der beim Start geladen wird und
+            # den Vortages-Close enthaelt. Ohne BDay(1)-Shift wuerde Training mit
+            # Lookahead-Daten arbeiten (ret_1d, vwap_dev enthalten zukuenftige Close-Werte),
+            # was zu 0.14-0.36 Inference-Scores statt der trainierten 0.55-0.70 fuehrt.
             date_col = pd.to_datetime(intraday_df["date"].values).normalize()
-            unique_dates = pd.DatetimeIndex(sorted(daily_feats.index.unique()))
+            # 1 Handelstag zurueck: Training sieht nur Vortagsdaten (identisch zu Live)
+            prior_date_col = date_col - pd.tseries.offsets.BDay(1)
             # Sicherstellen dass daily_feats nach Datum sortiert ist
             daily_sorted = daily_feats.sort_index()
             for col in daily_feats.columns:
-                # asof-Lookup: naechster verfuegbarer Wert <= Intraday-Bar-Datum
+                # asof-Lookup: letzter verfuegbarer Tag <= (Intraday-Datum - 1 BD)
                 vals = daily_sorted[col].reindex(
-                    date_col, method="ffill"
+                    prior_date_col, method="ffill"
                 ).values
                 intraday_df[col] = vals
         else:
@@ -1618,8 +1967,22 @@ def run_backtest(
             )
             pos["stop"] = new_stop
 
+            # Profit-Target pruefen (asymmetrisches R:R)
+            profit_target = pos.get("profit_target", None)
+            if profit_target is not None:
+                if pos["side"] == "long"  and pos_price >= profit_target:
+                    should_close = True
+                elif pos["side"] == "short" and pos_price <= profit_target:
+                    should_close = True
+
             # Overnight-Schutz: Aktien 30min vor Close schliessen
             if not sym.endswith("-USD") and is_near_session_close(ts, bar_minutes):
+                should_close = True
+
+            # Maximale Haltedauer: verhindert multi-Tag Crypto-Positionen
+            # und Trades die den 4-Bar-Horizont weit ueberschreiten.
+            hold_min = (ts - pd.to_datetime(pos["entry_ts"])).total_seconds() / 60
+            if hold_min >= MAX_HOLD_MINUTES:
                 should_close = True
 
             if should_close:
@@ -1685,10 +2048,19 @@ def run_backtest(
                     if signal == "LONG"
                     else close_price * (1.0 + STOP_LOSS_PCT)
                 )
+                # Profit-Target: PROFIT_TARGET_MULTIPLIER * Stop ueber Entry
+                # 0 = deaktiviert (None → kein Target-Check)
+                target_pct = STOP_LOSS_PCT * PROFIT_TARGET_MULTIPLIER
+                profit_target_init = (
+                    None if PROFIT_TARGET_MULTIPLIER == 0
+                    else close_price * (1.0 + target_pct) if signal == "LONG"
+                    else close_price * (1.0 - target_pct)
+                )
                 open_positions[symbol] = {
                     "side":          "long" if signal == "LONG" else "short",
                     "entry":         close_price,
                     "stop":          stop_init,
+                    "profit_target": profit_target_init,
                     "size_cash":     size_cash,
                     "entry_ts":      ts,
                     "duration_bars": 0,
@@ -1737,11 +2109,15 @@ def run_backtest(
         index=pd.to_datetime([e["timestamp"] for e in equity_curve]),
     )
 
-    # Annualisierter Sharpe (Intraday: ~252 * bars_per_day Perioden)
-    eq_returns = eq_series.pct_change().dropna()
-    bars_per_year = 252 * (BARS_PER_DAY_15MIN if bar_minutes == 15 else BARS_PER_DAY_5MIN)
-    if eq_returns.std() > 0:
-        sharpe = float(eq_returns.mean() / eq_returns.std() * np.sqrt(bars_per_year))
+    # Annualisierter Sharpe — auf Tagesbasis resampelt.
+    # Die Equity-Kurve wird auf jedem pred_sorted-Row geupdated (1 Row pro Ticker pro Bar),
+    # also N_tickers * bars_per_day Eintraege/Tag. Direktes pct_change() wuerde die
+    # intraday-Varianz N_tickers-fach ueberzaehlen und den Sharpe kuenstlich senken.
+    # Loesung: auf Tagesschluss (last value per day) resampeln -> echte Daily Returns.
+    eq_daily = eq_series.resample("B").last().dropna()
+    daily_returns = eq_daily.pct_change().dropna()
+    if len(daily_returns) >= 5 and daily_returns.std() > 0:
+        sharpe = float(daily_returns.mean() / daily_returns.std() * np.sqrt(252))
     else:
         sharpe = 0.0
 

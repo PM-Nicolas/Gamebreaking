@@ -1,0 +1,16 @@
+node_modules/
+__pycache__/
+*.pyc
+*.nbi
+*.nbc
+data_cache/
+logs/
+*.log
+*.pid
+*.err
+models/*_seed*.zip
+models/*_seed*.pkl
+models/archive/
+backtest_results/*_equity.csv
+backtest_results/rl_equity_curve_folds_*.csv
+backtest_results/rl_fold_*_seed*_oos.json

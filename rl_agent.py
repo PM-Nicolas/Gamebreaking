@@ -149,10 +149,16 @@ def get_wf_folds(
     end_year:   int,
     train_years: int = TRAIN_YEARS,
     test_years:  int = TEST_YEARS,
+    anchor_year: Optional[int] = None,
 ) -> List[Dict]:
     """
     Generiert Walk-Forward-Folds als Liste von Dicts mit:
       train_start, train_end, val_start, test_start, test_end
+
+    anchor_year: wenn gesetzt, ist die Fold-Nummer an dieses Jahr gebunden
+                 (fold = train_start_year - anchor_year + 1), unabhaengig von
+                 start_year. Mit anchor 2016: Test 2019 = Fold 1, Test 2018 =
+                 Fold 0, Test 2015 = Fold -3. Ohne Anker: fortlaufend ab 1.
     """
     folds = []
     year = start_year
@@ -164,7 +170,7 @@ def get_wf_folds(
         test_s  = date(year + train_years, 1, 1)
         test_e  = date(year + train_years + test_years - 1, 12, 31)
         folds.append({
-            "fold":        len(folds) + 1,
+            "fold":        (year - anchor_year + 1) if anchor_year is not None else len(folds) + 1,
             "train_start": train_s,
             "train_end":   train_e,
             "val_start":   val_s,
@@ -305,6 +311,108 @@ def _eval_sharpe(
         return 0.0
 
 
+# ── VecNormalize-Stats laden / Policy-Wrapper ────────────────────────────────
+#
+# Hintergrund (Fix 2026-09-03): PPO wird auf VecNormalize-normalisierten
+# Observations trainiert (norm_obs=True). Bis dahin wurde in simulate_fold(),
+# hybrid_strategy.RLPredictor und live_rl_trader das Modell mit ROHEN
+# Observations gefuettert -> Val-Sharpe (normalisiert) positiv, OOS (roh)
+# Kollaps. Ab jetzt laeuft jede Inferenz durch RLPolicy, die die im Training
+# gespeicherten Stats (models/rl_vecnorm_fold_N.pkl) anwendet.
+
+CANONICAL_START_YEAR = 2016   # Fold-Nummerierung ist an dieses Jahr gebunden
+
+
+def vecnorm_path(fold_n: int) -> Path:
+    return MODELS_DIR / f"rl_vecnorm_fold_{fold_n}.pkl"
+
+
+def load_vecnorm_stats(fold_n: int):
+    """
+    Laedt das gepickelte VecNormalize-Objekt eines Folds (ohne Env, nur Stats).
+    Eval-Modus: keine Stat-Updates, keine Reward-Normalisierung.
+    None wenn keine Datei vorhanden.
+    """
+    import pickle
+    p = vecnorm_path(fold_n)
+    if not p.exists():
+        return None
+    with open(p, "rb") as f:
+        vn = pickle.load(f)
+    vn.training    = False
+    vn.norm_reward = False
+    return vn
+
+
+class RLPolicy:
+    """
+    PPO-Modell + VecNormalize-Stats aus dem Training.
+    predict() normalisiert die Observation exakt wie im Training und ist
+    signaturkompatibel zu PPO.predict (obs, deterministic) -> (action, state).
+    """
+
+    def __init__(self, model, vec_norm=None, fold_n: Optional[int] = None):
+        self.model    = model
+        self.vec_norm = vec_norm
+        self.fold_n   = fold_n
+
+    @property
+    def normalized(self) -> bool:
+        return self.vec_norm is not None
+
+    def normalize(self, obs: np.ndarray) -> np.ndarray:
+        obs = np.asarray(obs, dtype=np.float32)
+        if self.vec_norm is None:
+            return obs
+        return self.vec_norm.normalize_obs(obs)
+
+    def predict(self, obs, deterministic: bool = True):
+        return self.model.predict(self.normalize(obs), deterministic=deterministic)
+
+    @classmethod
+    def load_paths(cls, model_path: Path, vecnorm_path_: Path, fold_n: Optional[int] = None,
+                   device: str = "cpu") -> Optional["RLPolicy"]:
+        """Laedt ein beliebiges (Modell, Stats)-Paar, z. B. Seed-Modelle *_seedK."""
+        import pickle
+        from stable_baselines3 import PPO
+        if not Path(model_path).exists() or not Path(vecnorm_path_).exists():
+            return None
+        model = PPO.load(str(model_path), device=device)
+        with open(vecnorm_path_, "rb") as f:
+            vn = pickle.load(f)
+        vn.training, vn.norm_reward = False, False
+        if tuple(vn.obs_rms.mean.shape) != tuple(model.observation_space.shape):
+            raise ValueError(f"{vecnorm_path_}: Shape passt nicht zu {model_path}")
+        return cls(model, vn, fold_n)
+
+    @classmethod
+    def load(cls, fold_n: int, device: str = "cpu", strict: bool = True) -> Optional["RLPolicy"]:
+        """
+        Laedt Modell + Stats eines Folds. strict=True: Fehler wenn Stats fehlen
+        oder nicht zur Obs-Dimension passen (ein Modell ohne seine Stats ist
+        genau der alte Bug und darf nicht stillschweigend laufen).
+        """
+        from stable_baselines3 import PPO
+        p = MODELS_DIR / f"rl_agent_fold_{fold_n}.zip"
+        if not p.exists():
+            return None
+        model = PPO.load(str(p), device=device)
+        vn    = load_vecnorm_stats(fold_n)
+        if vn is None:
+            if strict:
+                raise FileNotFoundError(f"VecNormalize-Stats fehlen: {vecnorm_path(fold_n)}")
+        else:
+            shp = tuple(vn.obs_rms.mean.shape)
+            if shp != tuple(model.observation_space.shape):
+                msg = (f"Fold {fold_n}: VecNormalize-Shape {shp} passt nicht zum "
+                       f"Modell {tuple(model.observation_space.shape)}")
+                if strict:
+                    raise ValueError(msg)
+                _safe_print(f"  [RL] WARN: {msg} -> ohne Normalisierung")
+                vn = None
+        return cls(model, vn, fold_n)
+
+
 # ── Einen Fold trainieren ─────────────────────────────────────────────────────
 
 def train_fold(
@@ -317,10 +425,14 @@ def train_fold(
     initial_capital: float = 10_000.0,
     logger:          Optional[logging.Logger] = None,
     asset_class_map: Optional[Dict[str, int]] = None,
+    keep_all_seeds:  bool = False,
 ) -> Tuple[object, float]:
     """
     Trainiert PPO fuer einen Fold mit N Seeds.
     Gibt (best_model, best_val_sharpe) zurueck.
+    keep_all_seeds: zusaetzlich jedes Seed-Modell + Stats als
+                    rl_agent_fold_N_seedK.zip / rl_vecnorm_fold_N_seedK.pkl
+                    sichern (fuer OOS-Streuung ueber Seeds, rl_honest_eval).
     """
     from stable_baselines3 import PPO
     from stable_baselines3.common.vec_env import DummyVecEnv, VecNormalize
@@ -411,6 +523,10 @@ def train_fold(
         logger.info(f"  [Seed {seed_i+1}] Val-Sharpe: {val_sharpe:.3f}")
         seed_results.append({"seed": seed, "val_sharpe": val_sharpe})
 
+        if keep_all_seeds:
+            model.save(str(MODELS_DIR / f"rl_agent_fold_{fold_n}_seed{seed_i+1}"))
+            vec_norm.save(str(MODELS_DIR / f"rl_vecnorm_fold_{fold_n}_seed{seed_i+1}.pkl"))
+
         if val_sharpe > best_sharpe:
             best_sharpe = val_sharpe
             best_model  = model
@@ -421,6 +537,10 @@ def train_fold(
         vec_norm.close()
 
     logger.info(f"  Fold {fold_n}: Bestes Val-Sharpe = {best_sharpe:.3f}")
+    if keep_all_seeds:
+        with open(MODELS_DIR / f"rl_fold_{fold_n}_seeds.json", "w", encoding="utf-8") as f:
+            json.dump({"fold": fold_n, "n_seeds": n_seeds, "seeds": seed_results,
+                       "best_val_sharpe": best_sharpe}, f, indent=1)
 
     # Modell speichern
     if best_model is not None:
@@ -441,13 +561,32 @@ def simulate_fold(
     tickers:         List[str],
     initial_capital: float = 10_000.0,
     asset_class_map: Optional[Dict[str, int]] = None,
+    vec_norm=None,
+    record_weights:  bool = False,
 ) -> Tuple[List[dict], float]:
     """
     Simuliert den RL-Agenten deterministisch auf dem Test-Zeitraum.
+
+    model:          PPO-Modell oder RLPolicy. Ein rohes PPO-Modell wird mit
+                    vec_norm bzw. den gespeicherten Stats des Folds in eine
+                    RLPolicy verpackt (Observations werden wie im Training
+                    normalisiert).
+    record_weights: True -> jeder Log-Eintrag enthaelt "weights"
+                    {symbol: Marktwert/Equity, Short negativ} nach Ausfuehrung
+                    der Tagesaktionen (fuer rl_honest_eval.py).
     Returns: (equity_log, final_equity)
     """
     if model is None:
         return [], initial_capital
+
+    if isinstance(model, RLPolicy):
+        policy = model
+    else:
+        vn = vec_norm if vec_norm is not None else load_vecnorm_stats(fold["fold"])
+        policy = RLPolicy(model, vn, fold["fold"])
+    if not policy.normalized:
+        _safe_print(f"  [RL] WARN Fold {fold['fold']}: Simulation OHNE VecNormalize-Stats "
+                    f"(Modell sieht rohe Observations -- Ergebnis nicht aussagekraeftig)")
 
     env = MultiTickerTradingEnv(
         feature_df      = feature_df,
@@ -460,8 +599,11 @@ def simulate_fold(
     )
 
     # Simulation: Episode ist genau der Testzeitraum
-    # (Starte am ersten Tag des Testzeitraums, ohne zufaelligen Offset)
+    # (Starte am ersten Tag des Testzeitraums, ohne zufaelligen Offset;
+    #  episode_days auf die Testlaenge setzen, damit reset() nicht zufaellig
+    #  einen spaeteren Start waehlt, wenn der Testzeitraum > 252 Tage hat)
     from stable_baselines3.common.vec_env import DummyVecEnv
+    env.episode_days = max(1, len(env._all_dates))
     vec = DummyVecEnv([lambda: env])
 
     obs   = vec.reset()
@@ -471,15 +613,24 @@ def simulate_fold(
 
     step = 0
     while not done[0]:
-        action, _ = model.predict(obs, deterministic=True)
+        action, _ = policy.predict(obs, deterministic=True)
         obs, reward, done, infos = vec.step(action)
         eq = infos[0].get("equity", initial_capital)
         if step < len(step_dates):
-            equity_log.append({
+            entry = {
                 "date":   step_dates[step].isoformat(),
                 "equity": round(eq, 2),
                 "fold":   fold["fold"],
-            })
+            }
+            if record_weights:
+                d = step_dates[step]
+                w = {}
+                for sym, pos in env.positions.items():
+                    px = env._price.get((sym, d)) or pos.entry_price
+                    mv = pos.qty * px * (-1.0 if pos.is_short else 1.0)
+                    w[sym] = round(mv / max(eq, 1.0), 6)
+                entry["weights"] = w
+            equity_log.append(entry)
         step += 1
 
     vec.close()
@@ -508,11 +659,28 @@ class WalkForwardRL:
         n_seeds:         int   = DEFAULT_N_SEEDS,
         verbose:         bool  = True,
         asset_class_map: Optional[Dict[str, int]] = None,
+        fold_numbers:    Optional[List[int]] = None,
+        simulate_only:   bool  = False,
+        keep_all_seeds:  bool  = False,
     ):
+        """
+        fold_numbers:  nur diese (kanonischen, ab CANONICAL_START_YEAR gezaehlten)
+                       Folds bearbeiten. Ohne Angabe: alle Folds ab start_year.
+        simulate_only: kein Training; gespeichertes Modell + VecNormalize-Stats
+                       laden und nur den Testzeitraum simulieren.
+        """
         self.tickers         = tickers
         self.feature_df      = feature_df
         self.ticker_bars     = ticker_bars
-        self.folds           = get_wf_folds(start_year, end_year)
+        if fold_numbers:
+            self.folds = [f for f in get_wf_folds(min(CANONICAL_START_YEAR, start_year),
+                                                  end_year, anchor_year=CANONICAL_START_YEAR)
+                          if f["fold"] in set(fold_numbers)]
+        else:
+            self.folds = get_wf_folds(start_year, end_year)
+        self.fold_numbers    = list(fold_numbers) if fold_numbers else None
+        self.simulate_only   = simulate_only
+        self.keep_all_seeds  = keep_all_seeds
         self.initial_capital = initial_capital
         self.n_timesteps     = n_timesteps
         self.n_seeds         = n_seeds
@@ -545,24 +713,37 @@ class WalkForwardRL:
                 (pd.to_datetime(self.feature_df["date"]).dt.date <= fold["train_end"])
             ].copy()
 
-            if fd.empty:
+            if fd.empty and not self.simulate_only:
                 logger.warning(f"  Fold {fn}: Keine Features -> uebersprungen")
                 continue
 
-            # Training
-            model, val_sharpe = train_fold(
-                fold            = fold,
-                feature_df      = fd,
-                ticker_bars     = self.ticker_bars,
-                tickers         = self.tickers,
-                n_timesteps     = self.n_timesteps,
-                n_seeds         = self.n_seeds,
-                initial_capital = self.initial_capital,
-                logger          = logger,
-                asset_class_map = self.asset_class_map,
-            )
+            if self.simulate_only:
+                model = RLPolicy.load(fn)
+                if model is None:
+                    logger.warning(f"  Fold {fn}: kein gespeichertes Modell -> uebersprungen")
+                    continue
+                val_sharpe = float("nan")
+                _safe_print(f"  [RL] Fold {fn}: gespeichertes Modell geladen "
+                            f"(VecNormalize: {'ja' if model.normalized else 'NEIN'})")
+            else:
+                # Training
+                model, val_sharpe = train_fold(
+                    fold            = fold,
+                    feature_df      = fd,
+                    ticker_bars     = self.ticker_bars,
+                    tickers         = self.tickers,
+                    n_timesteps     = self.n_timesteps,
+                    n_seeds         = self.n_seeds,
+                    initial_capital = self.initial_capital,
+                    logger          = logger,
+                    asset_class_map = self.asset_class_map,
+                    keep_all_seeds  = self.keep_all_seeds,
+                )
+                # Stats des besten Seeds liegen auf Platte -> als RLPolicy kapseln
+                if model is not None:
+                    model = RLPolicy(model, load_vecnorm_stats(fn), fn)
 
-            # Test-Simulation
+            # Test-Simulation (Observations normalisiert wie im Training)
             oos_log, final_eq = simulate_fold(
                 model            = model,
                 fold             = fold,
@@ -571,8 +752,54 @@ class WalkForwardRL:
                 tickers          = self.tickers,
                 initial_capital  = self.initial_capital,
                 asset_class_map  = self.asset_class_map,
+                record_weights   = True,
             )
-            all_equity.extend(oos_log)
+            # OOS-Streuung ueber alle Seeds (nur mit --keep-all-seeds):
+            # jedes Seed-Modell auf dem Testzeitraum simulieren, damit sichtbar
+            # wird, ob der Val-beste Seed auch OOS gut ist.
+            seed_oos: List[dict] = []
+            if self.keep_all_seeds and not self.simulate_only:
+                seeds_meta = {}
+                sm = MODELS_DIR / f"rl_fold_{fn}_seeds.json"
+                if sm.exists():
+                    seeds_meta = {i + 1: r for i, r in
+                                  enumerate(json.load(open(sm, encoding="utf-8"))["seeds"])}
+                for k in range(1, self.n_seeds + 1):
+                    pol = RLPolicy.load_paths(MODELS_DIR / f"rl_agent_fold_{fn}_seed{k}.zip",
+                                              MODELS_DIR / f"rl_vecnorm_fold_{fn}_seed{k}.pkl", fn)
+                    if pol is None:
+                        continue
+                    s_log, s_final = simulate_fold(
+                        model=pol, fold=fold, feature_df=self.feature_df,
+                        ticker_bars=self.ticker_bars, tickers=self.tickers,
+                        initial_capital=self.initial_capital,
+                        asset_class_map=self.asset_class_map, record_weights=True)
+                    s_eq = np.maximum(np.array([e["equity"] for e in s_log], dtype=float), 1.0)
+                    s_r  = np.diff(s_eq) / s_eq[:-1] if len(s_eq) > 5 else np.array([])
+                    s_sh = float(np.clip(s_r.mean() / s_r.std() * np.sqrt(252), -10, 10)) \
+                        if len(s_r) > 2 and s_r.std() > 1e-9 else 0.0
+                    seed_oos.append({"seed_idx": k, "val_sharpe": seeds_meta.get(k, {}).get("val_sharpe"),
+                                     "oos_sharpe": round(s_sh, 3), "final_equity": round(s_final, 2)})
+                    with open(RESULTS_DIR / f"rl_fold_{fn}_seed{k}_oos.json", "w", encoding="utf-8") as f:
+                        json.dump({"fold": fn, "seed_idx": k, "tickers": list(self.tickers),
+                                   "test_start": str(fold["test_start"]), "test_end": str(fold["test_end"]),
+                                   "vecnorm": True, "log": s_log}, f, indent=1, default=str)
+                if seed_oos:
+                    _safe_print("  [RL] OOS pro Seed: " + "  ".join(
+                        f"S{d['seed_idx']} val={d['val_sharpe']:.2f}/oos={d['oos_sharpe']:.2f}"
+                        if isinstance(d['val_sharpe'], (int, float)) else
+                        f"S{d['seed_idx']} oos={d['oos_sharpe']:.2f}" for d in seed_oos))
+
+            # Per-Fold Equity + Gewichte sichern (Input fuer rl_honest_eval.py)
+            if oos_log:
+                with open(RESULTS_DIR / f"rl_fold_{fn}_oos.json", "w", encoding="utf-8") as f:
+                    json.dump({"fold": fn, "tickers": list(self.tickers),
+                               "test_start": str(fold["test_start"]),
+                               "test_end": str(fold["test_end"]),
+                               "vecnorm": bool(getattr(model, "normalized", False)),
+                               "log": oos_log}, f, indent=1, default=str)
+            all_equity.extend([{k: v for k, v in e.items() if k != "weights"}
+                               for e in oos_log])
 
             # OOS-Sharpe
             if len(oos_log) >= 5:
@@ -595,9 +822,13 @@ class WalkForwardRL:
                 "train_end":   str(fold["train_end"]),
                 "test_start":  str(fold["test_start"]),
                 "test_end":    str(fold["test_end"]),
-                "val_sharpe":  round(val_sharpe, 3),
+                "val_sharpe":  round(val_sharpe, 3) if np.isfinite(val_sharpe) else None,
                 "oos_sharpe":  round(oos_sharpe, 3),
                 "final_equity": round(final_eq, 2),
+                "vecnorm":     bool(getattr(model, "normalized", False)),
+                "n_tickers":   len(self.tickers),
+                "tickers":     list(self.tickers),
+                "seed_oos":    seed_oos,
             })
 
             _safe_print(f"  [RL] Fold {fn}: OOS-Sharpe={oos_sharpe:.3f}  "
@@ -615,15 +846,22 @@ class WalkForwardRL:
             "equity_log":  all_equity[:50],  # Nur erste 50 fuer JSON
         }
 
-        # Speichern
-        out = RESULTS_DIR / "rl_report.json"
+        # Speichern: Teil-Laeufe (--folds / --simulate-only) ueberschreiben den
+        # Gesamt-Report nicht mehr (das hatte am 2026-03-30 den 8-Fold-Report
+        # durch einen 1-Fold-Lauf ersetzt)
+        if self.fold_numbers or self.simulate_only:
+            tag = "_".join(str(f["fold"]) for f in self.folds) or "none"
+            tag += "_sim" if self.simulate_only else ""
+            out    = RESULTS_DIR / f"rl_report_folds_{tag}.json"
+            eq_out = RESULTS_DIR / f"rl_equity_curve_folds_{tag}.csv"
+        else:
+            out    = RESULTS_DIR / "rl_report.json"
+            eq_out = RESULTS_DIR / "rl_equity_curve.csv"
         with open(out, "w", encoding="utf-8") as f:
             json.dump(report, f, indent=2, default=str)
         _safe_print(f"\n  [RL] Report gespeichert: {out}")
 
-        pd.DataFrame(all_equity).to_csv(
-            RESULTS_DIR / "rl_equity_curve.csv", index=False
-        )
+        pd.DataFrame(all_equity).to_csv(eq_out, index=False)
 
         return report
 
@@ -683,17 +921,14 @@ def load_rl_model_for_date(sim_date: date) -> Optional[object]:
     Laedt das passende gespeicherte RL-Modell fuer ein gegebenes Datum.
     Wird von hybrid_strategy.py verwendet.
     """
-    from stable_baselines3 import PPO
-
-    folds = get_wf_folds(2016, 2026)
+    folds = get_wf_folds(CANONICAL_START_YEAR, 2026)
     for fold in reversed(folds):
         if fold["test_start"] <= sim_date <= fold["test_end"]:
-            model_path = MODELS_DIR / f"rl_agent_fold_{fold['fold']}.zip"
-            if model_path.exists():
-                try:
-                    return PPO.load(str(model_path))
-                except Exception:
-                    return None
+            try:
+                return RLPolicy.load(fold["fold"])   # Modell + VecNormalize-Stats
+            except Exception as e:
+                _safe_print(f"  [RL] Fold {fold['fold']} nicht ladbar: {e}")
+                return None
     return None
 
 
@@ -960,6 +1195,15 @@ def main() -> None:
                         choices=["auto", "cuda", "cpu"],
                         help="PyTorch Device: auto (GPU wenn vorhanden), cuda, cpu. "
                              "Fuer Colab GPU: --device cuda")
+    parser.add_argument("--folds", nargs="*", type=int, default=None,
+                        help="Nur diese kanonischen Folds (1=Train 2016-18/Test 2019 ... "
+                             "8=Train 2023-25/Test 2026) trainieren/simulieren")
+    parser.add_argument("--simulate-only", action="store_true",
+                        help="Kein Training: gespeicherte Modelle + VecNormalize-Stats "
+                             "laden und Testzeitraum simulieren")
+    parser.add_argument("--keep-all-seeds", action="store_true",
+                        help="Jedes Seed-Modell zusaetzlich als *_seedK sichern "
+                             "(OOS-Streuung ueber Seeds pruefbar)")
     args = parser.parse_args()
 
     # --quick: Override Timesteps und Seeds
@@ -1041,14 +1285,41 @@ def main() -> None:
             _tb.print_exc()
 
     # Regime Detection
+    # Bei --folds: HMM nur bis zum fruehesten Test-Start der gewaehlten Folds
+    # fitten (sonst sieht der Regime-Detektor den Testzeitraum -> Lookahead).
+    # Beim Voll-Lauf ueber alle Folds bleibt das bisherige Verhalten (Fit auf
+    # der ganzen Historie) -- bekannter Leak, siehe honest_eval_report.md.
     _safe_print("\n[2/4] Regime Detection ...")
     regime_df = None
+    regime_fit_end: Optional[date] = None
+    if args.folds:
+        sel = [f for f in get_wf_folds(min(CANONICAL_START_YEAR, start_year), end_year,
+                                       anchor_year=CANONICAL_START_YEAR)
+               if f["fold"] in set(args.folds)]
+        if sel:
+            regime_fit_end = min(f["test_start"] for f in sel)
+            _safe_print(f"  Regime-Fit nur mit Daten vor {regime_fit_end} (kein Lookahead)")
+
+    def _cut(bars: Dict, end: Optional[date]) -> Dict:
+        if end is None:
+            return bars
+        out = {}
+        for s, df in bars.items():
+            idx = pd.to_datetime(df.index)
+            if idx.tz is not None:                 # Polygon/yfinance: UTC-Index
+                idx = idx.tz_convert(None)
+            d = df[idx.normalize() < pd.Timestamp(end)]
+            if len(d) > 60:
+                out[s] = d
+        return out
+
     try:
         if args.multi_asset and asset_class_map:
             rd = CrossAssetRegimeDetector(n_states=4, random_state=42)
         else:
             rd = RegimeDetector(n_states=4, random_state=42)
-        rd.fit(market_bars, ticker_bars, verbose=verbose)
+        rd.fit(_cut(market_bars, regime_fit_end), _cut(ticker_bars, regime_fit_end),
+               verbose=verbose)
         regime_df = rd.predict(market_bars, ticker_bars)
     except Exception as e:
         _safe_print(f"  WARN: Regime-Detektor: {e} -> weiter ohne")
@@ -1190,7 +1461,13 @@ def main() -> None:
         n_seeds         = args.n_seeds,
         verbose         = verbose,
         asset_class_map = _env_asset_class_map,
+        fold_numbers    = args.folds,
+        simulate_only   = args.simulate_only,
+        keep_all_seeds  = args.keep_all_seeds,
     )
+    if not wf_rl.folds:
+        _safe_print(f"FEHLER: keine Folds ausgewaehlt (--folds {args.folds}, Ende {end_year})")
+        sys.exit(1)
 
     try:
         report = wf_rl.run()
@@ -1207,11 +1484,14 @@ def main() -> None:
     _safe_print("  RL WALK-FORWARD ERGEBNIS")
     _safe_print("=" * 66)
     for fr in report.get("fold_reports", []):
+        vs = fr.get("val_sharpe")
+        vs_s = f"{vs:>6.3f}" if isinstance(vs, (int, float)) else "   n/a"
         _safe_print(
             f"  Fold {fr['fold']:>2}  {fr['test_start']}  "
-            f"Val-Sharpe={fr['val_sharpe']:>6.3f}  "
+            f"Val-Sharpe={vs_s}  "
             f"OOS-Sharpe={fr['oos_sharpe']:>6.3f}  "
-            f"Final=${fr['final_equity']:>9.2f}"
+            f"Final=${fr['final_equity']:>9.2f}  "
+            f"VecNorm={'ja' if fr.get('vecnorm') else 'NEIN'}"
         )
     _safe_print("=" * 66)
     _safe_print(f"\n  Modelle: {MODELS_DIR}/rl_agent_fold_*.zip")

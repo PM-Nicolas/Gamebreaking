@@ -49,7 +49,7 @@ from trading_env import (
     HOLD, BUY_25, BUY_50, BUY_100, SELL_50, SELL_100, SHORT_25, SHORT_50,
     MAX_POS_PCT,
 )
-from rl_agent import MODELS_DIR, get_wf_folds
+from rl_agent import MODELS_DIR, get_wf_folds, RLPolicy
 
 # ── Konfiguration ────────────────────────────────────────────────────────────
 
@@ -148,9 +148,13 @@ class LiveRLModel:
         fold_n = int(latest.stem.split("_")[-1])
 
         try:
-            self.model = PPO.load(str(latest))
+            # RLPolicy = PPO + VecNormalize-Stats (Obs werden wie im Training normalisiert)
+            self.model = RLPolicy.load(fold_n)
+            if self.model is None:
+                raise FileNotFoundError(latest)
             self._loaded_fold = fold_n
-            logger.info("RL-Modell geladen: %s (Fold %d)", latest.name, fold_n)
+            logger.info("RL-Modell geladen: %s (Fold %d, VecNormalize=%s)",
+                        latest.name, fold_n, self.model.normalized)
             return True
         except Exception as e:
             logger.error("Fehler beim Laden: %s", e)
